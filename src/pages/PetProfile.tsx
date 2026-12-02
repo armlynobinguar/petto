@@ -1,0 +1,140 @@
+import { useEffect } from 'react';
+import { useLocation, useParams } from 'react-router-dom';
+import { PetChat } from '../components/PetChat';
+import { PetSvg } from '../components/PetSvg';
+import { DemoBanner, ErrorBox } from '../components/States';
+import { Card, Chip, StatBar, Sticker } from '../components/ui';
+import { usePet } from '../lib/data';
+import { fmtNum, fmtPct, fmtUsd, petSays, shortAddr, type Pet } from '../pet/engine';
+import { ACCESSORIES, MOOD_LABEL, MOOD_STAGE, SPECIES } from '../pet/species';
+
+function diary(p: Pet) {
+  const t = p.token;
+  const entries = [{ day: p.ageDays, tag: MOOD_LABEL[p.mood], text: petSays(p), bg: MOOD_STAGE[p.mood] }];
+  if (t.change24h > 25) entries.push({ day: p.ageDays, tag: 'BIG DAY', text: `Up ${fmtPct(t.change24h)}! Fireworks!!`, bg: 'var(--mint)' });
+  if (p.stage !== 'Baby') entries.push({ day: Math.max(1, Math.floor(p.ageDays / 2)), tag: 'EVOLVED', text: `I grew into a ${p.stage}. Feeling big.`, bg: 'var(--sky)' });
+  entries.push({ day: 1, tag: 'HATCHED', text: `Hello world! I'm a ${SPECIES[p.species].name} and I'm ready.`, bg: 'var(--paper)' });
+  return entries;
+}
+
+export function PetProfile() {
+  const { address } = useParams();
+  const { hash } = useLocation();
+  const pet = usePet(address);
+
+  useEffect(() => {
+    if (hash === '#chat' && pet.data) document.getElementById('chat')?.scrollIntoView({ behavior: 'smooth' });
+  }, [hash, pet.data]);
+
+  if (pet.loading) {
+    return (
+      <div className="container page" role="status">
+        <div className="skeleton" style={{ height: 420 }} />
+      </div>
+    );
+  }
+  if (!pet.data) {
+    return (
+      <div className="container page">
+        <ErrorBox title="WE COULDN'T FIND THIS PET" body="This token has no market data on CoinGecko yet, or the address is wrong." onRetry={pet.reload} />
+      </div>
+    );
+  }
+
+  const p = pet.data;
+  const t = p.token;
+  const sp = SPECIES[p.species];
+  const facts = [
+    ['SPECIES', sp.name],
+    ['STAGE', p.stage],
+    ['AGE', `${p.ageDays} days`],
+    ['HOLDERS', t.holders ? fmtNum(t.holders) : '—'],
+    ['MCAP', fmtUsd(t.marketCapUsd)],
+    ['TOKEN', shortAddr(t.address)],
+  ];
+  const stats = [
+    { label: 'HEALTH', pct: p.stats.health, value: `Liq ${fmtUsd(t.liquidityUsd)}`, color: 'var(--mint)' },
+    { label: 'HUNGER', pct: p.stats.hunger, value: `Vol ${fmtUsd(t.volume24h)}`, color: 'var(--pink)' },
+    { label: 'MOOD', pct: p.stats.mood, value: `${fmtPct(t.change24h)} 24h`, color: 'var(--sky)' },
+    { label: 'FAMILY', pct: p.stats.family, value: t.holdersChange24h != null ? `${fmtPct(t.holdersChange24h)}` : '—', color: 'var(--lilac)' },
+    { label: 'ENERGY', pct: p.stats.energy, value: `${Math.round(p.stats.energy)}% buys`, color: 'var(--alarm)' },
+  ];
+
+  return (
+    <div className="container page">
+      {pet.demo && <DemoBanner>Showing a sample pet. Add a CoinGecko key to load this token live.</DemoBanner>}
+      <div className="split">
+        <section className="split__side" style={{ flexBasis: 380 }}>
+          <Card dark style={{ boxShadow: '8px 8px 0 var(--orange)' }} className="stack">
+            <div className="row" style={{ justifyContent: 'space-between' }}>
+              <span className="display" style={{ color: 'var(--yellow)', fontSize: 20 }}>
+                PET PASSPORT
+              </span>
+              <span className="muted">{shortAddr(t.address)}</span>
+            </div>
+            <div className="stage" style={{ height: 240, background: MOOD_STAGE[p.mood], borderColor: 'var(--paper)', margin: '14px 0' }}>
+              <PetSvg species={p.species} mood={p.mood} accessory={p.accessory} size={180} title={`${p.name} the ${sp.name}`} />
+            </div>
+            <dl style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 10, margin: 0 }}>
+              {facts.map(([k, v]) => (
+                <div key={k}>
+                  <dt style={{ color: 'var(--yellow)', fontSize: 11, fontWeight: 700 }}>{k}</dt>
+                  <dd style={{ margin: 0, fontWeight: 700 }}>{v}</dd>
+                </div>
+              ))}
+            </dl>
+          </Card>
+          <Card className="stack" style={{ gap: 10 }}>
+            <span className="display" style={{ fontSize: 18 }}>
+              VITAL STATS
+            </span>
+            {stats.map((s) => (
+              <StatBar key={s.label} label={s.label} pct={s.pct} value={s.value} color={s.color} />
+            ))}
+            <span className="muted">Data by CoinGecko API</span>
+          </Card>
+        </section>
+
+        <section className="split__main">
+          <div className="stack" style={{ gap: 10 }}>
+            <div className="row" style={{ gap: 10 }}>
+              <Sticker tilt={-2}>{sp.rarity.toUpperCase()}</Sticker>
+              <Chip bg={MOOD_STAGE[p.mood]}>{MOOD_LABEL[p.mood]}</Chip>
+            </div>
+            <h1 style={{ fontSize: 'clamp(44px, 6vw, 72px)' }}>{p.name.toUpperCase()}</h1>
+            <p style={{ fontSize: 17 }}>
+              ${t.symbol} · {t.name} · {sp.personality} <b>Move:</b> {sp.move}
+            </p>
+          </div>
+
+          <div className="stack" style={{ gap: 10 }}>
+            <h2 style={{ fontSize: 24 }}>DIARY</h2>
+            {diary(p).map((d, i) => (
+              <div key={i} className="card card--shadow" style={{ display: 'grid', gridTemplateColumns: '84px minmax(0, 1fr)', gap: 12, alignItems: 'center', padding: 10 }}>
+                <span className="display" style={{ border: 'var(--border)', background: d.bg, textAlign: 'center', padding: 6, fontSize: 13 }}>
+                  DAY {d.day}
+                </span>
+                <span>
+                  <b className="display" style={{ fontSize: 13 }}>
+                    {d.tag}
+                  </b>
+                  <br />“{d.text}”
+                </span>
+              </div>
+            ))}
+          </div>
+
+          <div className="stack" style={{ gap: 10 }}>
+            <h2 style={{ fontSize: 24 }}>TRAITS & ACCESSORIES</h2>
+            <div className="row" style={{ gap: 8 }}>
+              {p.traits.length ? p.traits.map((tr) => <Chip key={tr} bg="var(--mint)">{tr}</Chip>) : <span className="muted">No traits earned yet.</span>}
+              {p.accessory && <Chip bg={ACCESSORIES[p.accessory].fill === '#111111' ? 'var(--pink)' : ACCESSORIES[p.accessory].fill}>Wearing: {ACCESSORIES[p.accessory].name}</Chip>}
+            </div>
+          </div>
+
+          <PetChat pet={p} />
+        </section>
+      </div>
+    </div>
+  );
+}
