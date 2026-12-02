@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { MOCK_HOT_EGGS, MOCK_SOL_CHANGE, MOCK_TOKENS } from '../data/mock';
 import { makePet, type Pet, type TokenMarket } from '../pet/engine';
+import { adoptedName, getAdoptions } from './adoptions';
 import { getHolders, getNewPools, getSolChange24h, getToken, getTokens, getTrendingPools } from './coingecko';
 
 export const USE_MOCK = import.meta.env.VITE_USE_MOCK === 'true';
@@ -42,17 +43,23 @@ export function useLive<T>(load: () => Promise<T>, fallback: (() => T) | undefin
   return { ...state, reload };
 }
 
-const mockPets = () => MOCK_TOKENS.map((t) => makePet(t));
+const named = (t: TokenMarket) => makePet(t, adoptedName(t.address));
+const mockPets = () => [...getAdoptions().map((a) => MOCK_HOT_EGGS.find((m) => m.address === a.address)).filter((t): t is TokenMarket => !!t), ...MOCK_TOKENS].map(named);
 
-/** Pets for a set of token mints (the connected wallet), or the sample zoo. */
+/**
+ * Pets for the connected wallet's mints plus anything adopted on this device.
+ * With no wallet: adopted pets live, else the sample zoo.
+ */
 export function useZoo(mints: string[] | null) {
-  const key = mints?.join(',') ?? 'demo';
+  const adopted = getAdoptions().map((a) => a.address);
+  const key = `${mints?.join(',') ?? 'demo'}|${adopted.join(',')}`;
   return useLive<Pet[]>(
     async () => {
-      if (!mints) throw new Error('no wallet');
-      if (mints.length === 0) return [];
-      const tokens = await getTokens(mints);
-      return tokens.filter((t) => t.liquidityUsd > 0 || t.volume24h > 0).map((t) => makePet(t));
+      const all = [...new Set([...adopted, ...(mints ?? [])])];
+      if (!mints && adopted.length === 0) throw new Error('no wallet');
+      if (all.length === 0) return [];
+      const tokens = await getTokens(all);
+      return tokens.filter((t) => t.liquidityUsd > 0 || t.volume24h > 0).map(named);
     },
     // No wallet connected → show the sample zoo. A connected wallet never falls back to fake pets.
     mints ? undefined : mockPets,
@@ -66,11 +73,11 @@ export function usePet(address: string | undefined) {
     async () => {
       if (!address) throw new Error('no address');
       const [token, holders] = await Promise.all([getToken(address), getHolders(address)]);
-      return makePet({ ...token, holders: holders ?? token.holders });
+      return makePet({ ...token, holders: holders ?? token.holders }, adoptedName(address));
     },
     () => {
       const t = [...MOCK_TOKENS, ...MOCK_HOT_EGGS].find((m) => m.address === address) ?? MOCK_TOKENS[0];
-      return makePet(t);
+      return named(t);
     },
     [address],
   );
