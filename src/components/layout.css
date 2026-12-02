@@ -1,0 +1,160 @@
+.layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.layout main {
+  flex: 1;
+}
+
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 8px;
+  padding: 8px 12px;
+  background: var(--ink);
+  color: var(--yellow);
+  z-index: 10;
+}
+
+.skip-link:focus {
+  left: 8px;
+}
+
+.site-header {
+  border-bottom: var(--border);
+  background: var(--paper);
+}
+
+.site-header__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+
+.brand {
+  font: 30px var(--font-display);
+  letter-spacing: -1px;
+  text-decoration: none;
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.site-nav__link {
+  padding: 10px 14px;
+  text-decoration: none;
+  font: 14px var(--font-display);
+}
+
+.site-nav__link.is-active {
+  background: var(--ink);
+  color: var(--yellow);
+}
+
+.site-nav__link.is-active:hover {
+  color: var(--yellow);
+}
+
+.site-footer {
+  background: var(--ink);
+  color: var(--paper);
+  margin-top: 48px;
+}
+
+.site-footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-top: 24px;
+  padding-bottom: 24px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.page {
+  padding-top: 28px;
+  padding-bottom: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.split {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+  align-items: flex-start;
+}
+
+.split__main {
+  flex: 999 1 620px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.split__side {
+  flex: 1 1 300px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.demo-banner {
+  border: 3px dashed var(--ink);
+  padding: 10px 14px;
+  font-size: 14px;
+  font-weight: 700;
+  background: var(--cream);
+}
+
+/* Wallet modal, restyled to match */
+.wallet-adapter-modal-wrapper {
+  background: var(--yellow) !important;
+  border: var(--border) !important;
+  border-radius: 0 !important;
+  box-shadow: var(--shadow-lg) !important;
+  font-family: var(--font-body) !important;
+}
+
+.wallet-adapter-modal-title {
+  color: var(--ink) !important;
+  font-family: var(--font-display) !important;
+}
+
+.wallet-adapter-modal-list .wallet-adapter-button {
+  background: var(--paper) !important;
+  color: var(--ink) !important;
+  border: var(--border) !important;
+  border-radius: 0 !important;
+  margin-bottom: 8px;
+  font-family: var(--font-display) !important;
+}
+
+.wallet-adapter-modal-button-close {
+  background: var(--paper) !important;
+  border: var(--border) !important;
+  border-radius: 0 !important;
+}
+
+.wallet-adapter-modal-button-close svg {
+  fill: var(--ink) !important;
+}
+
+.wallet-adapter-modal-list-more {
+  color: var(--ink) !important;
+  font-weight: 700;
+}

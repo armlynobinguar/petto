@@ -1,0 +1,52 @@
+import { NavLink, Outlet, Link } from 'react-router-dom';
+import { ConnectButton } from '../wallet/ConnectButton';
+import './layout.css';
+
+const NAV = [
+  { to: '/zoo', label: 'MY ZOO' },
+  { to: '/adopt', label: 'ADOPT' },
+  { to: '/arena', label: 'ARENA' },
+  { to: '/graveyard', label: 'GRAVEYARD' },
+];
+
+export function Layout() {
+  return (
+    <div className="layout">
+      <a href="#main" className="skip-link">
+        Skip to content
+      </a>
+      <header className="site-header">
+        <div className="container site-header__inner">
+          <Link to="/" className="brand">
+            PETTO
+          </Link>
+          <nav aria-label="Main" className="site-nav">
+            {NAV.map((n) => (
+              <NavLink key={n.to} to={n.to} className={({ isActive }) => `site-nav__link${isActive ? ' is-active' : ''}`}>
+                {n.label}
+              </NavLink>
+            ))}
+          </nav>
+          <ConnectButton size="sm" />
+        </div>
+      </header>
+      <main id="main">
+        <Outlet />
+      </main>
+      <footer className="site-footer">
+        <div className="container site-footer__inner">
+          <span className="display" style={{ color: 'var(--yellow)', fontSize: 22 }}>
+            PETTO
+          </span>
+          <span>
+            Data by{' '}
+            <a href="https://www.coingecko.com/en/api" target="_blank" rel="noreferrer" style={{ color: 'var(--paper)' }}>
+              CoinGecko API
+            </a>{' '}
+            · Built on Solana · Not financial advice. Pets are for fun.
+          </span>
+        </div>
+      </footer>
+    </div>
+  );
+}
