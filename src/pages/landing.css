@@ -1,0 +1,80 @@
+.hero {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 48px;
+  align-items: center;
+  padding-top: 64px;
+  padding-bottom: 64px;
+}
+
+.hero__copy {
+  flex: 1 1 460px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  align-items: flex-start;
+}
+
+.hero__title {
+  font-size: clamp(52px, 8vw, 104px);
+  letter-spacing: -3px;
+  line-height: 0.92;
+}
+
+.hero__lead {
+  font-size: 20px;
+  line-height: 1.5;
+  max-width: 520px;
+}
+
+.hero__art {
+  flex: 1 1 420px;
+  min-width: 0;
+  position: relative;
+  border: 4px solid var(--ink);
+  background: var(--mint);
+  box-shadow: 12px 12px 0 var(--ink);
+  height: 460px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero__art svg {
+  max-width: 85%;
+  height: auto;
+}
+
+.hero__tag {
+  position: absolute;
+}
+
+.hero__tag--tl {
+  top: 20px;
+  left: -14px;
+}
+
+.hero__tag--br {
+  bottom: 20px;
+  right: -14px;
+}
+
+.hero__tag .sticker {
+  border: 3px solid var(--ink);
+}
+
+.how {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.how .card {
+  color: var(--ink);
+}
+
+.powered {
+  background: var(--paper);
+  border-top: var(--border);
+  border-bottom: var(--border);
+}
