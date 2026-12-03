@@ -1,299 +1,91 @@
 <div align="center">
 
-<img src="public/og.png" alt="Petto — Your token, alive." width="720" />
+<img src="public/og.png" alt="Petto: your token, alive" width="720" />
 
 # Petto
 
-**Your token, alive.** Any Solana token becomes a virtual pet that lives off its live CoinGecko market data.
+**Your token, alive.** Any Solana token becomes a virtual pet that lives, grows and feels based on how the token is really doing.
 
-[![CI](https://github.com/armlynobinguar/petto/actions/workflows/ci.yml/badge.svg)](https://github.com/armlynobinguar/petto/actions/workflows/ci.yml)
-[![Live demo](https://img.shields.io/badge/demo-petto--dusky.vercel.app-111111?logo=vercel&logoColor=white)](https://petto-dusky.vercel.app)
-[![Powered by CoinGecko API](https://img.shields.io/badge/powered%20by-CoinGecko%20API-8DC63F?logo=coingecko&logoColor=white)](https://www.coingecko.com/en/api)
-[![Solana](https://img.shields.io/badge/Solana-mainnet-9945FF?logo=solana&logoColor=white)](https://solana.com)
-<br />
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
-[![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)](https://react.dev)
-[![Vite](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white)](https://vite.dev)
-[![pnpm](https://img.shields.io/badge/pnpm-12-F69220?logo=pnpm&logoColor=white)](https://pnpm.io)
+[**Try Petto**](https://petto-dusky.vercel.app) · [What makes a pet happy](#how-your-pet-feels) · [Roadmap](#roadmap)
 
-[**Live demo**](https://petto-dusky.vercel.app) · [How data becomes a pet](docs/DATA.md) · [Report a bug](https://github.com/armlynobinguar/petto/issues)
-
-Built for the **Long Tail** hackathon by CoinGecko × Superteam (Consumer Apps track).
+[![Built on Solana](https://img.shields.io/badge/built%20on-Solana-111111?logo=solana&logoColor=FFE14D)](https://solana.com)
+[![Data by CoinGecko](https://img.shields.io/badge/data%20by-CoinGecko-111111)](https://www.coingecko.com/en/api)
+[![Long Tail hackathon](https://img.shields.io/badge/hackathon-Long%20Tail%20·%20Consumer%20Apps-111111)](https://earn.superteam.fun)
 
 </div>
 
 ---
 
-## Contents
-
-- [Why Petto](#why-petto)
-- [Screenshots](#screenshots)
-- [Features](#features)
-- [How it works](#how-it-works)
-- [Quick start](#quick-start)
-- [Code tour](#code-tour)
-- [Project structure](#project-structure)
-- [Testing and quality](#testing-and-quality)
-- [Deployment](#deployment)
-- [Roadmap](#roadmap)
-- [Attribution](#attribution)
-
 ## Why Petto
 
-Long-tail tokens are hard to read and easy to forget. Liquidity, volume, holders and buy pressure live in charts most people never open, and rugs show up in that data before the crash.
+Small Solana tokens are hard to follow. Whether a token is healthy, fading or about to be rugged is hidden in charts that most people never open.
 
-Petto turns those numbers into a pet you can read at a glance:
+Petto turns all of that into something you can read at a glance: a pet. A thriving token has a happy, well-fed pet. A token losing its traders gets hungry and sad. A token whose liquidity disappears gets sick, and eventually becomes a ghost.
 
-| When the token…              | …the pet                        |
-| ---------------------------- | ------------------------------- |
-| has deep liquidity           | is healthy                      |
-| trades a lot                 | is well fed                     |
-| is up on the day             | is in a good mood               |
-| gains holders                | grows its family                |
-| has more buyers than sellers | has energy                      |
-| loses its liquidity          | gets sick, then becomes a ghost |
+No charts to learn. Just check on your pet.
 
-## Screenshots
+## See it
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/images/landing.png" alt="Landing page with a thriving orange Kitto" /><p align="center"><b>Landing</b></p></td>
-    <td width="50%"><img src="docs/images/pet.png" alt="Pet profile for BONK: a Legend Puppo with live vital stats, diary and chat" /><p align="center"><b>Pet profile</b> — live BONK data</p></td>
+    <td width="50%"><img src="docs/images/landing.png" alt="Petto's home page with a thriving pet" /><p align="center"><b>Meet your pet</b></p></td>
+    <td width="50%"><img src="docs/images/pet.png" alt="A pet's profile with its mood, stats, diary and chat" /><p align="center"><b>Check on it</b></p></td>
   </tr>
   <tr>
-    <td width="50%"><img src="docs/images/zoo.png" alt="My Bag Zoo with habitat weather, pets and quests" /><p align="center"><b>My Bag Zoo</b></p></td>
-    <td width="50%"><img src="docs/images/adopt.png" alt="Adopt page listing live trending Solana pools as eggs" /><p align="center"><b>Adopt</b> — live trending pools</p></td>
+    <td width="50%"><img src="docs/images/zoo.png" alt="A wallet's tokens shown as a zoo of pets" /><p align="center"><b>Your whole bag as a zoo</b></p></td>
+    <td width="50%"><img src="docs/images/adopt.png" alt="Trending tokens shown as eggs ready to hatch" /><p align="center"><b>Adopt a trending token</b></p></td>
   </tr>
 </table>
 
-## Features
+## How your pet feels
 
-| Feature                | What it does                                                                                         |
-| ---------------------- | ---------------------------------------------------------------------------------------------------- |
-| **My Bag Zoo**         | Connect a Solana wallet (Phantom, Solflare, Backpack…) and every token you hold hatches into a pet.  |
-| **Six species**        | Puppo, Kitto, Froggo, Bunbun, Blobby and the legendary Draggo, picked from the token's name.         |
-| **Live vital stats**   | Health, hunger, mood, family and energy, refreshed every 60 seconds from CoinGecko onchain data.     |
-| **Habitat & weather**  | Sun, rain or storm from SOL's 24h move; naps when nobody trades; messes when sellers pile in.        |
-| **Evolution & traits** | Baby → Teen → Adult → Legend by market cap; Whale Magnet when the top 10 holders own 30%+ of supply. |
-| **Adopt & hatch**      | Trending and brand-new pools as eggs, with a wobble → crack → reveal → name flow.                    |
-| **Talk to your pet**   | Ask why it feels the way it does; every answer comes from its real data.                             |
-| **24h chart**          | Hourly price candles on every pet profile.                                                           |
-| **Arena**              | Best-of-three battles on the last 24h of price, volume and buy pressure.                             |
-| **Graveyard**          | Memorials for pets whose pools died.                                                                 |
-| **Browser extension**  | Install page that detects Chrome, Brave, Edge, Firefox, Opera and Arc.                               |
+| When the token…              | …your pet                       |
+| ---------------------------- | ------------------------------- |
+| has plenty of liquidity      | is healthy                      |
+| is being traded a lot        | is well fed                     |
+| is up on the day             | is in a good mood               |
+| is gaining holders           | grows its family                |
+| has more buyers than sellers | is full of energy               |
+| loses its liquidity          | gets sick, then becomes a ghost |
 
-## How it works
+## What you can do
 
-```mermaid
-flowchart LR
-  subgraph Browser
-    UI[React app]
-    Engine[Pet engine<br/>src/pet/engine.ts]
-    Cache[(Request cache<br/>memory + sessionStorage)]
-  end
-  Wallet[Solana wallet] -->|token mints| UI
-  RPC[Solana RPC<br/>+ fallbacks] -->|token accounts| UI
-  UI -->|/api/cg/*| Cache
-  Cache -->|miss| Proxy[Edge proxy<br/>api/cg.ts]
-  Proxy -->|x-cg-pro-api-key| CG[CoinGecko<br/>onchain API]
-  CG --> Proxy --> Cache --> Engine --> UI
-```
+- **Turn your wallet into a zoo.** Connect a Solana wallet and every token you hold hatches into its own pet.
+- **Meet six species.** Puppo, Kitto, Froggo, Bunbun, Blobby and the rare, legendary Draggo.
+- **Watch it grow up.** Pets evolve from baby to legend as their token grows, and pick up traits along the way.
+- **Adopt new pets.** Trending and brand-new tokens wait as eggs, ready to hatch.
+- **Talk to your pet.** Ask why it feels the way it does, and it answers from what is really happening to its token.
+- **Battle in the Arena.** Pit two pets against each other based on how their tokens did today.
+- **Pay respects in the Graveyard.** Pets whose tokens died get a memorial.
+- **Check the weather.** Your zoo's sky changes with the wider Solana market.
 
-1. **Find the tokens.** The connected wallet's token mints come from a Solana RPC, with fallback endpoints if the primary is busy.
-2. **Fetch market data.** The app calls `/api/cg/*`. The edge proxy adds the API key on the server, so the key never reaches the browser, and only allow-listed read-only paths are forwarded.
-3. **Cache it.** Each endpoint has its own freshness (30 seconds for prices, 10 minutes for holder data), shared across components and kept across reloads.
-4. **Turn data into a pet.** The engine maps each number to a stat, picks a mood, a species, an evolution stage and traits. The full rules are in [docs/DATA.md](docs/DATA.md).
+## Who it's for
 
-## Quick start
-
-**Requirements:** Node 22+ and [pnpm](https://pnpm.io) (`corepack enable` or `npm i -g pnpm`).
-
-```bash
-git clone https://github.com/armlynobinguar/petto.git
-cd petto
-pnpm install
-cp .env.example .env   # then add your CoinGecko key
-pnpm dev               # http://localhost:5173
-```
-
-No key? The app runs on built-in sample data, so it always demos.
-
-### Environment
-
-```dotenv
-# Server only: used by the Vite dev proxy and api/cg.ts. Never commit it.
-COINGECKO_API_KEY=CG-xxxxxxxxxxxxxxxxxxxx
-COINGECKO_PLAN=pro            # "pro" for Analyst/paid plans, "demo" for a free key
-
-# Browser
-VITE_SOLANA_RPC=https://api.mainnet-beta.solana.com
-VITE_SOLANA_RPC_FALLBACKS=https://solana-rpc.publicnode.com
-VITE_USE_MOCK=false           # "true" forces sample data
-```
-
-| Variable                    | Where   | Purpose                                                     |
-| --------------------------- | ------- | ----------------------------------------------------------- |
-| `COINGECKO_API_KEY`         | Server  | Added to requests by the proxy. **Never commit it.**        |
-| `COINGECKO_PLAN`            | Server  | `pro` (pro-api.coingecko.com) or `demo` (api.coingecko.com) |
-| `VITE_SOLANA_RPC`           | Browser | Primary RPC for reading wallet token balances               |
-| `VITE_SOLANA_RPC_FALLBACKS` | Browser | Comma-separated RPCs tried in order if the primary fails    |
-| `VITE_USE_MOCK`             | Browser | `true` to always use sample data                            |
-| `VITE_EXT_*_URL`            | Browser | Browser-extension store listings, once published            |
-
-## Code tour
-
-### Data → pet stats
-
-Every stat is a 0–100 score from one market number. Log scales keep a $10K pool and a $10M pool on the same bar.
-
-```ts
-// src/pet/engine.ts
-export function statsFor(t: TokenMarket): PetStats {
-  const trades = t.buys24h + t.sells24h;
-  return {
-    health: logScale(t.liquidityUsd, 3, 6), // $1K → 0, $1M → 100
-    hunger: logScale(t.volume24h, 2, 6.2), // $100 → 0, ~$1.6M → 100
-    mood: clamp(50 + t.change24h * 1.5),
-    family: t.holdersChange24h != null ? clamp(50 + t.holdersChange24h * 5) : logScale(t.holders ?? 0, 1, 5),
-    energy: trades > 0 ? clamp((t.buys24h / trades) * 100) : 0,
-  };
-}
-```
-
-### Stats → mood
-
-Rules run top to bottom, so the most urgent state wins.
-
-```ts
-export function moodFor(t: TokenMarket, s: PetStats): Mood {
-  if (t.liquidityUsd < 500) return 'ghost';
-  if (s.health < 15) return 'critical';
-  if (s.health < 35 || t.change24h < -30 || s.energy < 30) return 'sick';
-  if (s.hunger < 30) return 'hungry';
-  if (s.mood > 70 && s.energy > 55 && s.health > 60) return 'thriving';
-  return 'happy';
-}
-```
-
-### Making a pet from any token
-
-```ts
-import { getToken } from './lib/coingecko';
-import { makePet } from './pet/engine';
-
-const bonk = await getToken('DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263');
-const pet = makePet(bonk, 'Ember');
-// → { species: 'puppo', stage: 'Legend', mood: 'happy', traits: ['Whale Magnet', …], accessory: 'crown', … }
-```
-
-### Rendering it
-
-```tsx
-import { PetSvg } from './components/PetSvg';
-
-<PetSvg species={pet.species} mood={pet.mood} accessory={pet.accessory} size={180} title={`${pet.name}, ${pet.mood}`} />;
-```
-
-### Live data in a component
-
-`useLive` loads, falls back to sample data on failure, and refreshes quietly every 60 seconds while the tab is visible.
-
-```tsx
-import { useZoo } from './lib/data';
-import { useWalletMints } from './wallet/useWalletMints';
-
-function MyZoo() {
-  const wallet = useWalletMints(); // mints held by the connected wallet
-  const zoo = useZoo(wallet.mints); // Pet[] with loading / error / demo flags
-  if (zoo.loading) return <LoadingPets />;
-  return zoo.data!.map((pet) => <PetCard key={pet.id} pet={pet} />);
-}
-```
-
-### Adding a CoinGecko endpoint
-
-1. Allow the path in the edge proxy:
-
-   ```ts
-   // api/cg.ts
-   const ALLOWED = [/^onchain\/networks\/solana\//, /^simple\/price$/];
-   ```
-
-2. Give it a cache lifetime in `ttlFor` (client) and `edgeTtl` (edge):
-
-   ```ts
-   // src/lib/cache.ts
-   if (path.endsWith('/info')) return 10 * 60_000;
-   ```
-
-3. Add a pure parser in `src/lib/coingecko.ts`, record a real response in `src/lib/__fixtures__/`, and test the parser against it.
-
-## Project structure
-
-```
-api/
-  cg.ts                 Edge proxy: allow-list, server-side API key, per-endpoint edge cache
-docs/
-  DATA.md               Every stat, mood rule, trait and endpoint
-src/
-  pet/                  Species shapes, mood poses, data → pet engine, chat, battles (+ tests)
-  lib/                  CoinGecko client + parsers, request cache, data hooks, Solana helpers
-  components/           Pet renderer, habitat, sparkline, UI kit, states, hatch modal, chat
-  pages/                Landing, Zoo, Pet profile, Adopt, Arena, Graveyard, Extension
-  wallet/               Wallet provider, connect button, held-token hook
-  data/mock.ts          Sample data (all tokens fictional)
-```
-
-## Testing and quality
-
-```bash
-pnpm typecheck          # TypeScript
-pnpm lint               # ESLint (CI runs with --max-warnings 0)
-pnpm format:check       # Prettier
-pnpm test               # Vitest: engine, species, chat, cache, parsers
-pnpm build              # production bundle in dist/
-```
-
-The parser tests run against real responses recorded from the CoinGecko API:
-
-```ts
-// src/lib/coingecko.test.ts
-it('reads holder count and top-10 share', () => {
-  const h = parseHolders(info);
-  expect(h.count).toBeGreaterThan(1_000_000);
-  expect(h.top10Pct).toBeCloseTo(40.55, 1);
-});
-```
-
-CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs all of the above on every pull request and fails if a `.env` file is ever committed.
-
-## Deployment
-
-Petto is deployed on Vercel: **https://petto-dusky.vercel.app**
-
-```bash
-vercel link
-vercel env add COINGECKO_API_KEY production   # paste the key when prompted
-vercel env add COINGECKO_PLAN production      # pro
-vercel deploy --prod
-```
-
-[`vercel.json`](vercel.json) routes `/api/cg/*` to the edge proxy and everything else to the single-page app. [`.vercelignore`](.vercelignore) keeps local env files out of uploads.
+- **Holders** who want an easy, fun way to keep an eye on their bag
+- **Newcomers** who find charts intimidating
+- **Communities** who want a mascot that reacts to their token in real time
 
 ## Roadmap
 
-- [x] **Day 1:** live CoinGecko data, caching, tests, CI, Vercel deploy
-- [ ] **Day 2:** pets minted as Solana NFTs; holder growth for every Zoo pet
-- [ ] **Day 3:** living NFT metadata and share images
-- [ ] **Day 4:** AI pet chat grounded in trades and top traders
-- [ ] **Day 5:** Blinks and SOL tips
-- [ ] **Day 6:** database, season leaderboard, automatic Graveyard
-- [ ] **Day 7:** browser extension (toolbar popup + badge on token pages)
-- [ ] **Day 8:** polish, mobile, onboarding
-- [ ] **Day 9:** production launch and submission
+- [x] Live pets for any Solana token
+- [ ] Pets as collectible Solana NFTs that change as the token changes
+- [ ] Shareable pet cards for X
+- [ ] A smarter pet chat
+- [ ] Tips and actions straight from social posts
+- [ ] Season leaderboards
+- [ ] Browser extension that shows the pet on the sites you already use
+- [ ] Mobile polish and onboarding
 
-## Attribution
+## For developers
 
-Market data **[Powered by CoinGecko API](https://www.coingecko.com/en/api)**. Wallet connection via the [Solana Wallet Adapter](https://github.com/anza-xyz/wallet-adapter).
+```bash
+pnpm install
+cp .env.example .env   # add a CoinGecko API key
+pnpm dev
+```
+
+## Credits
+
+Data by [CoinGecko API](https://www.coingecko.com/en/api) · Built on [Solana](https://solana.com)
 
 Petto is a hackathon project. Nothing here is financial advice; pets are for fun.
