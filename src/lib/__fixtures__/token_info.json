@@ -1,0 +1,21 @@
+{
+ "data": {
+  "id": "solana_DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+  "type": "token",
+  "attributes": {
+   "address": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+   "name": "Bonk",
+   "symbol": "Bonk",
+   "holders": {
+    "count": 1021334,
+    "distribution_percentage": {
+     "top_10": "40.5518",
+     "11_20": "9.802",
+     "21_40": "11.6985",
+     "rest": "37.9477"
+    },
+    "last_updated": "2026-12-03T00:03:02Z"
+   }
+  }
+ }
+}
