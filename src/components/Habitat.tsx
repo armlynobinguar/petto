@@ -11,7 +11,12 @@ export function Habitat({ pet, weather, height = 320, onClean }: { pet: Pet; wea
   const napping = t.volume24h < 5_000 && pet.mood !== 'ghost';
 
   return (
-    <div className="stage" style={{ height, background: SKY[weather], alignItems: 'flex-end' }} aria-label={`${pet.name}'s habitat, weather ${weather}`}>
+    <div
+      className="stage"
+      role="group"
+      style={{ height, background: SKY[weather], alignItems: 'flex-end' }}
+      aria-label={`${pet.name}'s habitat: ${weather}${napping ? ', napping' : ''}${messes ? `, ${messes} mess${messes > 1 ? 'es' : ''} to clean` : ''}`}
+    >
       <svg viewBox="0 0 400 140" preserveAspectRatio="xMidYMin slice" style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: 140 }} aria-hidden>
         {weather === 'sunny' ? (
           <g transform="translate(330 50)">
@@ -49,7 +54,7 @@ export function Habitat({ pet, weather, height = 320, onClean }: { pet: Pet; wea
         />
       </div>
       {napping && (
-        <span className="display" style={{ position: 'absolute', right: '30%', top: '35%', fontSize: 26, transform: 'rotate(-8deg)' }} aria-label="napping">
+        <span className="display" style={{ position: 'absolute', right: '30%', top: '35%', fontSize: 26, transform: 'rotate(-8deg)' }} aria-hidden="true">
           Z<small style={{ fontSize: 18 }}>z</small>
           <small style={{ fontSize: 13 }}>z</small>
         </span>

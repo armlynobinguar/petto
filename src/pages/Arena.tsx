@@ -132,10 +132,11 @@ export function Arena() {
           </Card>
           <div className="card" style={{ padding: 0, overflowX: 'auto' }}>
             <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 14 }}>
+              <caption className="sr-only">Season 1 leaderboard: rank, trainer, top pet and points</caption>
               <thead>
                 <tr style={{ background: 'var(--yellow)' }}>
                   {['#', 'Trainer', 'Top pet', 'Pts'].map((h) => (
-                    <th key={h} style={{ textAlign: h === 'Pts' ? 'right' : 'left', padding: 10, borderBottom: 'var(--border)' }}>
+                    <th key={h} scope="col" style={{ textAlign: h === 'Pts' ? 'right' : 'left', padding: 10, borderBottom: 'var(--border)' }}>
                       {h}
                     </th>
                   ))}
