@@ -9,7 +9,11 @@ interface Props {
 /** Brutal-style area sparkline: thick ink line, green when up, red when down. */
 export function Sparkline({ values, width = 320, height = 90, label }: Props) {
   if (values.length < 2) {
-    return <div className="muted" style={{ height, display: 'flex', alignItems: 'center' }}>Not enough price history yet.</div>;
+    return (
+      <div className="muted" style={{ height, display: 'flex', alignItems: 'center' }}>
+        Not enough price history yet.
+      </div>
+    );
   }
   const pad = 4;
   const min = Math.min(...values);

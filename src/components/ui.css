@@ -11,7 +11,9 @@
   font: 15px var(--font-display);
   text-decoration: none;
   cursor: pointer;
-  transition: transform 80ms ease, box-shadow 80ms ease;
+  transition:
+    transform 80ms ease,
+    box-shadow 80ms ease;
 }
 
 .btn:hover {

@@ -7,8 +7,7 @@ import { Landing } from './pages/Landing';
 import { PettoWalletProvider } from './wallet/WalletProvider';
 
 // The landing page ships in the main bundle; every other page loads on demand.
-const named = <K extends string>(load: () => Promise<Record<K, React.ComponentType>>, name: K) =>
-  lazy(() => load().then((m) => ({ default: m[name] })));
+const named = <K extends string>(load: () => Promise<Record<K, React.ComponentType>>, name: K) => lazy(() => load().then((m) => ({ default: m[name] })));
 const Zoo = named(() => import('./pages/Zoo'), 'Zoo');
 const PetProfile = named(() => import('./pages/PetProfile'), 'PetProfile');
 const Adopt = named(() => import('./pages/Adopt'), 'Adopt');

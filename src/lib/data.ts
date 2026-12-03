@@ -27,12 +27,7 @@ export const REFRESH_MS = 60_000;
  * catches up as soon as the tab comes back. A failed quiet refresh keeps the
  * data already on screen.
  */
-export function useLive<T>(
-  load: () => Promise<T>,
-  fallback: (() => T) | undefined,
-  deps: unknown[],
-  refreshMs: number | null = REFRESH_MS,
-): AsyncState<T> {
+export function useLive<T>(load: () => Promise<T>, fallback: (() => T) | undefined, deps: unknown[], refreshMs: number | null = REFRESH_MS): AsyncState<T> {
   const [state, setState] = useState<Omit<AsyncState<T>, 'reload'>>({ data: undefined, loading: true, error: undefined, demo: false, updatedAt: undefined });
   const [tick, setTick] = useState({ n: 0, quiet: false });
   const reload = useCallback(() => setTick((t) => ({ n: t.n + 1, quiet: false })), []);
@@ -86,7 +81,13 @@ export function useLive<T>(
 }
 
 const named = (t: TokenMarket) => makePet(t, adoptedName(t.address));
-const mockPets = () => [...getAdoptions().map((a) => MOCK_HOT_EGGS.find((m) => m.address === a.address)).filter((t): t is TokenMarket => !!t), ...MOCK_TOKENS].map(named);
+const mockPets = () =>
+  [
+    ...getAdoptions()
+      .map((a) => MOCK_HOT_EGGS.find((m) => m.address === a.address))
+      .filter((t): t is TokenMarket => !!t),
+    ...MOCK_TOKENS,
+  ].map(named);
 
 /**
  * Pets for the connected wallet's mints plus anything adopted on this device.
@@ -131,9 +132,7 @@ export function useHotEggs() {
     async () => {
       const [trending, fresh] = await Promise.all([getTrendingPools(), getNewPools()]);
       const seen = new Set<string>();
-      return [...fresh.slice(0, 6), ...trending]
-        .filter((t) => (seen.has(t.address) ? false : (seen.add(t.address), true)))
-        .slice(0, 12);
+      return [...fresh.slice(0, 6), ...trending].filter((t) => (seen.has(t.address) ? false : (seen.add(t.address), true))).slice(0, 12);
     },
     () => MOCK_HOT_EGGS,
     [],

@@ -92,7 +92,10 @@ export function Arena() {
                 <>
                   <div className="stack" style={{ gap: 8 }}>
                     {result.rounds.map((r) => (
-                      <div key={r.name} style={{ border: 'var(--border)', display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) 150px minmax(0, 1fr)', textAlign: 'center' }}>
+                      <div
+                        key={r.name}
+                        style={{ border: 'var(--border)', display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) 150px minmax(0, 1fr)', textAlign: 'center' }}
+                      >
                         <span className="display" style={{ padding: 10, background: r.winner === 'a' ? 'var(--mint)' : 'var(--paper)' }}>
                           {r.a}
                         </span>

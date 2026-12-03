@@ -27,8 +27,8 @@ export function Landing() {
           <Sticker tilt={-2}>BUILT ON SOLANA</Sticker>
           <h1 className="hero__title">YOUR TOKEN, ALIVE.</h1>
           <p className="hero__lead">
-            Petto turns any Solana token into a pet. Volume feeds it, new holders cheer it up, and if liquidity drains, it gets sick.
-            You see a token's health at a glance.
+            Petto turns any Solana token into a pet. Volume feeds it, new holders cheer it up, and if liquidity drains, it gets sick. You see a token's health
+            at a glance.
           </p>
           <div className="row" style={{ gap: 14 }}>
             <LinkButton to="/zoo" variant="primary" size="lg">

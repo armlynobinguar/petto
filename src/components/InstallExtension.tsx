@@ -40,7 +40,6 @@ function StoreLink({ b, className, style, children }: { b: BrowserInfo; classNam
   );
 }
 
-
 /**
  * "Add to <your browser>" button. `linksOnly` renders the "also on" row instead.
  */
@@ -73,11 +72,7 @@ export function InstallExtension({ compact, linksOnly }: { compact?: boolean; li
   }
 
   return (
-    <StoreLink
-      b={b}
-      className={`btn ${compact ? '' : 'btn--primary btn--lg'}`}
-      style={{ paddingLeft: 10 }}
-    >
+    <StoreLink b={b} className={`btn ${compact ? '' : 'btn--primary btn--lg'}`} style={{ paddingLeft: 10 }}>
       <Glyph b={b} size={compact ? 32 : 44} />
       ADD TO {b.name.toUpperCase()}
     </StoreLink>

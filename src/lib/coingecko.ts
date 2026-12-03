@@ -12,7 +12,10 @@ const BASE = '/api/cg';
 const NETWORK = 'solana';
 
 export class CoinGeckoError extends Error {
-  constructor(public status: number, message: string) {
+  constructor(
+    public status: number,
+    message: string,
+  ) {
     super(message);
   }
 }
@@ -198,10 +201,7 @@ export const getNewPools = () => poolList('new_pools');
 
 /** Hourly candles for the last `hours` hours: [timestamp, open, high, low, close, volume]. */
 export async function getOhlcv(poolAddress: string, hours = 24): Promise<number[][]> {
-  const res = await get<{ data: { attributes: { ohlcv_list: number[][] } } }>(
-    `/onchain/networks/${NETWORK}/pools/${poolAddress}/ohlcv/hour`,
-    { limit: hours },
-  );
+  const res = await get<{ data: { attributes: { ohlcv_list: number[][] } } }>(`/onchain/networks/${NETWORK}/pools/${poolAddress}/ohlcv/hour`, { limit: hours });
   return res.data.attributes.ohlcv_list.slice().reverse();
 }
 

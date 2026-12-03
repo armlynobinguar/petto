@@ -5,7 +5,6 @@ import { PetSvg } from './PetSvg';
 import { TokenLogo } from './TokenLogo';
 import { Chip } from './ui';
 
-
 export function PetCard({ pet }: { pet: Pet }) {
   return (
     <Link to={`/pet/${pet.token.address}`} className="card card--shadow stack" style={{ gap: 8, textDecoration: 'none', padding: 10 }}>

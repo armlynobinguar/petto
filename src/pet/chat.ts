@@ -30,7 +30,9 @@ export function reply(pet: Pet, question: string): string {
     return `Last hour ${fmtPct(t.change1h)}, last day ${fmtPct(t.change24h)}. I'm ${pet.ageDays} days old and a ${pet.stage} now.`;
   }
   if (/\b(holders?|friends?|family)\b/.test(q)) {
-    return t.holders ? `I have ${fmtNum(t.holders)} holders${t.holdersChange24h != null ? ` (${fmtPct(t.holdersChange24h)} today)` : ''}.` : "I can't count my holders right now.";
+    return t.holders
+      ? `I have ${fmtNum(t.holders)} holders${t.holdersChange24h != null ? ` (${fmtPct(t.holdersChange24h)} today)` : ''}.`
+      : "I can't count my holders right now.";
   }
   if (/\b(evolve|grow|next|adult|legend)\b/.test(q)) {
     const next = pet.stage === 'Baby' ? '$250K' : pet.stage === 'Teen' ? '$1M' : pet.stage === 'Adult' ? '$10M' : null;

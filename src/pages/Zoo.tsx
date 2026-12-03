@@ -44,7 +44,11 @@ export function Zoo() {
           ) : zoo.loading ? (
             <LoadingPets />
           ) : zoo.error ? (
-            <ErrorBox title="COULDN'T READ YOUR ZOO" body="We couldn't load market data for your tokens right now. Check your connection and try again." onRetry={zoo.reload} />
+            <ErrorBox
+              title="COULDN'T READ YOUR ZOO"
+              body="We couldn't load market data for your tokens right now. Check your connection and try again."
+              onRetry={zoo.reload}
+            />
           ) : !pet ? (
             <EmptyZoo />
           ) : (
@@ -118,7 +122,9 @@ export function Zoo() {
               <div className="display" style={{ fontSize: 18 }}>
                 RAID: ${raid.token.symbol}
               </div>
-              <p style={{ margin: '6px 0 12px' }}>{raid.name} is {raid.mood}. Rally holders to give it a shield.</p>
+              <p style={{ margin: '6px 0 12px' }}>
+                {raid.name} is {raid.mood}. Rally holders to give it a shield.
+              </p>
               <Link to={`/pet/${raid.token.address}`} className="btn btn--dark">
                 JOIN RAID
               </Link>
