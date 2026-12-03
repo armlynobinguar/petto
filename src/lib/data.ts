@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { MOCK_HOT_EGGS, MOCK_SOL_CHANGE, MOCK_TOKENS } from '../data/mock';
 import { makePet, type Pet, type TokenMarket } from '../pet/engine';
 import { adoptedName, getAdoptions } from './adoptions';
@@ -12,33 +12,68 @@ export interface AsyncState<T> {
   error: Error | undefined;
   /** True when the result came from built-in sample data. */
   demo: boolean;
+  /** When the data was last loaded successfully. */
+  updatedAt: number | undefined;
   reload: () => void;
 }
+
+export const REFRESH_MS = 60_000;
 
 /**
  * Runs a live loader; if it fails (no key, rate limit, network) and a fallback
  * is given, shows sample data instead so demos never dead-end.
+ *
+ * Live data refreshes quietly every `refreshMs` while the tab is visible, and
+ * catches up as soon as the tab comes back. A failed quiet refresh keeps the
+ * data already on screen.
  */
-export function useLive<T>(load: () => Promise<T>, fallback: (() => T) | undefined, deps: unknown[]): AsyncState<T> {
-  const [state, setState] = useState<Omit<AsyncState<T>, 'reload'>>({ data: undefined, loading: true, error: undefined, demo: false });
-  const [tick, setTick] = useState(0);
-  const reload = useCallback(() => setTick((t) => t + 1), []);
+export function useLive<T>(
+  load: () => Promise<T>,
+  fallback: (() => T) | undefined,
+  deps: unknown[],
+  refreshMs: number | null = REFRESH_MS,
+): AsyncState<T> {
+  const [state, setState] = useState<Omit<AsyncState<T>, 'reload'>>({ data: undefined, loading: true, error: undefined, demo: false, updatedAt: undefined });
+  const [tick, setTick] = useState({ n: 0, quiet: false });
+  const reload = useCallback(() => setTick((t) => ({ n: t.n + 1, quiet: false })), []);
+  const loadRef = useRef(load);
+  loadRef.current = load;
 
   useEffect(() => {
     let alive = true;
-    setState((s) => ({ ...s, loading: true, error: undefined }));
-    const run = USE_MOCK && fallback ? Promise.reject(new Error('mock mode')) : load();
+    if (!tick.quiet) setState((s) => ({ ...s, loading: true, error: undefined }));
+    const run = USE_MOCK && fallback ? Promise.reject(new Error('mock mode')) : loadRef.current();
     run
-      .then((data) => alive && setState({ data, loading: false, error: undefined, demo: false }))
+      .then((data) => alive && setState({ data, loading: false, error: undefined, demo: false, updatedAt: Date.now() }))
       .catch((error: Error) => {
         if (!alive) return;
-        if (fallback) setState({ data: fallback(), loading: false, error: undefined, demo: true });
-        else setState({ data: undefined, loading: false, error, demo: false });
+        if (tick.quiet) return setState((s) => ({ ...s, loading: false }));
+        if (fallback) setState({ data: fallback(), loading: false, error: undefined, demo: true, updatedAt: undefined });
+        else setState({ data: undefined, loading: false, error, demo: false, updatedAt: undefined });
       });
     return () => {
       alive = false;
     };
   }, [...deps, tick]);
+
+  // Quiet background refresh; skipped in sample-data mode.
+  const live = !state.demo && !USE_MOCK && refreshMs != null;
+  const updatedAt = state.updatedAt;
+  useEffect(() => {
+    if (!live) return;
+    const quiet = () => setTick((t) => ({ n: t.n + 1, quiet: true }));
+    const id = window.setInterval(() => {
+      if (document.visibilityState === 'visible') quiet();
+    }, refreshMs);
+    const onVisible = () => {
+      if (document.visibilityState === 'visible' && (!updatedAt || Date.now() - updatedAt > refreshMs)) quiet();
+    };
+    document.addEventListener('visibilitychange', onVisible);
+    return () => {
+      window.clearInterval(id);
+      document.removeEventListener('visibilitychange', onVisible);
+    };
+  }, [live, refreshMs, updatedAt]);
 
   return { ...state, reload };
 }
@@ -104,5 +139,5 @@ export function useSolChange() {
 
 /** Looks up any token address for the adopt/search flow. No fallback: unknown tokens get the error state. */
 export function useTokenLookup(address: string | null) {
-  return useLive<TokenMarket | null>(async () => (address ? getToken(address) : null), undefined, [address]);
+  return useLive<TokenMarket | null>(async () => (address ? getToken(address) : null), undefined, [address], null);
 }
