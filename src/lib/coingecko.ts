@@ -25,7 +25,7 @@ async function get<T>(path: string, params: Record<string, string | number> = {}
 
 // ---- Raw response shapes (only the fields we read) ----
 
-interface PoolAttrs {
+export interface PoolAttrs {
   address: string;
   name: string;
   base_token_price_usd?: string | null;
@@ -38,7 +38,7 @@ interface PoolAttrs {
   volume_usd?: { h24?: string | null };
 }
 
-interface TokenAttrs {
+export interface TokenAttrs {
   address: string;
   name: string;
   symbol: string;
@@ -50,14 +50,14 @@ interface TokenAttrs {
   volume_usd?: { h24?: string | null };
 }
 
-interface Resource<A> {
+export interface Resource<A> {
   id: string;
   type: string;
   attributes: A;
   relationships?: Record<string, { data?: { id: string; type: string } | { id: string; type: string }[] }>;
 }
 
-interface Envelope<D> {
+export interface Envelope<D> {
   data: D;
   included?: Resource<TokenAttrs & PoolAttrs>[];
 }
@@ -93,10 +93,51 @@ function firstPool(res: Resource<TokenAttrs>, included?: Resource<TokenAttrs & P
   return pool?.attributes;
 }
 
+// ---- Pure parsers (exported for tests) ----
+
+/** Mints that are quote currencies, never the "pet" side of a pool. */
+const QUOTE_MINTS = new Set([
+  'So11111111111111111111111111111111111111112', // wSOL
+  'EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v', // USDC
+  'Es9vMFrzaCERmJfrF4H2FYD4KLNaKXYsT1Lk4mRBTsq', // USDT
+]);
+
+const mintOf = (id?: string) => id?.replace(/^solana_/, '');
+
+export function parseToken(res: Envelope<Resource<TokenAttrs>>): TokenMarket {
+  return fromToken(res.data.attributes, firstPool(res.data, res.included));
+}
+
+export function parseTokens(res: Envelope<Resource<TokenAttrs>[]>): TokenMarket[] {
+  return res.data.map((t) => fromToken(t.attributes, firstPool(t, res.included)));
+}
+
+/**
+ * Pools → one TokenMarket per token. Uses the non-quote side of each pool
+ * (some pools list SOL/USDC as the base) and keeps the first pool per token.
+ */
+export function parsePools(res: Envelope<Resource<PoolAttrs>[]>): TokenMarket[] {
+  const tokens = new Map((res.included ?? []).filter((i) => i.type === 'token').map((i) => [i.id, i.attributes]));
+  const relId = (p: Resource<PoolAttrs>, key: string) => {
+    const rel = p.relationships?.[key]?.data;
+    return Array.isArray(rel) ? rel[0]?.id : rel?.id;
+  };
+  const seen = new Set<string>();
+  const out: TokenMarket[] = [];
+  for (const p of res.data) {
+    let id = relId(p, 'base_token');
+    if (QUOTE_MINTS.has(mintOf(id) ?? '')) id = relId(p, 'quote_token');
+    const token = id ? tokens.get(id) : undefined;
+    if (!token || seen.has(token.address) || QUOTE_MINTS.has(token.address)) continue;
+    seen.add(token.address);
+    out.push(fromToken({ ...token, price_usd: null, total_reserve_in_usd: null, volume_usd: undefined, market_cap_usd: null, fdv_usd: null }, p.attributes));
+  }
+  return out;
+}
+
 /** One token with its top pool. */
 export async function getToken(address: string): Promise<TokenMarket> {
-  const res = await get<Envelope<Resource<TokenAttrs>>>(`/onchain/networks/${NETWORK}/tokens/${address}`, { include: 'top_pools' });
-  return fromToken(res.data.attributes, firstPool(res.data, res.included));
+  return parseToken(await get<Envelope<Resource<TokenAttrs>>>(`/onchain/networks/${NETWORK}/tokens/${address}`, { include: 'top_pools' }));
 }
 
 /** Up to 30 tokens per call. */
@@ -107,7 +148,7 @@ export async function getTokens(addresses: string[]): Promise<TokenMarket[]> {
     const res = await get<Envelope<Resource<TokenAttrs>[]>>(`/onchain/networks/${NETWORK}/tokens/multi/${chunk.join(',')}`, {
       include: 'top_pools',
     });
-    for (const t of res.data) out.push(fromToken(t.attributes, firstPool(t, res.included)));
+    out.push(...parseTokens(res));
   }
   return out;
 }
@@ -125,17 +166,7 @@ export async function getHolders(address: string): Promise<number | undefined> {
 }
 
 async function poolList(kind: 'trending_pools' | 'new_pools'): Promise<TokenMarket[]> {
-  const res = await get<Envelope<Resource<PoolAttrs>[]>>(`/onchain/networks/${NETWORK}/${kind}`, { include: 'base_token' });
-  const tokens = new Map((res.included ?? []).filter((i) => i.type === 'token').map((i) => [i.id, i.attributes]));
-  return res.data
-    .map((p) => {
-      const rel = p.relationships?.base_token?.data;
-      const id = Array.isArray(rel) ? rel[0]?.id : rel?.id;
-      const token = id ? tokens.get(id) : undefined;
-      if (!token) return null;
-      return fromToken({ ...token, price_usd: null, total_reserve_in_usd: null, volume_usd: undefined, market_cap_usd: null, fdv_usd: null }, p.attributes);
-    })
-    .filter((t): t is TokenMarket => t !== null);
+  return parsePools(await get<Envelope<Resource<PoolAttrs>[]>>(`/onchain/networks/${NETWORK}/${kind}`, { include: 'base_token,quote_token' }));
 }
 
 export const getTrendingPools = () => poolList('trending_pools');
