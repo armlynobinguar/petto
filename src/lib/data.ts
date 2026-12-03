@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { MOCK_HOT_EGGS, MOCK_SOL_CHANGE, MOCK_TOKENS } from '../data/mock';
 import { makePet, type Pet, type TokenMarket } from '../pet/engine';
 import { adoptedName, getAdoptions } from './adoptions';
-import { getHolders, getNewPools, getSolChange24h, getToken, getTokens, getTrendingPools } from './coingecko';
+import { getHolders, getNewPools, getOhlcv, getSolChange24h, getToken, getTokens, getTrendingPools } from './coingecko';
 
 export const USE_MOCK = import.meta.env.VITE_USE_MOCK === 'true';
 
@@ -135,6 +135,41 @@ export function useHotEggs() {
 
 export function useSolChange() {
   return useLive<number>(getSolChange24h, () => MOCK_SOL_CHANGE, []);
+}
+
+export interface Candle {
+  t: number;
+  open: number;
+  high: number;
+  low: number;
+  close: number;
+  volume: number;
+}
+
+/** Smooth fake candles for sample pets, ending at the token's price and matching its 24h move. */
+export function sampleCandles(t: TokenMarket, hours = 24): Candle[] {
+  const start = t.priceUsd / (1 + t.change24h / 100);
+  const now = Math.floor(Date.now() / 36e5) * 3600;
+  return Array.from({ length: hours }, (_, i) => {
+    const p = i / (hours - 1);
+    const wobble = Math.sin(i * 1.7 + t.symbol.length) * 0.02;
+    const close = start + (t.priceUsd - start) * p + start * wobble;
+    return { t: now - (hours - 1 - i) * 3600, open: close, high: close * 1.01, low: close * 0.99, close, volume: t.volume24h / hours };
+  });
+}
+
+/** Hourly candles for a pet's main pool, oldest first. */
+export function useCandles(token: TokenMarket | undefined, hours = 24) {
+  return useLive<Candle[]>(
+    async () => {
+      if (!token?.poolAddress) throw new Error('no pool');
+      const rows = await getOhlcv(token.poolAddress, hours);
+      return rows.map(([t, open, high, low, close, volume]) => ({ t, open, high, low, close, volume }));
+    },
+    token ? () => sampleCandles(token, hours) : undefined,
+    [token?.poolAddress, hours],
+    5 * 60_000,
+  );
 }
 
 /** Looks up any token address for the adopt/search flow. No fallback: unknown tokens get the error state. */
