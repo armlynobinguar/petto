@@ -4,28 +4,10 @@ import { DemoBanner, LoadingPets } from '../components/States';
 import { Button, Card, Sticker } from '../components/ui';
 import { MOCK_LEADERBOARD } from '../data/mock';
 import { useZoo } from '../lib/data';
-import { fmtPct, fmtUsd, type Pet } from '../pet/engine';
+import { battle } from '../pet/battle';
+import type { Pet } from '../pet/engine';
 import { MOOD_STAGE } from '../pet/species';
 import { useWalletMints } from '../wallet/useWalletMints';
-
-interface Round {
-  name: string;
-  a: string;
-  b: string;
-  winner: 'a' | 'b' | 'tie';
-}
-
-/** Three rounds on the last 24h; best of three wins. */
-export function battle(a: Pet, b: Pet): { rounds: Round[]; winner: Pet | null } {
-  const cmp = (x: number, y: number): Round['winner'] => (x > y ? 'a' : y > x ? 'b' : 'tie');
-  const rounds: Round[] = [
-    { name: 'PRICE 24H', a: fmtPct(a.token.change24h), b: fmtPct(b.token.change24h), winner: cmp(a.token.change24h, b.token.change24h) },
-    { name: 'VOLUME', a: fmtUsd(a.token.volume24h), b: fmtUsd(b.token.volume24h), winner: cmp(a.token.volume24h, b.token.volume24h) },
-    { name: 'BUY PRESSURE', a: `${Math.round(a.stats.energy)}%`, b: `${Math.round(b.stats.energy)}%`, winner: cmp(a.stats.energy, b.stats.energy) },
-  ];
-  const score = rounds.reduce((s, r) => s + (r.winner === 'a' ? 1 : r.winner === 'b' ? -1 : 0), 0);
-  return { rounds, winner: score > 0 ? a : score < 0 ? b : null };
-}
 
 function Fighter({ pet, label }: { pet: Pet; label: string }) {
   return (
@@ -110,7 +92,10 @@ export function Arena() {
                 <>
                   <div className="stack" style={{ gap: 8 }}>
                     {result.rounds.map((r) => (
-                      <div key={r.name} style={{ border: 'var(--border)', display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) 150px minmax(0, 1fr)', textAlign: 'center' }}>
+                      <div
+                        key={r.name}
+                        style={{ border: 'var(--border)', display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) 150px minmax(0, 1fr)', textAlign: 'center' }}
+                      >
                         <span className="display" style={{ padding: 10, background: r.winner === 'a' ? 'var(--mint)' : 'var(--paper)' }}>
                           {r.a}
                         </span>
@@ -147,10 +132,11 @@ export function Arena() {
           </Card>
           <div className="card" style={{ padding: 0, overflowX: 'auto' }}>
             <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 14 }}>
+              <caption className="sr-only">Season 1 leaderboard: rank, trainer, top pet and points</caption>
               <thead>
                 <tr style={{ background: 'var(--yellow)' }}>
                   {['#', 'Trainer', 'Top pet', 'Pts'].map((h) => (
-                    <th key={h} style={{ textAlign: h === 'Pts' ? 'right' : 'left', padding: 10, borderBottom: 'var(--border)' }}>
+                    <th key={h} scope="col" style={{ textAlign: h === 'Pts' ? 'right' : 'left', padding: 10, borderBottom: 'var(--border)' }}>
                       {h}
                     </th>
                   ))}

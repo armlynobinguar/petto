@@ -5,7 +5,7 @@ import { Card } from '../components/ui';
 const STEPS = [
   { n: 1, title: 'PIN PETTO', body: 'Open the extensions menu (the puzzle piece in the toolbar) and pin Petto so your pets are one click away.' },
   { n: 2, title: 'CONNECT A WALLET', body: 'Read-only. We hatch one pet per token you hold. Skip it to just browse.' },
-  { n: 3, title: 'VISIT A TOKEN PAGE', body: "Open any Solana token on a DEX or explorer. Its pet pops up in the corner with a health check." },
+  { n: 3, title: 'VISIT A TOKEN PAGE', body: 'Open any Solana token on a DEX or explorer. Its pet pops up in the corner with a health check.' },
 ];
 
 export function Extension() {

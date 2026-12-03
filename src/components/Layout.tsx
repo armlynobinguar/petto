@@ -1,4 +1,5 @@
-import { NavLink, Outlet, Link } from 'react-router-dom';
+import { NavLink, Outlet, Link, useLocation } from 'react-router-dom';
+import { ErrorBoundary } from './ErrorBoundary';
 import { ConnectButton } from '../wallet/ConnectButton';
 import './layout.css';
 
@@ -10,6 +11,7 @@ const NAV = [
 ];
 
 export function Layout() {
+  const { pathname } = useLocation();
   return (
     <div className="layout">
       <a href="#main" className="skip-link">
@@ -31,7 +33,9 @@ export function Layout() {
         </div>
       </header>
       <main id="main">
-        <Outlet />
+        <ErrorBoundary resetKey={pathname}>
+          <Outlet />
+        </ErrorBoundary>
       </main>
       <footer className="site-footer">
         <div className="container site-footer__inner">

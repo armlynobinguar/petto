@@ -30,12 +30,23 @@ export default async function handler(req: Request): Promise<Response> {
     headers: { accept: 'application/json', [demo ? 'x-cg-demo-api-key' : 'x-cg-pro-api-key']: key },
   });
 
-  return new Response(upstream.body, {
-    status: upstream.status,
-    headers: {
-      'content-type': upstream.headers.get('content-type') ?? 'application/json',
-      // Market data changes quickly but not per-request; share it briefly at the edge.
-      'cache-control': 'public, s-maxage=30, stale-while-revalidate=60',
-    },
-  });
+  const headers: Record<string, string> = {
+    'content-type': upstream.headers.get('content-type') ?? 'application/json',
+    // Share successful responses at the edge for as long as the data stays meaningful;
+    // never cache errors so a rate-limit blip doesn't stick.
+    'cache-control': upstream.ok ? `public, s-maxage=${edgeTtl(path)}, stale-while-revalidate=${edgeTtl(path) * 2}` : 'no-store',
+  };
+  const retryAfter = upstream.headers.get('retry-after');
+  if (retryAfter) headers['retry-after'] = retryAfter;
+
+  return new Response(upstream.body, { status: upstream.status, headers });
+}
+
+/** Seconds a response may be shared at the edge, by endpoint. Mirrors the client cache. */
+export function edgeTtl(path: string): number {
+  if (path.includes('/ohlcv/')) return 300;
+  if (path.endsWith('/info')) return 600;
+  if (path.includes('trending_pools') || path.includes('new_pools')) return 60;
+  if (path.startsWith('simple/')) return 60;
+  return 30;
 }

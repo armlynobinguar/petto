@@ -3,7 +3,7 @@ import { HatchModal } from '../components/HatchModal';
 import { EggSvg } from '../components/PetSvg';
 import { DemoBanner, ErrorBox, NotTracked } from '../components/States';
 import { Button, Chip, SectionTitle } from '../components/ui';
-import { useHotEggs, useTokenLookup } from '../lib/data';
+import { useHotEggs, useTokenLookup, type EggList } from '../lib/data';
 import { fmtUsd, poolAgeHours, speciesFor, type TokenMarket } from '../pet/engine';
 import { SPECIES } from '../pet/species';
 
@@ -47,8 +47,14 @@ function EggRow({ t, onHatch }: { t: TokenMarket; onHatch: () => void }) {
   );
 }
 
+const TABS: { id: EggList; label: string }[] = [
+  { id: 'trending', label: 'TRENDING' },
+  { id: 'new', label: 'BRAND NEW' },
+];
+
 export function Adopt() {
-  const eggs = useHotEggs();
+  const [list, setList] = useState<EggList>('trending');
+  const eggs = useHotEggs(list);
   const [query, setQuery] = useState('');
   const [lookup, setLookup] = useState<string | null>(null);
   const [invalid, setInvalid] = useState(false);
@@ -97,23 +103,43 @@ export function Adopt() {
       )}
       {lookup && !found.loading && (found.error || found.data === null) && <NotTracked address={lookup} onBack={() => setLookup(null)} />}
 
-      <SectionTitle title="HOT EGGS" aside="Trending and brand-new Solana pools" />
-      {eggs.demo && <DemoBanner>Showing sample eggs. Add a CoinGecko key to see live trending pools.</DemoBanner>}
-      {eggs.loading ? (
-        <div className="stack" style={{ gap: 12 }} role="status">
-          {Array.from({ length: 4 }).map((_, i) => (
-            <div key={i} className="skeleton" style={{ height: 90 }} />
-          ))}
-        </div>
-      ) : eggs.error ? (
-        <ErrorBox title="NO EGGS RIGHT NOW" body="We couldn't load trending pools." onRetry={eggs.reload} />
-      ) : (
-        <div className="grid-auto" style={{ ['--min' as string]: 'min(420px, 100%)', ['--gap' as string]: '14px' }}>
-          {eggs.data!.map((t) => (
-            <EggRow key={t.address} t={t} onHatch={() => setHatching(t)} />
-          ))}
-        </div>
-      )}
+      <SectionTitle title="HOT EGGS" aside={list === 'new' ? 'Pools that just launched on Solana' : 'Trending Solana pools right now'} />
+      <div role="tablist" aria-label="Egg lists" className="row" style={{ gap: 8 }}>
+        {TABS.map((tab) => (
+          <Button
+            key={tab.id}
+            id={`tab-${tab.id}`}
+            role="tab"
+            size="sm"
+            aria-selected={list === tab.id}
+            aria-controls="egg-panel"
+            variant={list === tab.id ? 'dark' : 'light'}
+            onClick={() => setList(tab.id)}
+          >
+            {tab.label}
+          </Button>
+        ))}
+      </div>
+      {eggs.demo && <DemoBanner>Showing sample eggs. Add a CoinGecko key to see live pools.</DemoBanner>}
+      <div id="egg-panel" role="tabpanel" aria-labelledby={`tab-${list}`} className="stack" style={{ gap: 12 }}>
+        {eggs.loading ? (
+          <div className="stack" style={{ gap: 12 }} role="status">
+            {Array.from({ length: 4 }).map((_, i) => (
+              <div key={i} className="skeleton" style={{ height: 90 }} />
+            ))}
+          </div>
+        ) : eggs.error ? (
+          <ErrorBox title="NO EGGS RIGHT NOW" body="We couldn't load pools from CoinGecko." onRetry={eggs.reload} />
+        ) : eggs.data!.length === 0 ? (
+          <p>No eggs in this list right now. Try the other tab.</p>
+        ) : (
+          <div className="grid-auto" style={{ ['--min' as string]: 'min(420px, 100%)', ['--gap' as string]: '14px' }}>
+            {eggs.data!.map((t) => (
+              <EggRow key={t.address} t={t} onHatch={() => setHatching(t)} />
+            ))}
+          </div>
+        )}
+      </div>
       <span className="muted" style={{ fontWeight: 700 }}>
         Adopt within a pool's first hour for a 1% shot at a legendary Draggo. Data by CoinGecko API.
       </span>

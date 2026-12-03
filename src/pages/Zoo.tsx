@@ -1,13 +1,13 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Habitat } from '../components/Habitat';
-import { MOOD_CHIP, PetCard } from '../components/PetCard';
+import { PetCard } from '../components/PetCard';
 import { DemoBanner, EmptyZoo, ErrorBox, LoadingPets } from '../components/States';
 import { Card, Chip, LinkButton, SectionTitle, Sticker } from '../components/ui';
 import { MOCK_QUESTS } from '../data/mock';
 import { useSolChange, useZoo } from '../lib/data';
 import { fmtPct, petSays, weatherFor, type Pet } from '../pet/engine';
-import { MOOD_LABEL } from '../pet/species';
+import { MOOD_CHIP, MOOD_LABEL } from '../pet/species';
 import { useWalletMints } from '../wallet/useWalletMints';
 
 /** Show whoever needs attention first. */
@@ -33,10 +33,22 @@ export function Zoo() {
       {zoo.demo && <DemoBanner />}
       <div className="split">
         <div className="split__main">
-          {wallet.loading || zoo.loading ? (
+          {wallet.loading ? (
+            <LoadingPets label="Reading your wallet…" />
+          ) : wallet.error ? (
+            <ErrorBox
+              title="COULDN'T READ YOUR WALLET"
+              body="The Solana RPC didn't answer. Public RPCs are often busy, so try again in a moment."
+              onRetry={wallet.reload}
+            />
+          ) : zoo.loading ? (
             <LoadingPets />
           ) : zoo.error ? (
-            <ErrorBox title="COULDN'T READ YOUR ZOO" body="We couldn't load market data for your tokens right now. Check your connection and try again." onRetry={zoo.reload} />
+            <ErrorBox
+              title="COULDN'T READ YOUR ZOO"
+              body="We couldn't load market data for your tokens right now. Check your connection and try again."
+              onRetry={zoo.reload}
+            />
           ) : !pet ? (
             <EmptyZoo />
           ) : (
@@ -110,7 +122,9 @@ export function Zoo() {
               <div className="display" style={{ fontSize: 18 }}>
                 RAID: ${raid.token.symbol}
               </div>
-              <p style={{ margin: '6px 0 12px' }}>{raid.name} is {raid.mood}. Rally holders to give it a shield.</p>
+              <p style={{ margin: '6px 0 12px' }}>
+                {raid.name} is {raid.mood}. Rally holders to give it a shield.
+              </p>
               <Link to={`/pet/${raid.token.address}`} className="btn btn--dark">
                 JOIN RAID
               </Link>

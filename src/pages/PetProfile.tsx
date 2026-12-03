@@ -4,17 +4,41 @@ import { PetChat } from '../components/PetChat';
 import { PetSvg } from '../components/PetSvg';
 import { DemoBanner, ErrorBox } from '../components/States';
 import { Card, Chip, StatBar, Sticker } from '../components/ui';
-import { usePet } from '../lib/data';
-import { fmtNum, fmtPct, fmtUsd, petSays, shortAddr, type Pet } from '../pet/engine';
+import { useCandles, usePet } from '../lib/data';
+import { Sparkline } from '../components/Sparkline';
+import { fmtNum, fmtPct, fmtUsd, petSays, shortAddr, type Pet, type TokenMarket } from '../pet/engine';
 import { ACCESSORIES, MOOD_LABEL, MOOD_STAGE, SPECIES } from '../pet/species';
 
 function diary(p: Pet) {
   const t = p.token;
   const entries = [{ day: p.ageDays, tag: MOOD_LABEL[p.mood], text: petSays(p), bg: MOOD_STAGE[p.mood] }];
   if (t.change24h > 25) entries.push({ day: p.ageDays, tag: 'BIG DAY', text: `Up ${fmtPct(t.change24h)}! Fireworks!!`, bg: 'var(--mint)' });
-  if (p.stage !== 'Baby') entries.push({ day: Math.max(1, Math.floor(p.ageDays / 2)), tag: 'EVOLVED', text: `I grew into a ${p.stage}. Feeling big.`, bg: 'var(--sky)' });
+  if (p.stage !== 'Baby')
+    entries.push({ day: Math.max(1, Math.floor(p.ageDays / 2)), tag: 'EVOLVED', text: `I grew into a ${p.stage}. Feeling big.`, bg: 'var(--sky)' });
   entries.push({ day: 1, tag: 'HATCHED', text: `Hello world! I'm a ${SPECIES[p.species].name} and I'm ready.`, bg: 'var(--paper)' });
   return entries;
+}
+
+function PriceCard({ token, sample }: { token: TokenMarket; sample: boolean }) {
+  const candles = useCandles(sample ? { ...token, poolAddress: undefined } : token);
+  const closes = (candles.data ?? []).map((c) => c.close);
+  const change = closes.length > 1 ? ((closes[closes.length - 1] - closes[0]) / closes[0]) * 100 : token.change24h;
+  return (
+    <Card className="stack" style={{ gap: 8 }}>
+      <div className="row" style={{ justifyContent: 'space-between' }}>
+        <span className="display" style={{ fontSize: 18 }}>
+          LAST 24 HOURS
+        </span>
+        <Chip bg={change >= 0 ? 'var(--mint)' : 'var(--alarm)'}>{fmtPct(change)}</Chip>
+      </div>
+      {candles.loading ? (
+        <div className="skeleton" style={{ height: 90 }} role="status" aria-label="Loading price chart" />
+      ) : (
+        <Sparkline values={closes} label={`Price over the last 24 hours, ${fmtPct(change)}`} />
+      )}
+      <span className="muted">Hourly closes{candles.demo ? ' (sample)' : ''} · Data by CoinGecko API</span>
+    </Card>
+  );
 }
 
 export function PetProfile() {
@@ -93,6 +117,7 @@ export function PetProfile() {
             ))}
             <span className="muted">Data by CoinGecko API</span>
           </Card>
+          <PriceCard token={t} sample={pet.demo} />
         </section>
 
         <section className="split__main">
@@ -110,7 +135,11 @@ export function PetProfile() {
           <div className="stack" style={{ gap: 10 }}>
             <h2 style={{ fontSize: 24 }}>DIARY</h2>
             {diary(p).map((d, i) => (
-              <div key={i} className="card card--shadow" style={{ display: 'grid', gridTemplateColumns: '84px minmax(0, 1fr)', gap: 12, alignItems: 'center', padding: 10 }}>
+              <div
+                key={i}
+                className="card card--shadow"
+                style={{ display: 'grid', gridTemplateColumns: '84px minmax(0, 1fr)', gap: 12, alignItems: 'center', padding: 10 }}
+              >
                 <span className="display" style={{ border: 'var(--border)', background: d.bg, textAlign: 'center', padding: 6, fontSize: 13 }}>
                   DAY {d.day}
                 </span>
@@ -127,8 +156,20 @@ export function PetProfile() {
           <div className="stack" style={{ gap: 10 }}>
             <h2 style={{ fontSize: 24 }}>TRAITS & ACCESSORIES</h2>
             <div className="row" style={{ gap: 8 }}>
-              {p.traits.length ? p.traits.map((tr) => <Chip key={tr} bg="var(--mint)">{tr}</Chip>) : <span className="muted">No traits earned yet.</span>}
-              {p.accessory && <Chip bg={ACCESSORIES[p.accessory].fill === '#111111' ? 'var(--pink)' : ACCESSORIES[p.accessory].fill}>Wearing: {ACCESSORIES[p.accessory].name}</Chip>}
+              {p.traits.length ? (
+                p.traits.map((tr) => (
+                  <Chip key={tr} bg="var(--mint)">
+                    {tr}
+                  </Chip>
+                ))
+              ) : (
+                <span className="muted">No traits earned yet.</span>
+              )}
+              {p.accessory && (
+                <Chip bg={ACCESSORIES[p.accessory].fill === '#111111' ? 'var(--pink)' : ACCESSORIES[p.accessory].fill}>
+                  Wearing: {ACCESSORIES[p.accessory].name}
+                </Chip>
+              )}
             </div>
           </div>
 

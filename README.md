@@ -22,34 +22,37 @@ React 19 · TypeScript · Vite · React Router · Solana wallet adapter (Wallet 
 
 ## Getting started
 
+Requires Node 22+ and [pnpm](https://pnpm.io) (`corepack enable` or `npm i -g pnpm`).
+
 ```bash
-npm install
+pnpm install
 cp .env.example .env   # add your CoinGecko key
-npm run dev
+pnpm dev
 ```
 
 Without a key the app runs on built-in sample data, so it always demos.
 
 ### Environment
 
-| Variable | Where | Purpose |
-|---|---|---|
+| Variable            | Where       | Purpose                                                                     |
+| ------------------- | ----------- | --------------------------------------------------------------------------- |
 | `COINGECKO_API_KEY` | server only | CoinGecko key, added by the dev proxy / edge function. **Never commit it.** |
-| `COINGECKO_PLAN` | server only | `pro` (Analyst & paid plans) or `demo` |
-| `VITE_SOLANA_RPC` | browser | RPC used to read wallet token balances |
-| `VITE_USE_MOCK` | browser | `true` to force sample data |
-| `VITE_EXT_*_URL` | browser | Store listings for the browser extension, once published |
+| `COINGECKO_PLAN`    | server only | `pro` (Analyst & paid plans) or `demo`                                      |
+| `VITE_SOLANA_RPC`   | browser     | RPC used to read wallet token balances                                      |
+| `VITE_USE_MOCK`     | browser     | `true` to force sample data                                                 |
+| `VITE_EXT_*_URL`    | browser     | Store listings for the browser extension, once published                    |
 
 The browser never sees the CoinGecko key: requests go to `/api/cg/*`, which the Vite dev server (locally) or `api/cg.ts` (Vercel Edge, in production) forwards with the key attached.
 
 ## Scripts
 
-| Command | What it does |
-|---|---|
-| `npm run dev` | Dev server with the CoinGecko proxy |
-| `npm run typecheck` | TypeScript check |
-| `npm run build` | Typecheck + production build to `dist/` |
-| `npm run preview` | Serve the production build |
+| Command          | What it does                            |
+| ---------------- | --------------------------------------- |
+| `pnpm dev`       | Dev server with the CoinGecko proxy     |
+| `pnpm typecheck` | TypeScript check                        |
+| `pnpm build`     | Typecheck + production build to `dist/` |
+| `pnpm test`      | Unit tests (Vitest)                     |
+| `pnpm preview`   | Serve the production build              |
 
 ## Deploy
 
@@ -65,6 +68,10 @@ src/components/        Pet renderer, habitat, UI kit, states, hatch modal, chat
 src/pages/             Landing, Zoo, Pet profile, Adopt, Arena, Graveyard, Extension
 src/data/mock.ts       Sample data (all tokens fictional)
 ```
+
+## How data becomes a pet
+
+See [docs/DATA.md](docs/DATA.md) for every stat, mood rule, trait and endpoint.
 
 ## Data attribution
 

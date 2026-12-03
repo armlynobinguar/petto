@@ -15,8 +15,7 @@ export interface PosePaths {
   accY: number;
 }
 
-const dot = (x: number, y: number, r: number) =>
-  `M${x - r} ${y} a${r} ${r} 0 1 0 ${2 * r} 0 a${r} ${r} 0 1 0 -${2 * r} 0`;
+const dot = (x: number, y: number, r: number) => `M${x - r} ${y} a${r} ${r} 0 1 0 ${2 * r} 0 a${r} ${r} 0 1 0 -${2 * r} 0`;
 
 /** Builds the face, tint and effects for a species in a given mood. */
 export function pose(s: SpeciesShape, mood: Mood, accessory?: AccessoryId | null): PosePaths {
@@ -27,8 +26,18 @@ export function pose(s: SpeciesShape, mood: Mood, accessory?: AccessoryId | null
   const r = s.eyeR_;
   let body = s.body;
   const p: PosePaths = {
-    body, earsFill: '', opacity: 1, eyesFill: '', eyesStroke: '', mouth: '', mouthFill: 'none',
-    fx: '', fxFill: 'none', acc: '', accFill: 'none', accY: 0,
+    body,
+    earsFill: '',
+    opacity: 1,
+    eyesFill: '',
+    eyesStroke: '',
+    mouth: '',
+    mouthFill: 'none',
+    fx: '',
+    fxFill: 'none',
+    acc: '',
+    accFill: 'none',
+    accY: 0,
   };
 
   switch (mood) {
@@ -65,9 +74,7 @@ export function pose(s: SpeciesShape, mood: Mood, accessory?: AccessoryId | null
       body = '#C9C3D6';
       break;
     case 'ghost':
-      p.eyesStroke =
-        `M${lx - 4} ${ly - 4} l8 8 M${lx + 4} ${ly - 4} l-8 8 ` +
-        `M${rx - 4} ${ry - 4} l8 8 M${rx + 4} ${ry - 4} l-8 8`;
+      p.eyesStroke = `M${lx - 4} ${ly - 4} l8 8 M${lx + 4} ${ly - 4} l-8 8 ` + `M${rx - 4} ${ry - 4} l8 8 M${rx + 4} ${ry - 4} l-8 8`;
       p.mouth = `M${mx - 5} ${my + 3} Q${mx} ${my - 2} ${mx + 5} ${my + 3}`;
       body = '#FFFFFF';
       p.opacity = 0.6;

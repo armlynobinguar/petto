@@ -10,6 +10,19 @@ export default defineConfig(({ mode }) => {
 
   return {
     plugins: [react()],
+    build: {
+      rolldownOptions: {
+        output: {
+          // Long-lived vendor chunks: app deploys don't bust the cached Solana/React code.
+          codeSplitting: {
+            groups: [
+              { name: 'solana', test: /node_modules[\\/](@solana|@wallet-standard|bn\.js|bs58|buffer|borsh|superstruct|rpc-websockets|@noble)/ },
+              { name: 'react', test: /node_modules[\\/](react|react-dom|react-router|react-router-dom|scheduler)[\\/]/ },
+            ],
+          },
+        },
+      },
+    },
     server: {
       proxy: {
         '/api/cg': {

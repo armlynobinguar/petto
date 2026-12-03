@@ -6,9 +6,7 @@ type Variant = 'primary' | 'dark' | 'light' | 'mint';
 type Size = 'sm' | 'md' | 'lg';
 
 function btnClass(variant: Variant, size: Size, block?: boolean) {
-  return ['btn', variant !== 'light' && `btn--${variant}`, size !== 'md' && `btn--${size}`, block && 'btn--block']
-    .filter(Boolean)
-    .join(' ');
+  return ['btn', variant !== 'light' && `btn--${variant}`, size !== 'md' && `btn--${size}`, block && 'btn--block'].filter(Boolean).join(' ');
 }
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
@@ -59,9 +57,7 @@ export function Card({
   style?: CSSProperties;
   className?: string;
 }) {
-  const cls = ['card', shadow === 'lg' ? 'card--shadow-lg' : shadow ? 'card--shadow' : '', dark ? 'card--dark' : '', className ?? '']
-    .filter(Boolean)
-    .join(' ');
+  const cls = ['card', shadow === 'lg' ? 'card--shadow-lg' : shadow ? 'card--shadow' : '', dark ? 'card--dark' : '', className ?? ''].filter(Boolean).join(' ');
   return (
     <div className={cls} style={style}>
       {children}
@@ -110,7 +106,11 @@ export function SectionTitle({ title, aside }: { title: string; aside?: ReactNod
   return (
     <div className="section-title">
       <h2>{title}</h2>
-      {aside && <span className="muted" style={{ fontWeight: 700 }}>{aside}</span>}
+      {aside && (
+        <span className="muted" style={{ fontWeight: 700 }}>
+          {aside}
+        </span>
+      )}
     </div>
   );
 }

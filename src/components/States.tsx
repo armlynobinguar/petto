@@ -52,7 +52,11 @@ export function EmptyZoo() {
 
 export function ErrorBox({ title, body, onRetry }: { title: string; body: string; onRetry?: () => void }) {
   return (
-    <div className="card card--shadow stack" style={{ alignItems: 'center', gap: 14, padding: 32, textAlign: 'center', background: 'var(--paper)' }} role="alert">
+    <div
+      className="card card--shadow stack"
+      style={{ alignItems: 'center', gap: 14, padding: 32, textAlign: 'center', background: 'var(--paper)' }}
+      role="alert"
+    >
       <PetSvg species="froggo" mood="sick" size={110} />
       <h2 style={{ fontSize: 28 }}>{title}</h2>
       <p style={{ maxWidth: 460, lineHeight: 1.5 }}>{body}</p>
@@ -69,7 +73,13 @@ export function NotTracked({ address, onBack }: { address: string; onBack: () =>
   return (
     <div className="card card--shadow stack" style={{ alignItems: 'center', gap: 14, padding: 32, textAlign: 'center' }}>
       <svg viewBox="0 0 120 130" width="110" height="120" aria-hidden>
-        <path d="M60 10 C90 10 102 60 102 80 C102 102 84 116 60 116 C36 116 18 102 18 80 C18 60 30 10 60 10 Z" fill="#ddd" stroke="#111" strokeWidth="5" strokeDasharray="10 7" />
+        <path
+          d="M60 10 C90 10 102 60 102 80 C102 102 84 116 60 116 C36 116 18 102 18 80 C18 60 30 10 60 10 Z"
+          fill="#ddd"
+          stroke="#111"
+          strokeWidth="5"
+          strokeDasharray="10 7"
+        />
         <path d="M50 54 Q50 42 60 42 Q72 42 72 54 Q72 62 62 66 L62 76 M62 88 v2" fill="none" stroke="#111" strokeWidth="6" strokeLinecap="round" />
       </svg>
       <h2 style={{ fontSize: 28 }}>WE CAN'T SEE THIS TOKEN YET</h2>

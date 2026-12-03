@@ -30,7 +30,16 @@ export function Graveyard() {
             const n = g.respects + (respects[g.pet] ?? 0);
             return (
               <article key={g.pet} style={{ border: '3px solid var(--paper)', background: '#1E1E2A' }}>
-                <div style={{ position: 'relative', height: 230, display: 'flex', alignItems: 'flex-end', justifyContent: 'center', borderBottom: '3px solid var(--paper)' }}>
+                <div
+                  style={{
+                    position: 'relative',
+                    height: 230,
+                    display: 'flex',
+                    alignItems: 'flex-end',
+                    justifyContent: 'center',
+                    borderBottom: '3px solid var(--paper)',
+                  }}
+                >
                   <svg viewBox="0 0 120 140" width="120" height="140" aria-hidden style={{ position: 'absolute', bottom: 0 }}>
                     <path d="M24 140 L24 60 Q24 22 60 22 Q96 22 96 60 L96 140 Z" fill="#55556A" stroke="#fff" strokeWidth="3" />
                     <path d="M44 62 h32 M60 48 v40" stroke="#fff" strokeWidth="4" strokeLinecap="round" />
