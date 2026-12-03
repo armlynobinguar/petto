@@ -133,6 +133,16 @@ export const MOOD_LABEL: Record<Mood, string> = {
   ghost: 'GHOST',
 };
 
+/** Chip colour for each mood. */
+export const MOOD_CHIP: Record<Mood, string> = {
+  thriving: 'var(--mint)',
+  happy: 'var(--mint)',
+  hungry: 'var(--pink)',
+  sick: 'var(--alarm)',
+  critical: 'var(--alarm)',
+  ghost: 'var(--gray)',
+};
+
 export const ACCESSORIES: Record<AccessoryId, { name: string; how: string; fill: string }> = {
   party: { name: 'Party hat', how: '1-month birthday', fill: '#9FD8FF' },
   cap: { name: 'Early bird cap', how: 'Bought in the first hour', fill: '#7CF5C4' },

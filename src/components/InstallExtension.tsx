@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { BROWSERS, INSTALLABLE, detectBrowser, isMobile, type BrowserId, type BrowserInfo } from '../lib/browser';
+import { INSTALLABLE, isMobile, type BrowserInfo } from '../lib/browser';
+import { useBrowser } from '../lib/useBrowser';
 
 function Glyph({ b, size = 36 }: { b: BrowserInfo; size?: number }) {
   return (
@@ -40,13 +40,6 @@ function StoreLink({ b, className, style, children }: { b: BrowserInfo; classNam
   );
 }
 
-export function useBrowser() {
-  const [id, setId] = useState<BrowserId>('chrome');
-  useEffect(() => {
-    detectBrowser().then(setId);
-  }, []);
-  return BROWSERS[id];
-}
 
 /**
  * "Add to <your browser>" button. `linksOnly` renders the "also on" row instead.

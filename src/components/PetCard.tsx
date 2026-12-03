@@ -1,18 +1,10 @@
 import { Link } from 'react-router-dom';
 import { fmtUsd, type Pet } from '../pet/engine';
-import { MOOD_LABEL, MOOD_STAGE, SPECIES } from '../pet/species';
+import { MOOD_CHIP, MOOD_LABEL, MOOD_STAGE, SPECIES } from '../pet/species';
 import { PetSvg } from './PetSvg';
 import { TokenLogo } from './TokenLogo';
 import { Chip } from './ui';
 
-export const MOOD_CHIP: Record<string, string> = {
-  thriving: 'var(--mint)',
-  happy: 'var(--mint)',
-  hungry: 'var(--pink)',
-  sick: 'var(--alarm)',
-  critical: 'var(--alarm)',
-  ghost: 'var(--gray)',
-};
 
 export function PetCard({ pet }: { pet: Pet }) {
   return (

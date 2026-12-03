@@ -36,24 +36,31 @@ export function useLive<T>(
   const [state, setState] = useState<Omit<AsyncState<T>, 'reload'>>({ data: undefined, loading: true, error: undefined, demo: false, updatedAt: undefined });
   const [tick, setTick] = useState({ n: 0, quiet: false });
   const reload = useCallback(() => setTick((t) => ({ n: t.n + 1, quiet: false })), []);
+  // Callers pass fresh closures each render; read the latest through refs and
+  // let `deps` (the inputs the caller declares) decide when to reload.
   const loadRef = useRef(load);
+  const fallbackRef = useRef(fallback);
   loadRef.current = load;
+  fallbackRef.current = fallback;
 
   useEffect(() => {
     let alive = true;
+    const fb = fallbackRef.current;
     if (!tick.quiet) setState((s) => ({ ...s, loading: true, error: undefined }));
-    const run = USE_MOCK && fallback ? Promise.reject(new Error('mock mode')) : loadRef.current();
+    const run = USE_MOCK && fb ? Promise.reject(new Error('mock mode')) : loadRef.current();
     run
       .then((data) => alive && setState({ data, loading: false, error: undefined, demo: false, updatedAt: Date.now() }))
       .catch((error: Error) => {
         if (!alive) return;
         if (tick.quiet) return setState((s) => ({ ...s, loading: false }));
-        if (fallback) setState({ data: fallback(), loading: false, error: undefined, demo: true, updatedAt: undefined });
+        if (fb) setState({ data: fb(), loading: false, error: undefined, demo: true, updatedAt: undefined });
         else setState({ data: undefined, loading: false, error, demo: false, updatedAt: undefined });
       });
     return () => {
       alive = false;
     };
+    // `deps` is the caller's dependency list for `load`, so it can't be checked statically.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [...deps, tick]);
 
   // Quiet background refresh; skipped in sample-data mode.

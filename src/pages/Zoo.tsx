@@ -1,13 +1,13 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Habitat } from '../components/Habitat';
-import { MOOD_CHIP, PetCard } from '../components/PetCard';
+import { PetCard } from '../components/PetCard';
 import { DemoBanner, EmptyZoo, ErrorBox, LoadingPets } from '../components/States';
 import { Card, Chip, LinkButton, SectionTitle, Sticker } from '../components/ui';
 import { MOCK_QUESTS } from '../data/mock';
 import { useSolChange, useZoo } from '../lib/data';
 import { fmtPct, petSays, weatherFor, type Pet } from '../pet/engine';
-import { MOOD_LABEL } from '../pet/species';
+import { MOOD_CHIP, MOOD_LABEL } from '../pet/species';
 import { useWalletMints } from '../wallet/useWalletMints';
 
 /** Show whoever needs attention first. */
