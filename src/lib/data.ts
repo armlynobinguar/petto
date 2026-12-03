@@ -73,7 +73,7 @@ export function usePet(address: string | undefined) {
     async () => {
       if (!address) throw new Error('no address');
       const [token, holders] = await Promise.all([getToken(address), getHolders(address)]);
-      return makePet({ ...token, holders: holders ?? token.holders }, adoptedName(address));
+      return makePet({ ...token, holders: holders.count ?? token.holders, top10HolderPct: holders.top10Pct }, adoptedName(address));
     },
     () => {
       const t = [...MOCK_TOKENS, ...MOCK_HOT_EGGS].find((m) => m.address === address) ?? MOCK_TOKENS[0];

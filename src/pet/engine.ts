@@ -16,6 +16,8 @@ export interface TokenMarket {
   sells24h: number;
   holders?: number;
   holdersChange24h?: number;
+  /** % of supply held by the top 10 wallets. */
+  top10HolderPct?: number;
   poolAddress?: string;
   poolCreatedAt?: string;
 }

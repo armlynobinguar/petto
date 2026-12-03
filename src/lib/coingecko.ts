@@ -153,15 +153,35 @@ export async function getTokens(addresses: string[]): Promise<TokenMarket[]> {
   return out;
 }
 
-/** Holder count, when the plan exposes it. */
-export async function getHolders(address: string): Promise<number | undefined> {
+export interface HolderInfo {
+  count?: number;
+  /** % of supply held by the top 10 wallets. */
+  top10Pct?: number;
+}
+
+export interface TokenInfoResponse {
+  data: {
+    attributes: {
+      holders?: {
+        count?: number | null;
+        distribution_percentage?: { top_10?: string | null } | null;
+      } | null;
+    };
+  };
+}
+
+export function parseHolders(res: TokenInfoResponse): HolderInfo {
+  const h = res.data.attributes.holders;
+  const top10 = num(h?.distribution_percentage?.top_10);
+  return { count: h?.count ?? undefined, top10Pct: top10 > 0 ? top10 : undefined };
+}
+
+/** Holder count and concentration, when the plan exposes them. */
+export async function getHolders(address: string): Promise<HolderInfo> {
   try {
-    const res = await get<{ data: { attributes: { holders?: { count?: number | null } } } }>(
-      `/onchain/networks/${NETWORK}/tokens/${address}/info`,
-    );
-    return res.data.attributes.holders?.count ?? undefined;
+    return parseHolders(await get<TokenInfoResponse>(`/onchain/networks/${NETWORK}/tokens/${address}/info`));
   } catch {
-    return undefined;
+    return {};
   }
 }
 
