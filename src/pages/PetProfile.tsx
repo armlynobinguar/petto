@@ -4,8 +4,9 @@ import { PetChat } from '../components/PetChat';
 import { PetSvg } from '../components/PetSvg';
 import { DemoBanner, ErrorBox } from '../components/States';
 import { Card, Chip, StatBar, Sticker } from '../components/ui';
-import { usePet } from '../lib/data';
-import { fmtNum, fmtPct, fmtUsd, petSays, shortAddr, type Pet } from '../pet/engine';
+import { useCandles, usePet } from '../lib/data';
+import { Sparkline } from '../components/Sparkline';
+import { fmtNum, fmtPct, fmtUsd, petSays, shortAddr, type Pet, type TokenMarket } from '../pet/engine';
 import { ACCESSORIES, MOOD_LABEL, MOOD_STAGE, SPECIES } from '../pet/species';
 
 function diary(p: Pet) {
@@ -15,6 +16,30 @@ function diary(p: Pet) {
   if (p.stage !== 'Baby') entries.push({ day: Math.max(1, Math.floor(p.ageDays / 2)), tag: 'EVOLVED', text: `I grew into a ${p.stage}. Feeling big.`, bg: 'var(--sky)' });
   entries.push({ day: 1, tag: 'HATCHED', text: `Hello world! I'm a ${SPECIES[p.species].name} and I'm ready.`, bg: 'var(--paper)' });
   return entries;
+}
+
+function PriceCard({ token, sample }: { token: TokenMarket; sample: boolean }) {
+  const candles = useCandles(sample ? { ...token, poolAddress: undefined } : token);
+  const closes = (candles.data ?? []).map((c) => c.close);
+  const change = closes.length > 1 ? ((closes[closes.length - 1] - closes[0]) / closes[0]) * 100 : token.change24h;
+  return (
+    <Card className="stack" style={{ gap: 8 }}>
+      <div className="row" style={{ justifyContent: 'space-between' }}>
+        <span className="display" style={{ fontSize: 18 }}>
+          LAST 24 HOURS
+        </span>
+        <Chip bg={change >= 0 ? 'var(--mint)' : 'var(--alarm)'}>{fmtPct(change)}</Chip>
+      </div>
+      {candles.loading ? (
+        <div className="skeleton" style={{ height: 90 }} role="status" aria-label="Loading price chart" />
+      ) : (
+        <Sparkline values={closes} label={`Price over the last 24 hours, ${fmtPct(change)}`} />
+      )}
+      <span className="muted">
+        Hourly closes{candles.demo ? ' (sample)' : ''} · Data by CoinGecko API
+      </span>
+    </Card>
+  );
 }
 
 export function PetProfile() {
@@ -93,6 +118,7 @@ export function PetProfile() {
             ))}
             <span className="muted">Data by CoinGecko API</span>
           </Card>
+          <PriceCard token={t} sample={pet.demo} />
         </section>
 
         <section className="split__main">
