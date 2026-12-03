@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { MOCK_HOT_EGGS, MOCK_SOL_CHANGE, MOCK_TOKENS } from '../data/mock';
-import { makePet, type Pet, type TokenMarket } from '../pet/engine';
+import { makePet, poolAgeHours, type Pet, type TokenMarket } from '../pet/engine';
 import { adoptedName, getAdoptions } from './adoptions';
 import { getHolders, getNewPools, getOhlcv, getSolChange24h, getToken, getTokens, getTrendingPools } from './coingecko';
 
@@ -127,15 +127,17 @@ export function usePet(address: string | undefined) {
 }
 
 /** Trending + brand-new pools, deduped, as eggs ready to adopt. */
-export function useHotEggs() {
+export type EggList = 'trending' | 'new';
+
+/** Brand-new pools (under 12h old) in the sample data stand in for the live new-pools list. */
+const sampleEggs = (list: EggList) => MOCK_HOT_EGGS.filter((t) => poolAgeHours(t) < 12 === (list === 'new'));
+
+/** Eggs ready to adopt: trending pools or brand-new pools. */
+export function useHotEggs(list: EggList) {
   return useLive<TokenMarket[]>(
-    async () => {
-      const [trending, fresh] = await Promise.all([getTrendingPools(), getNewPools()]);
-      const seen = new Set<string>();
-      return [...fresh.slice(0, 6), ...trending].filter((t) => (seen.has(t.address) ? false : (seen.add(t.address), true))).slice(0, 12);
-    },
-    () => MOCK_HOT_EGGS,
-    [],
+    async () => (list === 'new' ? getNewPools() : getTrendingPools()).then((t) => t.slice(0, 12)),
+    () => sampleEggs(list),
+    [list],
   );
 }
 
