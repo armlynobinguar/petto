@@ -69,6 +69,10 @@ src/pages/             Landing, Zoo, Pet profile, Adopt, Arena, Graveyard, Exten
 src/data/mock.ts       Sample data (all tokens fictional)
 ```
 
+## How data becomes a pet
+
+See [docs/DATA.md](docs/DATA.md) for every stat, mood rule, trait and endpoint.
+
 ## Data attribution
 
 Market data by [CoinGecko API](https://www.coingecko.com/en/api). Not financial advice — pets are for fun.
