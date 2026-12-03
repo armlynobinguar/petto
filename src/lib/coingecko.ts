@@ -1,4 +1,5 @@
 import type { TokenMarket } from '../pet/engine';
+import { cached, ttlFor } from './cache';
 
 /**
  * CoinGecko onchain (Solana) client.
@@ -18,9 +19,12 @@ export class CoinGeckoError extends Error {
 
 async function get<T>(path: string, params: Record<string, string | number> = {}): Promise<T> {
   const qs = new URLSearchParams(Object.entries(params).map(([k, v]) => [k, String(v)])).toString();
-  const res = await fetch(`${BASE}${path}${qs ? `?${qs}` : ''}`, { headers: { accept: 'application/json' } });
-  if (!res.ok) throw new CoinGeckoError(res.status, `CoinGecko ${res.status} on ${path}`);
-  return res.json() as Promise<T>;
+  const url = `${BASE}${path}${qs ? `?${qs}` : ''}`;
+  return cached(url, ttlFor(path), async () => {
+    const res = await fetch(url, { headers: { accept: 'application/json' } });
+    if (!res.ok) throw new CoinGeckoError(res.status, `CoinGecko ${res.status} on ${path}`);
+    return res.json() as Promise<T>;
+  });
 }
 
 // ---- Raw response shapes (only the fields we read) ----

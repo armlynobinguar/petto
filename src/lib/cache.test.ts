@@ -1,0 +1,41 @@
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { cached, clearCache, ttlFor } from './cache';
+
+afterEach(() => {
+  clearCache();
+  vi.useRealTimers();
+});
+
+describe('cached', () => {
+  it('shares one in-flight request between callers', async () => {
+    const load = vi.fn(async () => 42);
+    const [a, b] = await Promise.all([cached('k', 1000, load), cached('k', 1000, load)]);
+    expect(a).toBe(42);
+    expect(b).toBe(42);
+    expect(load).toHaveBeenCalledTimes(1);
+  });
+
+  it('serves from cache until the TTL passes', async () => {
+    vi.useFakeTimers();
+    const load = vi.fn(async () => 'v');
+    await cached('k', 1000, load);
+    await cached('k', 1000, load);
+    expect(load).toHaveBeenCalledTimes(1);
+    vi.advanceTimersByTime(1001);
+    await cached('k', 1000, load);
+    expect(load).toHaveBeenCalledTimes(2);
+  });
+
+  it('does not cache failures', async () => {
+    const load = vi.fn().mockRejectedValueOnce(new Error('boom')).mockResolvedValueOnce('ok');
+    await expect(cached('k', 1000, load)).rejects.toThrow('boom');
+    await expect(cached('k', 1000, load)).resolves.toBe('ok');
+  });
+});
+
+describe('ttlFor', () => {
+  it('keeps slow-moving data longer', () => {
+    expect(ttlFor('/onchain/networks/solana/tokens/x/info')).toBeGreaterThan(ttlFor('/onchain/networks/solana/tokens/x'));
+    expect(ttlFor('/onchain/networks/solana/pools/p/ohlcv/hour')).toBe(300_000);
+  });
+});
