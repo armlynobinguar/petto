@@ -1,15 +1,29 @@
+import { lazy, Suspense } from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { Layout } from './components/Layout';
 import { LinkButton } from './components/ui';
 import { PetSvg } from './components/PetSvg';
-import { Adopt } from './pages/Adopt';
-import { Arena } from './pages/Arena';
-import { Extension } from './pages/Extension';
-import { Graveyard } from './pages/Graveyard';
 import { Landing } from './pages/Landing';
-import { PetProfile } from './pages/PetProfile';
-import { Zoo } from './pages/Zoo';
 import { PettoWalletProvider } from './wallet/WalletProvider';
+
+// The landing page ships in the main bundle; every other page loads on demand.
+const named = <K extends string>(load: () => Promise<Record<K, React.ComponentType>>, name: K) =>
+  lazy(() => load().then((m) => ({ default: m[name] })));
+const Zoo = named(() => import('./pages/Zoo'), 'Zoo');
+const PetProfile = named(() => import('./pages/PetProfile'), 'PetProfile');
+const Adopt = named(() => import('./pages/Adopt'), 'Adopt');
+const Arena = named(() => import('./pages/Arena'), 'Arena');
+const Graveyard = named(() => import('./pages/Graveyard'), 'Graveyard');
+const Extension = named(() => import('./pages/Extension'), 'Extension');
+
+function PageLoading() {
+  return (
+    <div className="container page" role="status" aria-live="polite">
+      <div className="skeleton" style={{ height: 320 }} />
+      <span className="sr-only">Loading page…</span>
+    </div>
+  );
+}
 
 function NotFound() {
   return (
@@ -23,6 +37,8 @@ function NotFound() {
   );
 }
 
+const page = (el: React.ReactNode) => <Suspense fallback={<PageLoading />}>{el}</Suspense>;
+
 export function App() {
   return (
     <PettoWalletProvider>
@@ -30,12 +46,12 @@ export function App() {
         <Routes>
           <Route element={<Layout />}>
             <Route index element={<Landing />} />
-            <Route path="zoo" element={<Zoo />} />
-            <Route path="pet/:address" element={<PetProfile />} />
-            <Route path="adopt" element={<Adopt />} />
-            <Route path="arena" element={<Arena />} />
-            <Route path="graveyard" element={<Graveyard />} />
-            <Route path="extension" element={<Extension />} />
+            <Route path="zoo" element={page(<Zoo />)} />
+            <Route path="pet/:address" element={page(<PetProfile />)} />
+            <Route path="adopt" element={page(<Adopt />)} />
+            <Route path="arena" element={page(<Arena />)} />
+            <Route path="graveyard" element={page(<Graveyard />)} />
+            <Route path="extension" element={page(<Extension />)} />
             <Route path="*" element={<NotFound />} />
           </Route>
         </Routes>
