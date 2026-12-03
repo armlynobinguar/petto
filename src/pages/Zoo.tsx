@@ -33,7 +33,15 @@ export function Zoo() {
       {zoo.demo && <DemoBanner />}
       <div className="split">
         <div className="split__main">
-          {wallet.loading || zoo.loading ? (
+          {wallet.loading ? (
+            <LoadingPets label="Reading your wallet…" />
+          ) : wallet.error ? (
+            <ErrorBox
+              title="COULDN'T READ YOUR WALLET"
+              body="The Solana RPC didn't answer. Public RPCs are often busy, so try again in a moment."
+              onRetry={wallet.reload}
+            />
+          ) : zoo.loading ? (
             <LoadingPets />
           ) : zoo.error ? (
             <ErrorBox title="COULDN'T READ YOUR ZOO" body="We couldn't load market data for your tokens right now. Check your connection and try again." onRetry={zoo.reload} />
