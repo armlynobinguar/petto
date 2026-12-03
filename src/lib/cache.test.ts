@@ -33,6 +33,32 @@ describe('cached', () => {
   });
 });
 
+describe('session persistence', () => {
+  it('restores a fresh entry from sessionStorage after memory is lost', async () => {
+    const store = new Map<string, string>();
+    vi.stubGlobal('sessionStorage', {
+      getItem: (k: string) => store.get(k) ?? null,
+      setItem: (k: string, v: string) => void store.set(k, v),
+      removeItem: (k: string) => void store.delete(k),
+      key: (i: number) => [...store.keys()][i] ?? null,
+      get length() {
+        return store.size;
+      },
+    });
+    await cached('persist', 60_000, async () => ({ n: 1 }));
+    expect([...store.keys()]).toContain('petto.cg:persist');
+
+    // Simulate a page reload: memory gone, storage kept.
+    const saved = new Map(store);
+    clearCache();
+    saved.forEach((v, k) => store.set(k, v));
+    const load = vi.fn(async () => ({ n: 2 }));
+    await expect(cached('persist', 60_000, load)).resolves.toEqual({ n: 1 });
+    expect(load).not.toHaveBeenCalled();
+    vi.unstubAllGlobals();
+  });
+});
+
 describe('ttlFor', () => {
   it('keeps slow-moving data longer', () => {
     expect(ttlFor('/onchain/networks/solana/tokens/x/info')).toBeGreaterThan(ttlFor('/onchain/networks/solana/tokens/x'));
