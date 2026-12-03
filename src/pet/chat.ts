@@ -20,6 +20,9 @@ export function reply(pet: Pet, question: string): string {
     if (pet.mood === 'hungry') return `Only ${fmtUsd(t.volume24h)} traded in the last day. I'm not sad, just hungry!`;
     return `I'm good! Price ${fmtPct(t.change24h)} today, ${fmtUsd(t.volume24h)} traded and ${fmtUsd(t.liquidityUsd)} in my pool.`;
   }
+  if (/\b(whales?|top holders?|concentrat\w*)\b/.test(q) && t.top10HolderPct != null) {
+    return `My top 10 holders own ${t.top10HolderPct.toFixed(1)}% of me. ${t.top10HolderPct >= 30 ? 'That’s a lot of whales — big sells from them would hurt.' : 'Nicely spread out, no single whale can sink me.'}`;
+  }
   if (/\b(sold|sell|selling|sells|whales?|dump)\b/.test(q)) {
     return `In the last 24h there were ${fmtNum(t.sells24h)} sells and ${fmtNum(t.buys24h)} buys. I can't see wallet names, just the trades.`;
   }

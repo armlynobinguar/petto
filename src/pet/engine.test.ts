@@ -90,6 +90,13 @@ describe('makePet', () => {
     expect(makePet(base, 'Lily').name).toBe('Lily');
   });
 
+  it('earns Whale Magnet when the top 10 hold 30%+ and wears shades', () => {
+    const pet = makePet(tok({ top10HolderPct: 40.5 }));
+    expect(pet.traits).toContain('Whale Magnet');
+    expect(pet.accessory).toBe('shades');
+    expect(makePet(tok({ top10HolderPct: 12 })).traits).not.toContain('Whale Magnet');
+  });
+
   it('gives Legends a crown', () => {
     expect(makePet(tok({ marketCapUsd: 50_000_000 })).accessory).toBe('crown');
   });

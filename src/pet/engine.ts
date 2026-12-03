@@ -113,7 +113,9 @@ export function traitsFor(t: TokenMarket, s: PetStats): string[] {
   if (poolAgeHours(t) < 24 * 30 && s.health > 50 && t.change24h > -50) out.push('Diamond Paws');
   if (poolAgeHours(t) < 72) out.push('Early Adopter');
   if (s.family > 80) out.push('Crowd Pleaser');
-  if ((t.holders ?? 0) > 10_000) out.push('Whale Magnet');
+  // Whales: the top 10 wallets hold a big slice of supply.
+  if ((t.top10HolderPct ?? 0) >= 30) out.push('Whale Magnet');
+  if ((t.holders ?? 0) > 10_000) out.push('Big Family');
   return out;
 }
 

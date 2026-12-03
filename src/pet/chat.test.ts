@@ -43,6 +43,10 @@ describe('pet chat', () => {
     expect(reply(makePet(tok({ marketCapUsd: 400_000 })), 'when do you evolve?')).toContain('$1M');
   });
 
+  it('talks about whale concentration when it knows it', () => {
+    expect(reply(makePet(tok({ top10HolderPct: 40.55 })), 'any whales?')).toContain('40.5%');
+  });
+
   it('refuses to give financial advice', () => {
     expect(reply(makePet(tok()), 'should I buy?')).toMatch(/not a financial advisor/i);
   });
