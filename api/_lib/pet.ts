@@ -1,7 +1,7 @@
 import { makePet, type Pet } from '../../src/pet/engine';
 import { parseHolders, parseToken, type Envelope, type Resource, type TokenAttrs, type TokenInfoResponse } from '../../src/lib/parse';
 import { isSolanaAddress } from '../../src/nft/address';
-import { edgeTtl, fetchCoinGecko, MissingKeyError } from './coingecko';
+import { cacheControl, edgeTtl, fetchCoinGecko, MissingKeyError } from './coingecko';
 
 /** A failure with the HTTP status the pet endpoints should answer with. */
 export class PetError extends Error {
@@ -54,4 +54,14 @@ export async function loadPet(mint: string): Promise<Pet> {
     }
   }
   return makePet({ ...token, holders: holders.count ?? token.holders, top10HolderPct: holders.top10Pct });
+}
+
+/** Metadata is public and read by wallets, explorers and marketplaces on other origins. */
+export const PUBLIC = { 'access-control-allow-origin': '*' };
+
+export function errorResponse(e: unknown): Response {
+  const err = e instanceof PetError ? e : new PetError(500, 'Something went wrong');
+  const headers: Record<string, string> = { ...PUBLIC, 'content-type': 'application/json', 'cache-control': cacheControl(false, 0) };
+  if (err.retryAfter) headers['retry-after'] = err.retryAfter;
+  return new Response(JSON.stringify({ error: err.message }), { status: err.status, headers });
 }

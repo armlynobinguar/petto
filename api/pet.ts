@@ -12,19 +12,9 @@
  */
 import { buildMetadata } from '../src/nft/metadata';
 import { cacheControl } from './_lib/coingecko';
-import { loadPet, PetError, petTtl } from './_lib/pet';
+import { errorResponse, loadPet, PUBLIC, petTtl } from './_lib/pet';
 
 export const config = { runtime: 'edge' };
-
-/** Metadata is public and read by wallets, explorers and marketplaces on other origins. */
-const PUBLIC = { 'access-control-allow-origin': '*' };
-
-export function errorResponse(e: unknown): Response {
-  const err = e instanceof PetError ? e : new PetError(500, 'Something went wrong');
-  const headers: Record<string, string> = { ...PUBLIC, 'content-type': 'application/json', 'cache-control': cacheControl(false, 0) };
-  if (err.retryAfter) headers['retry-after'] = err.retryAfter;
-  return new Response(JSON.stringify({ error: err.message }), { status: err.status, headers });
-}
 
 export default async function handler(req: Request): Promise<Response> {
   if (req.method !== 'GET' && req.method !== 'HEAD') return new Response('Method not allowed', { status: 405, headers: { allow: 'GET, HEAD' } });
