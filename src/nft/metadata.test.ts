@@ -5,7 +5,7 @@ import token from '../lib/__fixtures__/token.json';
 import info from '../lib/__fixtures__/token_info.json';
 import { buildMetadata, MAX_ONCHAIN_NAME, MetadataError, onchainName, petUrls } from './metadata';
 
-const ORIGIN = 'https://petto-dusky.vercel.app';
+const ORIGIN = 'https://playpetto.xyz';
 const BONK = 'DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263';
 
 // Pool ages depend on "now"; pin it to when the fixtures were recorded.

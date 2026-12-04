@@ -6,7 +6,7 @@
 
 **Your token, alive.** Any Solana token becomes a virtual pet that lives, grows and feels based on how the token is really doing.
 
-[**Try Petto**](https://petto-dusky.vercel.app) · [What makes a pet happy](#how-your-pet-feels) · [Roadmap](#roadmap)
+[**Try Petto**](https://playpetto.xyz) · [What makes a pet happy](#how-your-pet-feels) · [Roadmap](#roadmap)
 
 [![Built on Solana](https://img.shields.io/badge/built%20on-Solana-111111?logo=solana&logoColor=FFE14D)](https://solana.com)
 [![Data by CoinGecko](https://img.shields.io/badge/data%20by-CoinGecko-111111)](https://www.coingecko.com/en/api)
