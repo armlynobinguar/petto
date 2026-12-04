@@ -64,3 +64,49 @@ export function createAssetInstruction({ asset, payer, name, uri }: CreateAssetA
     data: Buffer.from(encodeCreateV1(name, uri)),
   });
 }
+
+/** Key::AssetV1, the first byte of every Core asset account. */
+export const ASSET_V1_KEY = 1;
+
+export interface CoreAsset {
+  owner: string;
+  /** Update authority address, or null when the asset has none. Collection-managed assets report the collection. */
+  updateAuthority: string | null;
+  name: string;
+  uri: string;
+}
+
+const b58 = (bytes: Uint8Array) => new PublicKey(bytes).toBase58();
+
+/**
+ * Reads the fixed head of an AssetV1 account: key, owner, update authority,
+ * name and uri. Plugins after it are ignored. Returns null for anything
+ * that isn't a well-formed asset.
+ */
+export function decodeAsset(data: Uint8Array): CoreAsset | null {
+  const view = new DataView(data.buffer, data.byteOffset, data.byteLength);
+  let at = 0;
+  const take = (n: number) => {
+    if (at + n > data.length) throw new RangeError('truncated');
+    const out = data.subarray(at, at + n);
+    at += n;
+    return out;
+  };
+  const str = () => {
+    const lenAt = at;
+    take(4);
+    const len = view.getUint32(lenAt, true);
+    return new TextDecoder('utf-8', { fatal: true }).decode(take(len));
+  };
+  try {
+    if (take(1)[0] !== ASSET_V1_KEY) return null;
+    const owner = b58(take(32));
+    // UpdateAuthority: 0 = None, 1 = Address(Pubkey), 2 = Collection(Pubkey).
+    const tag = take(1)[0];
+    if (tag > 2) return null;
+    const updateAuthority = tag === 0 ? null : b58(take(32));
+    return { owner, updateAuthority, name: str(), uri: str() };
+  } catch {
+    return null;
+  }
+}
