@@ -1,3 +1,5 @@
+import { Connection } from '@solana/web3.js';
+
 /**
  * Pet NFTs live on Solana devnet for now: free to try, nothing of value at
  * stake. Everything cluster-specific is here so a mainnet switch is one file.
@@ -30,3 +32,10 @@ export function metadataOrigin(location: { origin: string; hostname: string } = 
 
 /** Network fee for a two-signature transaction (5,000 lamports per signature). */
 export const MINT_FEE_LAMPORTS = 10_000;
+
+let connection: Connection | undefined;
+
+/** One shared devnet connection, separate from the app's mainnet one that reads token balances. */
+export function devnetConnection(): Connection {
+  return (connection ??= new Connection(DEVNET_RPC, 'confirmed'));
+}
