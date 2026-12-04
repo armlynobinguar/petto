@@ -48,9 +48,35 @@ From market cap (`market_cap_usd`, falling back to `fdv_usd`, which brand-new po
 | Napping | 24h volume under $5K                                                     |
 | Messes  | sells ÷ buys, rounded down, up to 3                                      |
 
+## Collectible pets (Solana devnet NFTs)
+
+Any live pet can be minted as a [Metaplex Core](https://developers.metaplex.com/core) NFT on Solana devnet from its profile ("Collect this pet"). The NFT's URI points at a live metadata endpoint, so the collectible changes as the token changes, with no re-minting.
+
+| Endpoint                    | Function                                  | Returns                                | Edge cache        |
+| --------------------------- | ----------------------------------------- | -------------------------------------- | ----------------- |
+| `/api/pet/{mint}`           | [`api/pet.ts`](../api/pet.ts)             | Metaplex JSON: name, image, attributes | 30 s (token data) |
+| `/api/pet/{mint}/image.svg` | [`api/pet-image.ts`](../api/pet-image.ts) | 600×600 SVG pet card                   | 30 s (token data) |
+
+- **Data**: each request loads `/onchain/networks/solana/tokens/{mint}` (with `top_pools`) and `/tokens/{mint}/info`, and builds the pet with the same engine as the app ([`src/pet/engine.ts`](../src/pet/engine.ts)). Holder info is optional, as in the app.
+- **Attributes**: Species, Rarity, Stage, Mood, the five vital stats (0–100), Traits, Accessory, Token and Token mint. Built by [`src/nft/metadata.ts`](../src/nft/metadata.ts).
+- **Image**: the card ([`src/nft/card.ts`](../src/nft/card.ts)) draws the same pet art as the app, with the mood colour, name, ticker, stage and stats. Token names are escaped, and the SVG is served with a `default-src 'none'` CSP.
+- **Safety**: the mint must be a valid Solana address (checked before any upstream call). Upstream calls go through the same allow-list as `/api/cg` ([`api/_lib/coingecko.ts`](../api/_lib/coingecko.ts)). Successes are cached at the edge for the token data's lifetime; errors (bad mint 400, unknown token 404, rate limit 503 with `Retry-After`) are never cached.
+- **Absolute URLs** follow the request host, so preview deployments point at themselves.
+
+### Minting
+
+- **Program**: Metaplex Core `CreateV1`, encoded with the app's existing `@solana/web3.js` ([`src/nft/core.ts`](../src/nft/core.ts)) instead of the Umi-based client, which would add a second Solana stack to the bundle. The layout is pinned by tests against an account the Core program wrote on devnet.
+- **Signing**: a fresh asset keypair is made in the browser and signs once; the connected wallet signs as payer and owner. No server-held keys.
+- **On chain**: name `"{pet name} ($TICKER)"` and URI `https://{site}/api/pet/{mint}`. Rent is about 0.0023 devnet SOL.
+- **Cluster**: devnet (`VITE_SOLANA_DEVNET_RPC`, default `https://api.devnet.solana.com`). Short wallets are sent to the [faucet](https://faucet.solana.com).
+
+### Collected pets in the zoo
+
+A Core collection account would need its authority to co-sign every mint (a server key), so Petto defines its collection by URI instead: any Core asset whose URI is a `/api/pet/{mint}` endpoint. The zoo finds them with one `getProgramAccounts` call on devnet (filtered on the asset key and owner), then shows each with its pet's live state.
+
 ## Endpoints used
 
-All requests go through `/api/cg/*` (Vite proxy locally, [`api/cg.ts`](../api/cg.ts) on Vercel) so the API key stays on the server.
+All app requests go through `/api/cg/*` (Vite proxy locally, [`api/cg.ts`](../api/cg.ts) on Vercel) so the API key stays on the server. The NFT endpoints call CoinGecko server-side through the same allow-list.
 
 | Endpoint                                                | Used for                  | Client cache |
 | ------------------------------------------------------- | ------------------------- | ------------ |
@@ -60,6 +86,7 @@ All requests go through `/api/cg/*` (Vite proxy locally, [`api/cg.ts`](../api/cg
 | `/onchain/networks/solana/trending_pools`, `/new_pools` | Adopt eggs                | 60 s         |
 | `/onchain/networks/solana/pools/{pool}/ohlcv/hour`      | 24h chart                 | 5 min        |
 | `/simple/price?ids=solana`                              | Habitat weather           | 60 s         |
+| `/onchain/networks/solana/tokens/{address}` and `/info` | NFT metadata and card     | edge 30 s    |
 
 Live data refreshes every 60 seconds while the tab is visible. Responses are also kept in `sessionStorage`, and the edge proxy shares them for the same lifetimes.
 

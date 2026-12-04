@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { CollectedPets } from '../components/CollectedPets';
 import { Habitat } from '../components/Habitat';
 import { PetCard } from '../components/PetCard';
 import { DemoBanner, EmptyZoo, ErrorBox, LoadingPets } from '../components/States';
@@ -89,6 +90,7 @@ export function Zoo() {
               </div>
             </>
           )}
+          {wallet.connected && <CollectedPets />}
         </div>
 
         <aside className="split__side">

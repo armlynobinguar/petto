@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { useLocation, useParams } from 'react-router-dom';
+import { CollectPet } from '../components/CollectPet';
 import { PetChat } from '../components/PetChat';
 import { PetSvg } from '../components/PetSvg';
 import { DemoBanner, ErrorBox } from '../components/States';
@@ -118,6 +119,7 @@ export function PetProfile() {
             <span className="muted">Data by CoinGecko API</span>
           </Card>
           <PriceCard token={t} sample={pet.demo} />
+          <CollectPet pet={p} sample={pet.demo} />
         </section>
 
         <section className="split__main">

@@ -1,5 +1,5 @@
-import { pose } from '../pet/pose';
-import { SPECIES, type AccessoryId, type Mood, type SpeciesId } from '../pet/species';
+import { petArt, STROKE, type ArtLayer } from '../pet/art';
+import type { AccessoryId, Mood, SpeciesId } from '../pet/species';
 
 interface Props {
   species: SpeciesId;
@@ -12,33 +12,28 @@ interface Props {
   className?: string;
 }
 
-const STROKE = '#111111';
+const Layer = ({ l }: { l: ArtLayer }) => (
+  <path d={l.d} fill={l.fill} stroke={l.stroke} strokeWidth={l.strokeWidth || undefined} strokeLinejoin={l.linejoin} strokeLinecap={l.linecap} />
+);
 
 export function PetSvg({ species, mood = 'happy', size = 120, accessory, color, title, className }: Props) {
-  const s = SPECIES[species];
-  const shape = color && mood !== 'sick' && mood !== 'critical' && mood !== 'ghost' ? { ...s, body: color } : s;
-  const p = pose(shape, mood, accessory);
+  const art = petArt(species, { mood, accessory, color });
+  const { x, y, w, h } = art.viewBox;
   const a11y = title ? { role: 'img', 'aria-label': title } : { 'aria-hidden': true };
 
   return (
-    <svg viewBox="-4 -30 128 162" width={size} height={size * (162 / 128)} className={className} {...a11y}>
-      <g opacity={p.opacity}>
-        {shape.back && <path d={shape.back} fill={shape.backFill} stroke={STROKE} strokeWidth={3} strokeLinejoin="round" />}
-        {shape.ears && <path d={shape.ears} fill={p.earsFill} stroke={STROKE} strokeWidth={3} strokeLinejoin="round" />}
-        <path d={shape.head} fill={p.body} stroke={STROKE} strokeWidth={3} strokeLinejoin="round" />
-        {shape.extra && <path d={shape.extra} fill={shape.extraFill} stroke={shape.extraStroke} strokeWidth={3} strokeLinejoin="round" strokeLinecap="round" />}
-        {shape.muzzle && <path d={shape.muzzle} fill={shape.muzzleFill} stroke={STROKE} strokeWidth={3} />}
-        {shape.nose && <path d={shape.nose} fill={shape.noseFill} stroke={STROKE} strokeWidth={2} strokeLinejoin="round" />}
-        {p.eyesFill && <path d={p.eyesFill} fill={STROKE} />}
-        {p.eyesStroke && <path d={p.eyesStroke} fill="none" stroke={STROKE} strokeWidth={3} strokeLinecap="round" />}
-        {p.mouth && <path d={p.mouth} fill={p.mouthFill} stroke={STROKE} strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" />}
+    <svg viewBox={`${x} ${y} ${w} ${h}`} width={size} height={size * (h / w)} className={className} {...a11y}>
+      <g opacity={art.opacity}>
+        {art.body.map((l, i) => (
+          <Layer key={i} l={l} />
+        ))}
       </g>
-      {p.acc && (
-        <g transform={`translate(0 ${p.accY})`}>
-          <path d={p.acc} fill={p.accFill} stroke={STROKE} strokeWidth={3} strokeLinejoin="round" strokeLinecap="round" />
+      {art.accessory && (
+        <g transform={`translate(0 ${art.accY})`}>
+          <Layer l={art.accessory} />
         </g>
       )}
-      {p.fx && <path d={p.fx} fill={p.fxFill} stroke={mood === 'ghost' ? '#FFC83D' : STROKE} strokeWidth={mood === 'ghost' ? 4 : 2} strokeLinejoin="round" />}
+      {art.fx && <Layer l={art.fx} />}
     </svg>
   );
 }

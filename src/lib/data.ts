@@ -184,3 +184,9 @@ export function useCandles(token: TokenMarket | undefined, hours = 24) {
 export function useTokenLookup(address: string | null) {
   return useLive<TokenMarket | null>(async () => (address ? getToken(address) : null), undefined, [address], null);
 }
+
+/** Live pets for a list of token mints (e.g. collected NFTs), in one batched call. No sample fallback. */
+export function usePetsFor(mints: string[] | null) {
+  const unique = [...new Set(mints ?? [])];
+  return useLive<Pet[]>(async () => (unique.length ? (await getTokens(unique)).map(named) : []), undefined, [unique.join(',')]);
+}
