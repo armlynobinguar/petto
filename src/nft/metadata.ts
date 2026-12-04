@@ -62,6 +62,9 @@ export function onchainName(pet: Pet): string {
   return full.length <= MAX_ONCHAIN_NAME ? full : full.slice(0, MAX_ONCHAIN_NAME);
 }
 
+/** `$WIF`, never `$$WIF`: some tokens already put the dollar sign in their symbol. */
+export const ticker = (symbol: string) => `$${symbol.replace(/^\$+/, '')}`;
+
 const stat = (trait_type: string, v: number): MetadataAttribute => ({ trait_type, value: Math.round(v), display_type: 'number', max_value: 100 });
 
 export function buildMetadata(pet: Pet, origin: string): PetMetadata {
@@ -72,7 +75,7 @@ export function buildMetadata(pet: Pet, origin: string): PetMetadata {
     name: `${pet.name} the ${sp.name}`,
     symbol: NFT_SYMBOL,
     description:
-      `${pet.name} is a living pet for $${t.symbol} (${t.name}) on Solana. ` +
+      `${pet.name} is a living pet for ${ticker(t.symbol)} (${t.name}) on Solana. ` +
       `Right now it is ${MOOD_LABEL[pet.mood].toLowerCase()}: liquidity ${fmtUsd(t.liquidityUsd)}, ` +
       `24h volume ${fmtUsd(t.volume24h)}, ${fmtPct(t.change24h)} today. ` +
       'Its mood, stats and look follow the token live. Data by CoinGecko API.',
@@ -90,7 +93,7 @@ export function buildMetadata(pet: Pet, origin: string): PetMetadata {
       stat('Energy', pet.stats.energy),
       { trait_type: 'Traits', value: pet.traits.length ? pet.traits.join(', ') : 'None' },
       { trait_type: 'Accessory', value: pet.accessory ? ACCESSORIES[pet.accessory].name : 'None' },
-      { trait_type: 'Token', value: `$${t.symbol}` },
+      { trait_type: 'Token', value: ticker(t.symbol) },
       { trait_type: 'Token mint', value: t.address },
     ],
     properties: {

@@ -1,6 +1,7 @@
 import { petArt, type ArtLayer } from '../pet/art';
 import type { Pet } from '../pet/engine';
 import { MOOD_LABEL, MOOD_STAGE, SPECIES } from '../pet/species';
+import { ticker } from './metadata';
 
 /**
  * The pet NFT's image: a square "Sticker Brutal" card rendered as a
@@ -66,7 +67,7 @@ export function renderPetCard(pet: Pet): string {
   const sp = SPECIES[pet.species];
   const moodLabel = MOOD_LABEL[pet.mood];
   const name = escapeXml(clip(`${pet.name} the ${sp.name}`.toUpperCase(), 22));
-  const sub = escapeXml(clip(`$${pet.token.symbol} · ${pet.stage} · ${sp.rarity}`, 40));
+  const sub = escapeXml(clip(`${ticker(pet.token.symbol)} · ${pet.stage} · ${sp.rarity}`, 40));
   const chipW = 24 + moodLabel.length * 13;
 
   const stats = (Object.keys(STAT_LABELS) as (keyof typeof STAT_LABELS)[]).map((k, i) => {

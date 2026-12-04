@@ -3,7 +3,7 @@ import { makePet, type TokenMarket } from '../pet/engine';
 import { parseHolders, parseToken, type Envelope, type Resource, type TokenAttrs, type TokenInfoResponse } from '../lib/parse';
 import token from '../lib/__fixtures__/token.json';
 import info from '../lib/__fixtures__/token_info.json';
-import { buildMetadata, MAX_ONCHAIN_NAME, MetadataError, onchainName, petUrls } from './metadata';
+import { buildMetadata, MAX_ONCHAIN_NAME, MetadataError, onchainName, petUrls, ticker } from './metadata';
 
 const ORIGIN = 'https://playpetto.xyz';
 const BONK = 'DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263';
@@ -129,6 +129,13 @@ describe('errors', () => {
 
   it('drops any path from the origin', () => {
     expect(petUrls('https://petto.app/some/page?x=1', BONK).metadata).toBe(`https://petto.app/api/pet/${BONK}`);
+  });
+});
+
+describe('ticker', () => {
+  it('adds exactly one dollar sign', () => {
+    expect(ticker('BONK')).toBe('$BONK');
+    expect(ticker('$WIF')).toBe('$WIF');
   });
 });
 
