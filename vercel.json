@@ -2,6 +2,8 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
     { "source": "/api/cg/:path*", "destination": "/api/cg?path=:path*" },
+    { "source": "/api/pet/:mint/image.svg", "destination": "/api/pet-image?mint=:mint" },
+    { "source": "/api/pet/:mint", "destination": "/api/pet?mint=:mint" },
     { "source": "/((?!api/).*)", "destination": "/index.html" }
   ]
 }
