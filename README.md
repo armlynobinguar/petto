@@ -58,6 +58,7 @@ No charts to learn. Just check on your pet.
 - **Battle in the Arena.** Pit two pets against each other based on how their tokens did today.
 - **Pay respects in the Graveyard.** Pets whose tokens died get a memorial.
 - **Check the weather.** Your zoo's sky changes with the wider Solana market.
+- **Collect your pet.** Mint any pet as a Solana NFT (on devnet for now). Its art and stats keep changing as the token does, with no re-minting.
 
 ## Who it's for
 
@@ -68,7 +69,7 @@ No charts to learn. Just check on your pet.
 ## Roadmap
 
 - [x] Live pets for any Solana token
-- [ ] Pets as collectible Solana NFTs that change as the token changes
+- [x] Pets as collectible Solana NFTs that change as the token changes (on devnet: mint from any pet's profile; the NFT's art and stats follow the token live)
 - [ ] Shareable pet cards for X
 - [ ] A smarter pet chat
 - [ ] Tips and actions straight from social posts
