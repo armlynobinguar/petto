@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { parseHolders, parsePools, parseToken, type Envelope, type PoolAttrs, type Resource, type TokenAttrs } from './coingecko';
+import { parseHolders, parsePools, parseToken, type Envelope, type PoolAttrs, type Resource, type TokenAttrs } from './parse';
 import pools from './__fixtures__/trending_pools.json';
 import token from './__fixtures__/token.json';
 import info from './__fixtures__/token_info.json';
