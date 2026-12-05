@@ -32,6 +32,19 @@ export default async function handler(req: Request): Promise<Response> {
     if (req.method === 'HEAD') return new Response(null, { headers: png.headers });
     return png;
   } catch (e) {
-    return errorResponse(e);
+    return fallback(e, url.origin);
   }
+}
+
+/**
+ * When a card can't be drawn (unknown token, CoinGecko down, a font failed),
+ * send the site's own preview image instead of an error, so a shared post
+ * still shows a picture. Never cached, so the real card shows up as soon as
+ * it can be drawn. The reason stays readable in a header.
+ */
+function fallback(e: unknown, origin: string): Response {
+  const err = errorResponse(e);
+  const headers = new Headers({ ...PUBLIC, location: new URL('/og.png', origin).href, 'cache-control': 'no-store' });
+  headers.set('x-petto-card-error', String(err.status));
+  return new Response(null, { status: 302, headers });
 }
