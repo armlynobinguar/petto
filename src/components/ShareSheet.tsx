@@ -29,9 +29,27 @@ export function ShareSheet({ pet, sample, onClose }: { pet: Pet; sample: boolean
   // X adds the link after a space; it counts 23 whatever its length.
   const left = xRemaining(text) - X_URL_LENGTH - 1;
 
+  const linkBox = useRef<HTMLElement>(null);
+  const [copied, setCopied] = useState<'idle' | 'copied' | 'select'>('idle');
+
   useEffect(() => {
     dialog.current?.showModal();
   }, []);
+
+  async function copyLink() {
+    try {
+      await navigator.clipboard.writeText(links.page);
+      setCopied('copied');
+    } catch {
+      // No clipboard access (old browser, insecure context): select the link so it can be copied by hand.
+      const range = document.createRange();
+      if (linkBox.current) range.selectNodeContents(linkBox.current);
+      window.getSelection()?.removeAllRanges();
+      window.getSelection()?.addRange(range);
+      setCopied('select');
+    }
+    setTimeout(() => setCopied('idle'), 2500);
+  }
 
   return (
     <dialog
@@ -100,10 +118,20 @@ export function ShareSheet({ pet, sample, onClose }: { pet: Pet; sample: boolean
 
         {/* Opens X's composer, filled in. Nothing is posted until the person presses Post there. */}
         <LinkButton to={xIntentUrl(text.trim(), links.page)} variant="dark" size="lg" block external>
-          POST ON 𝕏
+          POST ON X
         </LinkButton>
 
-        <code style={{ wordBreak: 'break-all', fontSize: 13, background: 'var(--paper)', border: 'var(--border)', padding: '8px 10px' }}>{links.page}</code>
+        <div className="row" style={{ gap: 8, flexWrap: 'nowrap', alignItems: 'stretch' }}>
+          <code
+            ref={linkBox}
+            style={{ flex: 1, minWidth: 0, wordBreak: 'break-all', fontSize: 13, background: 'var(--paper)', border: 'var(--border)', padding: '8px 10px' }}
+          >
+            {links.page}
+          </code>
+          <Button size="sm" onClick={copyLink} aria-live="polite">
+            {copied === 'copied' ? 'COPIED!' : copied === 'select' ? 'PRESS CTRL+C' : 'COPY LINK'}
+          </Button>
+        </div>
       </div>
     </dialog>
   );
