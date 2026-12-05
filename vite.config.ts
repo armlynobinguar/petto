@@ -1,31 +1,41 @@
 import { defineConfig, loadEnv, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 
+/** Dev routes for the edge functions, matching the rewrites in vercel.json. */
+const DEV_ROUTES: { prefix: string; match: RegExp; file: (m: RegExpExecArray) => string }[] = [
+  { prefix: '/api/pet', match: /^\/([^/?]+)(\/image\.svg)?\/?(?:\?.*)?$/, file: (m) => (m[2] ? '/api/pet-image.ts' : '/api/pet.ts') },
+  { prefix: '/api/share', match: /^\/([^/?]+)\/card\.png\/?(?:\?.*)?$/, file: () => '/api/share-image.ts' },
+  { prefix: '/s', match: /^\/([^/?]+)\/?(?:\?.*)?$/, file: () => '/api/share.ts' },
+];
+
 /**
- * Serves the pet NFT endpoints (`api/pet.ts`, `api/pet-image.ts`) from the dev
- * server with the same routes as vercel.json, so metadata and card images work
- * locally. The key is read from .env on the server and never bundled.
+ * Serves the pet NFT and share endpoints (`api/pet*.ts`, `api/share*.ts`)
+ * from the dev server with the same routes as vercel.json, so metadata,
+ * card images and share pages work locally. The key is read from .env on
+ * the server and never bundled.
  */
 function petApi(env: Record<string, string>): Plugin {
   return {
     name: 'petto-pet-api',
     configureServer(server) {
       for (const k of ['COINGECKO_API_KEY', 'COINGECKO_PLAN']) if (env[k] && !process.env[k]) process.env[k] = env[k];
-      server.middlewares.use('/api/pet', async (req, res, next) => {
-        const m = /^\/([^/?]+)(\/image\.svg)?\/?(?:\?.*)?$/.exec(req.url ?? '');
-        if (!m) return next();
-        try {
-          const file = m[2] ? '/api/pet-image.ts' : '/api/pet.ts';
-          const mod = (await server.ssrLoadModule(file)) as { default: (r: Request) => Promise<Response> };
-          const origin = `http://${req.headers.host ?? 'localhost'}`;
-          const out = await mod.default(new Request(`${origin}${file.replace('.ts', '')}?mint=${encodeURIComponent(m[1])}`, { method: req.method }));
-          res.statusCode = out.status;
-          out.headers.forEach((v, k) => res.setHeader(k, v));
-          res.end(Buffer.from(await out.arrayBuffer()));
-        } catch (e) {
-          next(e);
-        }
-      });
+      for (const route of DEV_ROUTES) {
+        server.middlewares.use(route.prefix, async (req, res, next) => {
+          const m = route.match.exec(req.url ?? '');
+          if (!m) return next();
+          try {
+            const file = route.file(m);
+            const mod = (await server.ssrLoadModule(file)) as { default: (r: Request) => Promise<Response> };
+            const origin = `http://${req.headers.host ?? 'localhost'}`;
+            const out = await mod.default(new Request(`${origin}${file.replace('.ts', '')}?mint=${encodeURIComponent(m[1])}`, { method: req.method }));
+            res.statusCode = out.status;
+            out.headers.forEach((v, k) => res.setHeader(k, v));
+            res.end(Buffer.from(await out.arrayBuffer()));
+          } catch (e) {
+            next(e);
+          }
+        });
+      }
     },
   };
 }

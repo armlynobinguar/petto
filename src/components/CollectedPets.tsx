@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { usePetsFor } from '../lib/data';
 import { explorerAddress } from '../nft/devnet';
 import { useCollectedPets } from '../nft/useCollected';
@@ -59,9 +60,16 @@ export function CollectedPets() {
                     <p className="muted">No live market data for this token right now.</p>
                   </Card>
                 )}
-                <a href={explorerAddress(c.asset)} target="_blank" rel="noreferrer" style={{ fontWeight: 700, fontSize: 13 }}>
-                  NFT on explorer ↗
-                </a>
+                <div className="row" style={{ gap: 12 }}>
+                  <a href={explorerAddress(c.asset)} target="_blank" rel="noreferrer" style={{ fontWeight: 700, fontSize: 13 }}>
+                    NFT on explorer ↗
+                  </a>
+                  {pet && (
+                    <Link to={`/pet/${c.mint}#share`} style={{ fontWeight: 700, fontSize: 13 }} aria-label={`Share ${pet.name} on X`}>
+                      Share on X
+                    </Link>
+                  )}
+                </div>
               </div>
             );
           })}

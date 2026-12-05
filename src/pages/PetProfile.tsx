@@ -1,10 +1,11 @@
-import { useEffect } from 'react';
-import { useLocation, useParams } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { CollectPet } from '../components/CollectPet';
 import { PetChat } from '../components/PetChat';
 import { PetSvg } from '../components/PetSvg';
+import { ShareSheet } from '../components/ShareSheet';
 import { DemoBanner, ErrorBox } from '../components/States';
-import { Card, Chip, StatBar, Sticker } from '../components/ui';
+import { Button, Card, Chip, StatBar, Sticker } from '../components/ui';
 import { useCandles, usePet } from '../lib/data';
 import { Sparkline } from '../components/Sparkline';
 import { fmtNum, fmtPct, fmtUsd, petSays, shortAddr, type Pet, type TokenMarket } from '../pet/engine';
@@ -46,10 +47,24 @@ export function PetProfile() {
   const { address } = useParams();
   const { hash } = useLocation();
   const pet = usePet(address);
+  const [sharing, setSharing] = useState(false);
+  const navigate = useNavigate();
 
   useEffect(() => {
     if (hash === '#chat' && pet.data) document.getElementById('chat')?.scrollIntoView({ behavior: 'smooth' });
   }, [hash, pet.data]);
+
+  // /pet/{mint}#share opens the share sheet as soon as the pet has loaded.
+  const loaded = Boolean(pet.data);
+  useEffect(() => {
+    if (hash === '#share' && loaded) setSharing(true);
+  }, [hash, loaded]);
+
+  function closeShare() {
+    setSharing(false);
+    // Drop #share so a reload doesn't reopen the sheet.
+    if (hash === '#share') navigate({ hash: '' }, { replace: true });
+  }
 
   if (pet.loading) {
     return (
@@ -127,6 +142,9 @@ export function PetProfile() {
             <div className="row" style={{ gap: 10 }}>
               <Sticker tilt={-2}>{sp.rarity.toUpperCase()}</Sticker>
               <Chip bg={MOOD_STAGE[p.mood]}>{MOOD_LABEL[p.mood]}</Chip>
+              <Button size="sm" variant="primary" onClick={() => setSharing(true)} style={{ marginLeft: 'auto' }}>
+                SHARE ON X
+              </Button>
             </div>
             <h1 style={{ fontSize: 'clamp(44px, 6vw, 72px)' }}>{p.name.toUpperCase()}</h1>
             <p style={{ fontSize: 17 }}>
@@ -178,6 +196,7 @@ export function PetProfile() {
           <PetChat pet={p} />
         </section>
       </div>
+      {sharing && <ShareSheet pet={p} sample={pet.demo} onClose={closeShare} />}
     </div>
   );
 }
