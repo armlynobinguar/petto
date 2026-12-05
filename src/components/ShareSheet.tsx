@@ -5,7 +5,8 @@ import type { Pet } from '../pet/engine';
 import { MOOD_STAGE } from '../pet/species';
 import { svgDataUri } from '../share/art';
 import { shareUrls } from '../share/links';
-import { petTitle } from '../share/text';
+import { petTitle, shareText } from '../share/text';
+import { X_URL_LENGTH, xRemaining } from '../share/xlength';
 import { Button } from './ui';
 
 /**
@@ -24,6 +25,9 @@ export function ShareSheet({ pet, sample, onClose }: { pet: Pet; sample: boolean
   const fallback = svgDataUri(renderPetCard(pet));
   const [preview, setPreview] = useState<'loading' | 'live' | 'fallback'>(sample ? 'fallback' : 'loading');
   const live = shareUrls(window.location.origin, mint).image;
+  const [text, setText] = useState(() => shareText(pet));
+  // X adds the link after a space; it counts 23 whatever its length.
+  const left = xRemaining(text) - X_URL_LENGTH - 1;
 
   useEffect(() => {
     dialog.current?.showModal();
@@ -51,6 +55,9 @@ export function ShareSheet({ pet, sample, onClose }: { pet: Pet; sample: boolean
             background: MOOD_STAGE[pet.mood],
             position: 'relative',
             aspectRatio: preview === 'fallback' ? '1' : '1200 / 630',
+            // The square fallback would fill the screen at full width.
+            width: preview === 'fallback' ? 'min(100%, 300px)' : '100%',
+            alignSelf: 'center',
           }}
         >
           {preview === 'loading' && <div className="skeleton" style={{ position: 'absolute', inset: 0 }} role="status" aria-label="Drawing the share card" />}
@@ -67,6 +74,29 @@ export function ShareSheet({ pet, sample, onClose }: { pet: Pet; sample: boolean
             {sample ? 'Sample pet: the live card needs a real token.' : 'The live card is taking a nap. Your post still links to the pet.'}
           </span>
         )}
+
+        <div className="field">
+          <div className="row" style={{ justifyContent: 'space-between' }}>
+            <label htmlFor="share-text">Your post</label>
+            <span
+              className="muted"
+              aria-live="polite"
+              style={{ fontWeight: 700, background: left < 0 ? 'var(--alarm)' : undefined, padding: '0 6px' }}
+              title="X counts every link as 23 characters and emoji as 2"
+            >
+              {left < 0 ? `${-left} over` : `${left} left`}
+            </span>
+          </div>
+          <textarea
+            id="share-text"
+            className="input"
+            rows={5}
+            value={text}
+            onChange={(e) => setText(e.target.value)}
+            aria-invalid={left < 0}
+            style={{ resize: 'vertical', minHeight: 110, padding: 10, lineHeight: 1.4 }}
+          />
+        </div>
 
         <code style={{ wordBreak: 'break-all', fontSize: 13, background: 'var(--paper)', border: 'var(--border)', padding: '8px 10px' }}>{links.page}</code>
       </div>
