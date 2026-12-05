@@ -150,11 +150,11 @@ export function ShareSheet({ pet, sample, onClose }: { pet: Pet; sample: boolean
           <textarea
             id="share-text"
             className="input"
-            rows={5}
+            rows={7}
             value={text}
             onChange={(e) => setText(e.target.value)}
             aria-invalid={left < 0}
-            style={{ resize: 'vertical', minHeight: 110, padding: 10, lineHeight: 1.4 }}
+            style={{ resize: 'vertical', minHeight: 150, padding: 10, lineHeight: 1.4 }}
           />
         </div>
 
@@ -177,11 +177,11 @@ export function ShareSheet({ pet, sample, onClose }: { pet: Pet; sample: boolean
 
         <div className="row" style={{ gap: 8 }}>
           {canNativeShare && (
-            <Button variant="mint" onClick={nativeShare} style={{ flex: 1 }}>
+            <Button variant="mint" size="sm" onClick={nativeShare} style={{ flex: 1 }}>
               MORE APPS…
             </Button>
           )}
-          <Button onClick={download} disabled={saving} style={{ flex: 1 }}>
+          <Button size="sm" onClick={download} disabled={saving} style={{ flex: 1 }}>
             {saving ? 'SAVING…' : 'DOWNLOAD CARD'}
           </Button>
         </div>
