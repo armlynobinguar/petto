@@ -67,6 +67,17 @@ export function ShareSheet({ pet, sample, onClose }: { pet: Pet; sample: boolean
     setSaving(false);
   }
 
+  // Phones (and some desktops) have a system share sheet: Messages, Telegram, Instagram and the rest.
+  const canNativeShare = typeof navigator.share === 'function';
+
+  async function nativeShare() {
+    try {
+      await navigator.share({ title: petTitle(pet), text: text.trim(), url: links.page });
+    } catch {
+      // Cancelled, or the system refused: the other buttons are still there.
+    }
+  }
+
   async function copyLink() {
     try {
       await navigator.clipboard.writeText(links.page);
@@ -164,9 +175,16 @@ export function ShareSheet({ pet, sample, onClose }: { pet: Pet; sample: boolean
           </Button>
         </div>
 
-        <Button onClick={download} disabled={saving} block>
-          {saving ? 'SAVING…' : 'DOWNLOAD CARD'}
-        </Button>
+        <div className="row" style={{ gap: 8 }}>
+          {canNativeShare && (
+            <Button variant="mint" onClick={nativeShare} style={{ flex: 1 }}>
+              MORE APPS…
+            </Button>
+          )}
+          <Button onClick={download} disabled={saving} style={{ flex: 1 }}>
+            {saving ? 'SAVING…' : 'DOWNLOAD CARD'}
+          </Button>
+        </div>
       </div>
     </dialog>
   );
