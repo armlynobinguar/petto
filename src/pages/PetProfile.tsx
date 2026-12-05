@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useLocation, useParams } from 'react-router-dom';
+import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { CollectPet } from '../components/CollectPet';
 import { PetChat } from '../components/PetChat';
 import { PetSvg } from '../components/PetSvg';
@@ -48,10 +48,23 @@ export function PetProfile() {
   const { hash } = useLocation();
   const pet = usePet(address);
   const [sharing, setSharing] = useState(false);
+  const navigate = useNavigate();
 
   useEffect(() => {
     if (hash === '#chat' && pet.data) document.getElementById('chat')?.scrollIntoView({ behavior: 'smooth' });
   }, [hash, pet.data]);
+
+  // /pet/{mint}#share opens the share sheet as soon as the pet has loaded.
+  const loaded = Boolean(pet.data);
+  useEffect(() => {
+    if (hash === '#share' && loaded) setSharing(true);
+  }, [hash, loaded]);
+
+  function closeShare() {
+    setSharing(false);
+    // Drop #share so a reload doesn't reopen the sheet.
+    if (hash === '#share') navigate({ hash: '' }, { replace: true });
+  }
 
   if (pet.loading) {
     return (
@@ -183,7 +196,7 @@ export function PetProfile() {
           <PetChat pet={p} />
         </section>
       </div>
-      {sharing && <ShareSheet pet={p} sample={pet.demo} onClose={() => setSharing(false)} />}
+      {sharing && <ShareSheet pet={p} sample={pet.demo} onClose={closeShare} />}
     </div>
   );
 }
