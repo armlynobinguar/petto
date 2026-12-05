@@ -1,6 +1,7 @@
 import { fmtPct, fmtUsd, type Pet } from '../pet/engine';
 import { SPECIES } from '../pet/species';
 import { ticker } from '../nft/metadata';
+import { X_MAX_LENGTH, X_URL_LENGTH, xLength } from './xlength';
 
 /**
  * The post people share: one line in the pet's mood, grounded in the same
@@ -40,3 +41,22 @@ export function moodLine(pet: Pet): string {
 export const SHARE_CALL = 'How is your token doing? Check on your pet 👇';
 export const SHARE_TAGS = '#Petto #Solana';
 export const SHARE_CREDIT = 'Data by @coingecko';
+
+/**
+ * The full post text, without the link: X's intent adds the link after a
+ * space, and that link counts 23. Extras are dropped, least useful first,
+ * until the post fits; a very long pet name is shortened last.
+ */
+export function shareText(pet: Pet, withLink = true): string {
+  const budget = X_MAX_LENGTH - (withLink ? X_URL_LENGTH + 1 : 0);
+  const head = moodLine(pet);
+  const extras = [SHARE_CALL, SHARE_CREDIT, SHARE_TAGS];
+  for (let keep = extras.length; keep >= 0; keep--) {
+    const text = [head, ...extras.slice(0, keep)].join('\n\n');
+    if (xLength(text) <= budget) return text;
+  }
+  // Only a pathological name or symbol gets here: shorten the headline itself.
+  const chars = [...head];
+  while (chars.length && xLength(`${chars.join('')}…`) > budget) chars.pop();
+  return `${chars.join('')}…`;
+}
