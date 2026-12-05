@@ -36,6 +36,37 @@ export function ShareSheet({ pet, sample, onClose }: { pet: Pet; sample: boolean
     dialog.current?.showModal();
   }, []);
 
+  const [saving, setSaving] = useState(false);
+  const fileBase = `petto-${pet.token.symbol}-${pet.name}`
+    .toLowerCase()
+    .replace(/[^a-z0-9-]+/g, '-')
+    .replace(/-+$/, '');
+
+  /** Saves the PNG card, or the square SVG card when the PNG can't be drawn (sample pets, outages). */
+  async function download() {
+    setSaving(true);
+    let href = fallback;
+    let name = `${fileBase}.svg`;
+    let revoke: string | undefined;
+    if (preview !== 'fallback') {
+      try {
+        const res = await fetch(live);
+        if (res.ok && res.headers.get('content-type')?.startsWith('image/png')) {
+          href = revoke = URL.createObjectURL(await res.blob());
+          name = `${fileBase}.png`;
+        }
+      } catch {
+        // Keep the SVG card.
+      }
+    }
+    const a = document.createElement('a');
+    a.href = href;
+    a.download = name;
+    a.click();
+    if (revoke) setTimeout(() => URL.revokeObjectURL(revoke), 10_000);
+    setSaving(false);
+  }
+
   async function copyLink() {
     try {
       await navigator.clipboard.writeText(links.page);
@@ -132,6 +163,10 @@ export function ShareSheet({ pet, sample, onClose }: { pet: Pet; sample: boolean
             {copied === 'copied' ? 'COPIED!' : copied === 'select' ? 'PRESS CTRL+C' : 'COPY LINK'}
           </Button>
         </div>
+
+        <Button onClick={download} disabled={saving} block>
+          {saving ? 'SAVING…' : 'DOWNLOAD CARD'}
+        </Button>
       </div>
     </dialog>
   );
