@@ -74,9 +74,24 @@ Any live pet can be minted as a [Metaplex Core](https://developers.metaplex.com/
 
 A Core collection account would need its authority to co-sign every mint (a server key), so Petto defines its collection by URI instead: any Core asset whose URI is a `/api/pet/{mint}` endpoint. The zoo finds them with one `getProgramAccounts` call on devnet (filtered on the asset key and owner), then shows each with its pet's live state.
 
+## Sharing on X
+
+Any pet can be shared from its profile ("SHARE ON X"), from `/pet/{mint}#share`, or from a collected pet in the zoo. The share sheet previews the card, lets you edit the post, and opens X's composer filled in. Nothing is posted until you press Post on X.
+
+| Endpoint                     | Function                                      | Returns                                           | Edge cache        |
+| ---------------------------- | --------------------------------------------- | ------------------------------------------------- | ----------------- |
+| `/s/{mint}`                  | [`api/share.ts`](../api/share.ts)             | HTML with the pet's preview tags, then a redirect | 30 s (token data) |
+| `/api/share/{mint}/card.png` | [`api/share-image.ts`](../api/share-image.ts) | 1200×630 PNG share card                           | 30 s (token data) |
+
+- **Why a share page**: X reads `twitter:`/`og:` tags from the HTML and never runs JavaScript, so the app's own pages can't carry a per-pet preview. `/s/{mint}` serves those tags (title in the pet's mood, its quote, the PNG card) and sends people on to `/pet/{mint}` with a meta refresh. It is `noindex`.
+- **Why PNG**: X doesn't show SVG previews. The card ([`src/share/card.ts`](../src/share/card.ts)) is laid out as a plain element tree and drawn with [`@vercel/og`](https://vercel.com/docs/og-image-generation) at the edge, using the app's own fonts from [`public/fonts`](../public/fonts). The pet art is the same drawing as the app and the NFT, embedded as an SVG image.
+- **The post** ([`src/share/text.ts`](../src/share/text.ts)) leads with one line per mood built from the live numbers (today's change and volume when thriving, sells vs buys when sick), then a call to action, the CoinGecko credit and `#Petto #Solana`. It is measured the way X measures posts ([`src/share/xlength.ts`](../src/share/xlength.ts): links 23, emoji 2, CJK 2) and extras are dropped until it fits with the link.
+- **Failures**: if the pet can't be loaded, the share page still previews (with the site image) and still redirects, and the card endpoint redirects to `/og.png`. Neither is cached, so the real card appears as soon as it can be drawn. A bad address gets a 404 page that goes home.
+- **Safety**: same mint check and CoinGecko allow-list as the NFT endpoints. Token names and symbols are escaped in the HTML and clipped on the card.
+
 ## Endpoints used
 
-All app requests go through `/api/cg/*` (Vite proxy locally, [`api/cg.ts`](../api/cg.ts) on Vercel) so the API key stays on the server. The NFT endpoints call CoinGecko server-side through the same allow-list.
+All app requests go through `/api/cg/*` (Vite proxy locally, [`api/cg.ts`](../api/cg.ts) on Vercel) so the API key stays on the server. The NFT and share endpoints call CoinGecko server-side through the same allow-list.
 
 | Endpoint                                                | Used for                  | Client cache |
 | ------------------------------------------------------- | ------------------------- | ------------ |
@@ -87,6 +102,7 @@ All app requests go through `/api/cg/*` (Vite proxy locally, [`api/cg.ts`](../ap
 | `/onchain/networks/solana/pools/{pool}/ohlcv/hour`      | 24h chart                 | 5 min        |
 | `/simple/price?ids=solana`                              | Habitat weather           | 60 s         |
 | `/onchain/networks/solana/tokens/{address}` and `/info` | NFT metadata and card     | edge 30 s    |
+| `/onchain/networks/solana/tokens/{address}` and `/info` | Share page and share card | edge 30 s    |
 
 Live data refreshes every 60 seconds while the tab is visible. Responses are also kept in `sessionStorage`, and the edge proxy shares them for the same lifetimes.
 
