@@ -35,6 +35,9 @@ No charts to learn. Just check on your pet.
     <td width="50%"><img src="docs/images/zoo.png" alt="A wallet's tokens shown as a zoo of pets" /><p align="center"><b>Your whole bag as a zoo</b></p></td>
     <td width="50%"><img src="docs/images/adopt.png" alt="Trending tokens shown as eggs ready to hatch" /><p align="center"><b>Adopt a trending token</b></p></td>
   </tr>
+  <tr>
+    <td colspan="2"><img src="docs/images/share-card.png" alt="A Petto share card: Ember the BONK Puppo, happy, with its five vital stats" /><p align="center"><b>Share it on X</b></p></td>
+  </tr>
 </table>
 
 ## How your pet feels
@@ -59,6 +62,7 @@ No charts to learn. Just check on your pet.
 - **Pay respects in the Graveyard.** Pets whose tokens died get a memorial.
 - **Check the weather.** Your zoo's sky changes with the wider Solana market.
 - **Collect your pet.** Mint any pet as a Solana NFT (on devnet for now). Its art and stats keep changing as the token does, with no re-minting.
+- **Show it off.** Share any pet on X. The link shows a live card of your pet, its mood and its stats, as they are right now.
 
 ## Who it's for
 
@@ -70,7 +74,7 @@ No charts to learn. Just check on your pet.
 
 - [x] Live pets for any Solana token
 - [x] Pets as collectible Solana NFTs that change as the token changes (on devnet: mint from any pet's profile; the NFT's art and stats follow the token live)
-- [ ] Shareable pet cards for X
+- [x] Shareable pet cards for X (share any pet from its profile: the link previews a live card of the pet as it is right now)
 - [ ] A smarter pet chat
 - [ ] Tips and actions straight from social posts
 - [ ] Season leaderboards
