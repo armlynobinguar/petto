@@ -4,10 +4,10 @@ import { metadataOrigin } from '../nft/devnet';
 import type { Pet } from '../pet/engine';
 import { MOOD_STAGE } from '../pet/species';
 import { svgDataUri } from '../share/art';
-import { shareUrls } from '../share/links';
+import { shareUrls, xIntentUrl } from '../share/links';
 import { petTitle, shareText } from '../share/text';
 import { X_URL_LENGTH, xRemaining } from '../share/xlength';
-import { Button } from './ui';
+import { Button, LinkButton } from './ui';
 
 /**
  * "Share your pet": a preview of the 1200×630 card that shows under the
@@ -97,6 +97,11 @@ export function ShareSheet({ pet, sample, onClose }: { pet: Pet; sample: boolean
             style={{ resize: 'vertical', minHeight: 110, padding: 10, lineHeight: 1.4 }}
           />
         </div>
+
+        {/* Opens X's composer, filled in. Nothing is posted until the person presses Post there. */}
+        <LinkButton to={xIntentUrl(text.trim(), links.page)} variant="dark" size="lg" block external>
+          POST ON 𝕏
+        </LinkButton>
 
         <code style={{ wordBreak: 'break-all', fontSize: 13, background: 'var(--paper)', border: 'var(--border)', padding: '8px 10px' }}>{links.page}</code>
       </div>
