@@ -2,7 +2,8 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { MOCK_HOT_EGGS, MOCK_SOL_CHANGE, MOCK_TOKENS } from '../data/mock';
 import { makePet, poolAgeHours, type Pet, type TokenMarket } from '../pet/engine';
 import { adoptedName, getAdoptions } from './adoptions';
-import { getHolders, getNewPools, getOhlcv, getSolChange24h, getToken, getTokens, getTrendingPools } from './coingecko';
+import { buildHistory, sampleDailyCandles, type PetHistory } from '../pet/history';
+import { getDailyCandles, getHolders, getHoldersChart, getNewPools, getOhlcv, getSolChange24h, getToken, getTokens, getTrendingPools } from './coingecko';
 
 export const USE_MOCK = import.meta.env.VITE_USE_MOCK === 'true';
 
@@ -189,4 +190,22 @@ export function useTokenLookup(address: string | null) {
 export function usePetsFor(mints: string[] | null) {
   const unique = [...new Set(mints ?? [])];
   return useLive<Pet[]>(async () => (unique.length ? (await getTokens(unique)).map(named) : []), undefined, [unique.join(',')]);
+}
+
+/**
+ * A pet's last 30 days: daily candles for its main pool and the token's holder chart, in parallel.
+ * Sample pets (and pets without a pool) remember a made-up month, flagged as sample.
+ */
+export function usePetHistory(pet: Pet | undefined, sample: boolean) {
+  const pool = sample ? undefined : pet?.token.poolAddress;
+  return useLive<PetHistory>(
+    async () => {
+      if (!pet || !pool) throw new Error('no pool');
+      const [candles, holders] = await Promise.all([getDailyCandles(pool, 30), getHoldersChart(pet.token.address, 30)]);
+      return buildHistory(pet, candles, holders);
+    },
+    pet ? () => buildHistory(pet, sampleDailyCandles(pet), [], true) : undefined,
+    [pet?.token.address, pool],
+    10 * 60_000,
+  );
 }

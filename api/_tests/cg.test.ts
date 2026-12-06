@@ -19,6 +19,7 @@ describe('isAllowedPath', () => {
 describe('edgeTtl', () => {
   it('mirrors the client cache lifetimes', () => {
     expect(edgeTtl('onchain/networks/solana/pools/p/ohlcv/hour')).toBe(300);
+    expect(edgeTtl('onchain/networks/solana/tokens/t/holders_chart')).toBe(3600);
     expect(edgeTtl('onchain/networks/solana/tokens/t/info')).toBe(600);
     expect(edgeTtl('onchain/networks/solana/trending_pools')).toBe(60);
     expect(edgeTtl('simple/price')).toBe(60);

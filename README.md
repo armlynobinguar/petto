@@ -36,6 +36,9 @@ No charts to learn. Just check on your pet.
     <td width="50%"><img src="docs/images/adopt.png" alt="Trending tokens shown as eggs ready to hatch" /><p align="center"><b>Adopt a trending token</b></p></td>
   </tr>
   <tr>
+    <td colspan="2"><img src="docs/images/chat.png" alt="A pet's diary of its real month, a 30-day mood strip and a chat answering about yesterday with the data it used" /><p align="center"><b>It remembers its month, and talks about it</b></p></td>
+  </tr>
+  <tr>
     <td colspan="2"><img src="docs/images/share-card.png" alt="A Petto share card: Ember the BONK Puppo, happy, with its five vital stats" /><p align="center"><b>Share it on X</b></p></td>
   </tr>
 </table>
@@ -57,7 +60,8 @@ No charts to learn. Just check on your pet.
 - **Meet six species.** Puppo, Kitto, Froggo, Bunbun, Blobby and the rare, legendary Draggo.
 - **Watch it grow up.** Pets evolve from baby to legend as their token grows, and pick up traits along the way.
 - **Adopt new pets.** Trending and brand-new tokens wait as eggs, ready to hatch.
-- **Talk to your pet.** Ask why it feels the way it does, and it answers from what is really happening to its token.
+- **Talk to your pet.** Ask why it feels the way it does, what would cheer it up, or how any day this month went. It answers only from what really happened to its token, shows which data it used, and follows up when you ask "why?" or "and yesterday?".
+- **Read its diary.** Every pet remembers its last 30 days: its best and worst days, new highs, feasts and quiet days, when it evolved and when it passed a holder milestone, with a mood strip for the whole month.
 - **Battle in the Arena.** Pit two pets against each other based on how their tokens did today.
 - **Pay respects in the Graveyard.** Pets whose tokens died get a memorial.
 - **Check the weather.** Your zoo's sky changes with the wider Solana market.
@@ -75,7 +79,7 @@ No charts to learn. Just check on your pet.
 - [x] Live pets for any Solana token
 - [x] Pets as collectible Solana NFTs that change as the token changes (on devnet: mint from any pet's profile; the NFT's art and stats follow the token live)
 - [x] Shareable pet cards for X (share any pet from its profile: the link previews a live card of the pet as it is right now)
-- [ ] A smarter pet chat
+- [x] A smarter pet chat (it remembers its last 30 days, answers about any day, explains its mood and shows where each answer came from)
 - [ ] Tips and actions straight from social posts
 - [ ] Season leaderboards
 - [ ] Browser extension that shows the pet on the sites you already use

@@ -17,6 +17,7 @@ export function isAllowedPath(path: string): boolean {
 
 /** Seconds a response may be shared at the edge, by endpoint. Mirrors the client cache. */
 export function edgeTtl(path: string): number {
+  if (path.endsWith('/holders_chart')) return 3600;
   if (path.includes('/ohlcv/')) return 300;
   if (path.endsWith('/info')) return 600;
   if (path.includes('trending_pools') || path.includes('new_pools')) return 60;

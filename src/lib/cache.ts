@@ -80,6 +80,8 @@ export function clearCache() {
 
 /** How long each kind of CoinGecko response stays fresh. */
 export function ttlFor(path: string): number {
+  // Holder counts are daily snapshots: an hour is plenty.
+  if (path.endsWith('/holders_chart')) return 60 * 60_000;
   if (path.includes('/ohlcv/')) return 5 * 60_000;
   if (path.endsWith('/info')) return 10 * 60_000;
   if (path.includes('trending_pools') || path.includes('new_pools')) return 60_000;

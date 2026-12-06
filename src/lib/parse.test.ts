@@ -64,6 +64,22 @@ describe('parsePools (trending)', () => {
     const [t] = parsePools({ data: [flipped], included: poolsRes.included });
     expect(`solana_${t.address}`).toBe(original.id);
   });
+
+  it('uses the quote side when USDT is listed as the base token', () => {
+    const p = poolsRes.data[0];
+    const usdt = 'solana_Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB';
+    const original = p.relationships!.base_token.data as { id: string };
+    const flipped: Resource<PoolAttrs> = {
+      ...p,
+      relationships: {
+        ...p.relationships,
+        base_token: { data: { id: usdt, type: 'token' } },
+        quote_token: { data: { id: original.id, type: 'token' } },
+      },
+    };
+    const [t] = parsePools({ data: [flipped], included: poolsRes.included });
+    expect(`solana_${t.address}`).toBe(original.id);
+  });
 });
 
 describe('parseHolders', () => {
