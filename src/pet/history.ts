@@ -10,7 +10,7 @@
  * or sick.
  */
 import type { DailyCandle, HolderPoint } from '../lib/parse';
-import { fmtNum, fmtPct, fmtUsd, hash, stageFor, type Pet, type Stage } from './engine';
+import { fmtNum, fmtPct, fmtPrice, fmtUsd, hash, stageFor, type Pet, type Stage } from './engine';
 
 export type DayMood = 'thriving' | 'happy' | 'hungry' | 'sick';
 
@@ -133,7 +133,7 @@ export function findEvents(pet: Pet, days: readonly PetDay[]): HistoryEvent[] {
 
   const created = pet.token.poolCreatedAt ? Math.floor(Date.parse(pet.token.poolCreatedAt) / 1000) : NaN;
   if (Number.isFinite(created) && created >= first.t - DAY) {
-    events.push({ t: created, kind: 'hatched', tag: 'HATCHED', text: `Hello world! My pool opened and I hatched at ${fmtUsd(first.close)}.` });
+    events.push({ t: created, kind: 'hatched', tag: 'HATCHED', text: `Hello world! My pool opened and I hatched at ${fmtPrice(first.close)}.` });
   }
 
   // Best and worst days need a real move to be worth remembering.
@@ -150,7 +150,7 @@ export function findEvents(pet: Pet, days: readonly PetDay[]): HistoryEvent[] {
   for (const d of days.slice(7)) {
     if (d.close > high) {
       high = d.close;
-      events.push({ t: d.t, kind: 'new-high', tag: 'NEW HIGH', text: `Highest I've been all month: ${fmtUsd(d.close)}. The view up here!` });
+      events.push({ t: d.t, kind: 'new-high', tag: 'NEW HIGH', text: `Highest I've been all month: ${fmtPrice(d.close)}. The view up here!` });
     }
   }
   // Keep only the latest new high: one a day in a rally is noise.

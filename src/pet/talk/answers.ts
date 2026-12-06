@@ -2,7 +2,7 @@
  * What the pet says for each topic, built only from its live data and its 30-day history.
  * Every answer lists the data it used, so the chat can show where an answer came from.
  */
-import { fmtNum, fmtPct, fmtUsd, type Pet, type PetStats, type Stage } from '../engine';
+import { fmtNum, fmtPct, fmtPrice, fmtUsd, type Pet, type PetStats, type Stage } from '../engine';
 import { dayLabel, type PetDay, type PetHistory } from '../history';
 import { SPECIES } from '../species';
 import type { Period } from './time';
@@ -165,7 +165,7 @@ export function price({ pet, history }: TalkContext, period: Period | null): Ans
     const p = pastPrice(history, period);
     if (p) return say(p, 'candles');
   }
-  return say(`I'm ${fmtUsd(t.priceUsd)} right now: ${fmtPct(t.change1h)} in the last hour, ${fmtPct(t.change24h)} in 24 hours.`, 'market');
+  return say(`I'm ${fmtPrice(t.priceUsd)} right now: ${fmtPct(t.change1h)} in the last hour, ${fmtPct(t.change24h)} in 24 hours.`, 'market');
 }
 
 function pastPrice(h: PetHistory, period: Period): string | null {
@@ -173,10 +173,10 @@ function pastPrice(h: PetHistory, period: Period): string | null {
     const days = lastDays(h, period.days + 1);
     const from = days[0];
     const to = days[days.length - 1];
-    return `${capital(periodLabel(period))} I went from ${fmtUsd(from.close)} to ${fmtUsd(to.close)}, ${fmtPct(((to.close - from.close) / from.close) * 100)}.`;
+    return `${capital(periodLabel(period))} I went from ${fmtPrice(from.close)} to ${fmtPrice(to.close)}, ${fmtPct(((to.close - from.close) / from.close) * 100)}.`;
   }
   const d = periodDay(h, period);
-  return d ? `On ${dayLabel(d.t)} I closed at ${fmtUsd(d.close)}, ${fmtPct(d.changePct)} on the day.` : null;
+  return d ? `On ${dayLabel(d.t)} I closed at ${fmtPrice(d.close)}, ${fmtPct(d.changePct)} on the day.` : null;
 }
 
 function periodDay(h: PetHistory, period: Period): PetDay | undefined {
@@ -279,7 +279,7 @@ const noHistory = (): Answer => say("I can't remember that far back right now. A
 export function best({ history }: TalkContext): Answer {
   if (!history?.bestDay || !history.high) return noHistory();
   return say(
-    `My best day this month was ${dayLabel(history.bestDay.t)}: ${fmtPct(history.bestDay.changePct)}. My highest close was ${fmtUsd(history.high.close)} on ${dayLabel(history.high.t)}.`,
+    `My best day this month was ${dayLabel(history.bestDay.t)}: ${fmtPct(history.bestDay.changePct)}. My highest close was ${fmtPrice(history.high.close)} on ${dayLabel(history.high.t)}.`,
     'candles',
   );
 }
@@ -287,7 +287,7 @@ export function best({ history }: TalkContext): Answer {
 export function worst({ history }: TalkContext): Answer {
   if (!history?.worstDay || !history.low) return noHistory();
   return say(
-    `My worst day this month was ${dayLabel(history.worstDay.t)}: ${fmtPct(history.worstDay.changePct)}. My lowest close was ${fmtUsd(history.low.close)} on ${dayLabel(history.low.t)}.`,
+    `My worst day this month was ${dayLabel(history.worstDay.t)}: ${fmtPct(history.worstDay.changePct)}. My lowest close was ${fmtPrice(history.low.close)} on ${dayLabel(history.low.t)}.`,
     'candles',
   );
 }
@@ -382,7 +382,7 @@ export function period(ctx: TalkContext, p: Period): Answer {
   if (!d) return say(`I don't remember ${periodLabel(p)}: my memory only goes back ${history.days.length} days.`, 'candles');
   const ev = history.events.find((e) => e.t >= d.t && e.t < d.t + 86_400);
   return say(
-    `On ${dayLabel(d.t)} I felt ${d.mood}: ${fmtPct(d.changePct)}, closing at ${fmtUsd(d.close)} with ${fmtUsd(d.volume)} traded.${ev ? ` ${ev.text}` : ''}`,
+    `On ${dayLabel(d.t)} I felt ${d.mood}: ${fmtPct(d.changePct)}, closing at ${fmtPrice(d.close)} with ${fmtUsd(d.volume)} traded.${ev ? ` ${ev.text}` : ''}`,
     'candles',
   );
 }
