@@ -40,7 +40,7 @@ describe('pet chat', () => {
   });
 
   it('gives the next evolution threshold', () => {
-    expect(reply(makePet(tok({ marketCapUsd: 400_000 })), 'when do you evolve?')).toContain('$1M');
+    expect(reply(makePet(tok({ marketCapUsd: 400_000 })), 'when do you evolve?')).toContain('$1.0M');
   });
 
   it('talks about whale concentration when it knows it', () => {
