@@ -70,7 +70,8 @@ export function moodReasons(pet: Pet): string[] {
   else if (s.health < 15) out.push(`my liquidity is almost gone (${fmtUsd(t.liquidityUsd)}, health ${Math.round(s.health)})`);
   else if (s.health < 35) out.push(`my liquidity is thin (${fmtUsd(t.liquidityUsd)}, health ${Math.round(s.health)})`);
   if (t.change24h < -30) out.push(`my price fell ${fmtPct(t.change24h)} today`);
-  if (s.energy < 30 && t.buys24h + t.sells24h > 0) out.push(`only ${Math.round(s.energy)}% of today's trades were buys`);
+  if (s.energy < 30 && t.buys24h + t.sells24h > 0)
+    out.push(`only ${Math.round(s.energy)}% of today's trades were buys (${fmtNum(t.buys24h)} buys, ${fmtNum(t.sells24h)} sells)`);
   if (s.hunger < 30) out.push(`only ${fmtUsd(t.volume24h)} traded today (hunger ${Math.round(s.hunger)})`);
   if (!out.length && pet.mood === 'thriving') out.push(`price is ${fmtPct(t.change24h)}, ${Math.round(s.energy)}% of trades are buys and my pool is deep`);
   if (!out.length) out.push(`nothing is wrong: ${fmtUsd(t.liquidityUsd)} in my pool, ${fmtUsd(t.volume24h)} traded, ${fmtPct(t.change24h)} today`);

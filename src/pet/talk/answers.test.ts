@@ -55,7 +55,7 @@ describe('feeling and why', () => {
     const c = ctx({ buys24h: 100, sells24h: 900 });
     expect(c.pet.mood).toBe('sick');
     const a = A.feeling(c);
-    expect(a.text).toMatch(/^I'm not well\. Only 10% of today's trades were buys\./);
+    expect(a.text).toMatch(/^I'm not well\. Only 10% of today's trades were buys \(100 buys, 900 sells\)\./);
     expect(a.sources).toEqual(['market', 'trades', 'candles']);
   });
 
