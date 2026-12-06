@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { classify, statIn } from './intents';
+import { classify, firstMention, statIn } from './intents';
 
 const top = (q: string) => classify(q)[0]?.id;
 
@@ -52,5 +52,13 @@ describe('statIn', () => {
     expect(statIn('explain the family stat')).toBe('family');
     expect(statIn('what does the mood bar mean')).toBe('mood');
     expect(statIn('how is your family')).toBeNull();
+  });
+});
+
+describe('firstMention', () => {
+  it('finds where a topic first comes up', () => {
+    expect(firstMention('price and holders?', 'price')).toBe(0);
+    expect(firstMention('price and holders?', 'holders')).toBe(2);
+    expect(firstMention('price and holders?', 'whales')).toBe(Infinity);
   });
 });

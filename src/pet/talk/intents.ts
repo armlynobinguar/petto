@@ -7,7 +7,7 @@
  * question is coming, not what it is about.
  */
 import type { PetStats } from '../engine';
-import { score, words } from './words';
+import { matches, score, words } from './words';
 
 export type IntentId =
   | 'advice'
@@ -151,4 +151,11 @@ export function statIn(question: string): keyof PetStats | null {
   if (ws.includes('family') && (ws.includes('stat') || ws.includes('score') || ws.includes('bar'))) return 'family';
   if (ws.includes('mood') && (ws.includes('stat') || ws.includes('score') || ws.includes('bar'))) return 'mood';
   return null;
+}
+
+/** Where a topic is first mentioned in a question, as a word index; Infinity when it isn't. */
+export function firstMention(question: string, id: IntentId): number {
+  const keywords = INTENTS.find((i) => i.id === id)?.keywords.filter((k) => !k.includes(' ')) ?? [];
+  const i = words(question).findIndex((w) => keywords.some((k) => matches(w, k)));
+  return i < 0 ? Infinity : i;
 }
