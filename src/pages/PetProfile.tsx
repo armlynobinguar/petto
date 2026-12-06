@@ -1,25 +1,17 @@
 import { useEffect, useState } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { CollectPet } from '../components/CollectPet';
+import { MoodStrip } from '../components/MoodStrip';
 import { PetChat } from '../components/PetChat';
 import { PetSvg } from '../components/PetSvg';
 import { ShareSheet } from '../components/ShareSheet';
 import { DemoBanner, ErrorBox } from '../components/States';
 import { Button, Card, Chip, StatBar, Sticker } from '../components/ui';
-import { useCandles, usePet } from '../lib/data';
+import { useCandles, usePet, usePetHistory, useSolChange } from '../lib/data';
 import { Sparkline } from '../components/Sparkline';
-import { fmtNum, fmtPct, fmtUsd, petSays, shortAddr, type Pet, type TokenMarket } from '../pet/engine';
+import { diaryEntries } from '../pet/diary';
+import { fmtNum, fmtPct, fmtUsd, shortAddr, type TokenMarket } from '../pet/engine';
 import { ACCESSORIES, MOOD_LABEL, MOOD_STAGE, SPECIES } from '../pet/species';
-
-function diary(p: Pet) {
-  const t = p.token;
-  const entries = [{ day: p.ageDays, tag: MOOD_LABEL[p.mood], text: petSays(p), bg: MOOD_STAGE[p.mood] }];
-  if (t.change24h > 25) entries.push({ day: p.ageDays, tag: 'BIG DAY', text: `Up ${fmtPct(t.change24h)}! Fireworks!!`, bg: 'var(--mint)' });
-  if (p.stage !== 'Baby')
-    entries.push({ day: Math.max(1, Math.floor(p.ageDays / 2)), tag: 'EVOLVED', text: `I grew into a ${p.stage}. Feeling big.`, bg: 'var(--sky)' });
-  entries.push({ day: 1, tag: 'HATCHED', text: `Hello world! I'm a ${SPECIES[p.species].name} and I'm ready.`, bg: 'var(--paper)' });
-  return entries;
-}
 
 function PriceCard({ token, sample }: { token: TokenMarket; sample: boolean }) {
   const candles = useCandles(sample ? { ...token, poolAddress: undefined } : token);
@@ -47,6 +39,8 @@ export function PetProfile() {
   const { address } = useParams();
   const { hash } = useLocation();
   const pet = usePet(address);
+  const history = usePetHistory(pet.data, pet.demo);
+  const sol = useSolChange();
   const [sharing, setSharing] = useState(false);
   const navigate = useNavigate();
 
@@ -154,14 +148,15 @@ export function PetProfile() {
 
           <div className="stack" style={{ gap: 10 }}>
             <h2 style={{ fontSize: 24 }}>DIARY</h2>
-            {diary(p).map((d, i) => (
+            {history.data && <MoodStrip history={history.data} />}
+            {diaryEntries(p, history.data ?? null).map((d, i) => (
               <div
                 key={i}
                 className="card card--shadow"
                 style={{ display: 'grid', gridTemplateColumns: '84px minmax(0, 1fr)', gap: 12, alignItems: 'center', padding: 10 }}
               >
                 <span className="display" style={{ border: 'var(--border)', background: d.bg, textAlign: 'center', padding: 6, fontSize: 13 }}>
-                  DAY {d.day}
+                  {d.when}
                 </span>
                 <span>
                   <b className="display" style={{ fontSize: 13 }}>
@@ -193,7 +188,7 @@ export function PetProfile() {
             </div>
           </div>
 
-          <PetChat pet={p} />
+          <PetChat key={t.address} pet={p} history={history.data ?? null} solChange24h={sol.data ?? null} />
         </section>
       </div>
       {sharing && <ShareSheet pet={p} sample={pet.demo} onClose={closeShare} />}
