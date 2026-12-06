@@ -63,5 +63,6 @@ describe('ttlFor', () => {
   it('keeps slow-moving data longer', () => {
     expect(ttlFor('/onchain/networks/solana/tokens/x/info')).toBeGreaterThan(ttlFor('/onchain/networks/solana/tokens/x'));
     expect(ttlFor('/onchain/networks/solana/pools/p/ohlcv/hour')).toBe(300_000);
+    expect(ttlFor('/onchain/networks/solana/tokens/x/holders_chart')).toBe(3_600_000);
   });
 });
