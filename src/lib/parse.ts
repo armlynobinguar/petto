@@ -83,7 +83,7 @@ function firstPool(res: Resource<TokenAttrs>, included?: Resource<TokenAttrs & P
 const QUOTE_MINTS = new Set([
   'So11111111111111111111111111111111111111112', // wSOL
   'EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v', // USDC
-  'Es9vMFrzaCERmJfrF4H2FYD4KLNaKXYsT1Lk4mRBTsq', // USDT
+  'Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB', // USDT
 ]);
 
 const mintOf = (id?: string) => id?.replace(/^solana_/, '');
