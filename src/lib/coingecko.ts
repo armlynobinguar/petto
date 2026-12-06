@@ -1,12 +1,18 @@
 import type { TokenMarket } from '../pet/engine';
 import { cached, ttlFor } from './cache';
 import {
+  parseDailyCandles,
   parseHolders,
+  parseHoldersChart,
   parsePools,
   parseToken,
   parseTokens,
+  type DailyCandle,
   type Envelope,
   type HolderInfo,
+  type HolderPoint,
+  type HoldersChartResponse,
+  type OhlcvResponse,
   type PoolAttrs,
   type Resource,
   type TokenAttrs,
@@ -82,6 +88,23 @@ export const getNewPools = () => poolList('new_pools');
 export async function getOhlcv(poolAddress: string, hours = 24): Promise<number[][]> {
   const res = await get<{ data: { attributes: { ohlcv_list: number[][] } } }>(`/onchain/networks/${NETWORK}/pools/${poolAddress}/ohlcv/hour`, { limit: hours });
   return res.data.attributes.ohlcv_list.slice().reverse();
+}
+
+/** Daily candles for the last `days` days of a pool, oldest first. */
+export async function getDailyCandles(poolAddress: string, days = 30): Promise<DailyCandle[]> {
+  return parseDailyCandles(await get<OhlcvResponse>(`/onchain/networks/${NETWORK}/pools/${poolAddress}/ohlcv/day`, { limit: days }));
+}
+
+/**
+ * Holder counts over the last `days` days, oldest first. The holder chart is on paid plans only,
+ * so this resolves to an empty list when CoinGecko refuses it: the pet just remembers less.
+ */
+export async function getHoldersChart(address: string, days: 7 | 30 | 'max' = 30): Promise<HolderPoint[]> {
+  try {
+    return parseHoldersChart(await get<HoldersChartResponse>(`/onchain/networks/${NETWORK}/tokens/${address}/holders_chart`, { days }));
+  } catch {
+    return [];
+  }
 }
 
 /** SOL's 24h change, used for the habitat weather. */
