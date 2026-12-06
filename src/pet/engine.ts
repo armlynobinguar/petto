@@ -188,6 +188,22 @@ export function fmtUsd(n: number): string {
   return `$${n.toPrecision(2)}`;
 }
 
+/**
+ * A token price: like `fmtUsd` for a dollar or more, but small prices keep three significant
+ * digits ($0.00000178), so day-to-day moves in a long-tail token stay visible.
+ */
+export function fmtPrice(n: number): string {
+  if (!Number.isFinite(n)) return '—';
+  if (n === 0) return '$0';
+  if (Math.abs(n) >= 1) return fmtUsd(n);
+  // Three significant digits, written out in full (never 1.78e-6), trailing zeros dropped past the cents.
+  const digits = Math.min(20, 2 - Math.floor(Math.log10(Math.abs(n))));
+  const text = Math.abs(n)
+    .toFixed(digits)
+    .replace(/(\.\d\d\d*?)0+$/, '$1');
+  return `${n < 0 ? '-' : ''}$${text}`;
+}
+
 export function fmtPct(n: number): string {
   if (!Number.isFinite(n)) return '—';
   return `${n > 0 ? '+' : n < 0 ? '−' : ''}${Math.abs(n).toFixed(1)}%`;

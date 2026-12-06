@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { fmtPct, fmtUsd, makePet, moodFor, stageFor, statsFor, weatherFor, type TokenMarket } from './engine';
+import { fmtPct, fmtPrice, fmtUsd, makePet, moodFor, stageFor, statsFor, weatherFor, type TokenMarket } from './engine';
 
 const base: TokenMarket = {
   address: 'Test111111111111111111111111111111111111111',
@@ -120,5 +120,20 @@ describe('formatters', () => {
   it('formats signed percentages', () => {
     expect(fmtPct(12.44)).toBe('+12.4%');
     expect(fmtPct(-3)).toBe('−3.0%');
+  });
+});
+
+describe('fmtPrice', () => {
+  it('keeps three significant digits for small prices', () => {
+    expect(fmtPrice(0.0000017775)).toBe('$0.00000178');
+    expect(fmtPrice(0.0799)).toBe('$0.0799');
+    expect(fmtPrice(0.00012345)).toBe('$0.000123');
+    expect(fmtPrice(2.5e-9)).toBe('$0.0000000025');
+  });
+
+  it('shows cents from ten cents up, like fmtUsd above a dollar', () => {
+    expect(fmtPrice(0.5)).toBe('$0.50');
+    expect(fmtPrice(1.1)).toBe('$1.10');
+    expect(fmtPrice(0)).toBe('$0');
   });
 });
