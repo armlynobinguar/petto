@@ -5,7 +5,7 @@
  */
 import * as A from './answers';
 import type { Answer, TalkContext } from './answers';
-import { classify, statIn, type IntentId } from './intents';
+import { classify, firstMention, statIn, type IntentId } from './intents';
 import { parsePeriod, type Period } from './time';
 import { inVoice } from './voice';
 
@@ -124,6 +124,9 @@ function more(last: IntentId, ctx: TalkContext): { id: IntentId; answer: Answer 
     case 'evolve':
     case 'size':
       return { id: 'memories', answer: A.memories(ctx) };
+    case 'memories':
+    case 'history':
+      return { id: 'history', answer: A.period(ctx, { kind: 'days', days: 30 }) };
     default:
       return { id: 'memories', answer: A.memories(ctx) };
   }
@@ -187,7 +190,10 @@ export function respond(ctx: TalkContext, question: string, memory: Memory = EMP
   const second = ranked[1];
   const first = answerFor(top, ctx, q, period);
   if (second && second.score === ranked[0].score && COMBINABLE.has(top) && COMBINABLE.has(second.id)) {
-    return done(top, merge(first, answerFor(second.id, ctx, q, period)));
+    // Answer in the order the question asked: "price and holders?" starts with the price.
+    const other = answerFor(second.id, ctx, q, period);
+    const secondFirst = firstMention(q, second.id) < firstMention(q, top);
+    return done(top, secondFirst ? merge(other, first) : merge(first, other));
   }
   return done(top, first);
 }

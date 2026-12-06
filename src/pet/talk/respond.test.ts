@@ -84,13 +84,17 @@ describe('respond', () => {
     expect(b.intent).toBe('worst');
     const [, d] = talk(['how many holders', 'more']);
     expect(d.intent).toBe('whales');
+    const [, f] = talk(['what do you remember?', 'tell me more']);
+    expect(f.intent).toBe('history');
+    expect(f.text).toMatch(/This month: /);
   });
 
   it('answers two topics asked together', () => {
     const r = respond(ctx(), 'price and holders?', EMPTY_MEMORY, NOW);
     expect(r.text).toContain('$1.10 right now');
     expect(r.text).toContain('4,200 holders');
-    expect(r.sources).toEqual(['holders', 'market']);
+    expect(r.text.indexOf('$1.10')).toBeLessThan(r.text.indexOf('4,200'));
+    expect(r.sources).toEqual(['market', 'holders']);
   });
 
   it('treats a named stat as a stat question', () => {
