@@ -72,7 +72,7 @@ describe('feeling and why', () => {
   it('lists what would cheer a hungry pet up', () => {
     const c = ctx({ volume24h: 500 });
     expect(c.pet.mood).toBe('hungry');
-    expect(A.cheer(c).text).toMatch(/more than \$1\.8K of volume a day \(now \$500\.00\)/);
+    expect(A.cheer(c).text).toMatch(/more than \$2K of volume a day \(now \$500\.00\)/);
   });
 
   it('tells a happy pet what it takes to thrive', () => {
