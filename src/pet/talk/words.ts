@@ -47,19 +47,15 @@ export function matches(word: string, keyword: string): boolean {
 }
 
 /**
- * How well a question matches a list of keywords and phrases: one point per keyword found,
- * two per multi-word phrase found in order.
+ * How well a question matches a list of keywords and phrases: one point for each word of the
+ * question that matches a keyword (so "holders" doesn't score twice against "holder" and
+ * "holders"), and two for each multi-word phrase found in order.
  */
 export function score(question: string, keywords: readonly string[]): number {
   const ws = words(question);
   const joined = ` ${ws.join(' ')} `;
-  let total = 0;
-  for (const k of keywords) {
-    if (k.includes(' ')) {
-      if (joined.includes(` ${k} `)) total += 2;
-    } else if (ws.some((w) => matches(w, k))) {
-      total += 1;
-    }
-  }
+  const single = keywords.filter((k) => !k.includes(' '));
+  let total = ws.filter((w) => single.some((k) => matches(w, k))).length;
+  for (const k of keywords) if (k.includes(' ') && joined.includes(` ${k} `)) total += 2;
   return total;
 }

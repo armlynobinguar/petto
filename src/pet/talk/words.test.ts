@@ -41,4 +41,9 @@ describe('score', () => {
     expect(score('who are your top holders', ['top holders', 'holders'])).toBe(3);
     expect(score('nothing relevant', ['holders'])).toBe(0);
   });
+
+  it('counts each word of the question once', () => {
+    expect(score('holders?', ['holder', 'holders'])).toBe(1);
+    expect(score('holders and more holders', ['holders'])).toBe(2);
+  });
 });
