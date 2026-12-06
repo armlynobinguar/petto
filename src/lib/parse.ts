@@ -141,3 +141,43 @@ export function parseHolders(res: TokenInfoResponse): HolderInfo {
   const top10 = num(h?.distribution_percentage?.top_10);
   return { count: h?.count ?? undefined, top10Pct: top10 > 0 ? top10 : undefined };
 }
+
+/** One day of a pool's price, oldest first. Times are unix seconds at the start of the UTC day. */
+export interface DailyCandle {
+  t: number;
+  open: number;
+  high: number;
+  low: number;
+  close: number;
+  volume: number;
+}
+
+export interface OhlcvResponse {
+  data: { attributes: { ohlcv_list?: (number | string)[][] | null } };
+}
+
+/** Daily candles from `pools/{pool}/ohlcv/day`, which CoinGecko sends newest first. */
+export function parseDailyCandles(res: OhlcvResponse): DailyCandle[] {
+  return (res.data.attributes.ohlcv_list ?? [])
+    .map(([t, open, high, low, close, volume]) => ({ t: num(t), open: num(open), high: num(high), low: num(low), close: num(close), volume: num(volume) }))
+    .filter((c) => c.t > 0 && c.close > 0)
+    .sort((a, b) => a.t - b.t);
+}
+
+/** Holder count on one day. CoinGecko skips days it has no snapshot for. */
+export interface HolderPoint {
+  t: number;
+  holders: number;
+}
+
+export interface HoldersChartResponse {
+  data: { attributes: { token_holders_list?: [string, number | string][] | null } };
+}
+
+/** Holder counts from `tokens/{mint}/holders_chart`, oldest first, in unix seconds. */
+export function parseHoldersChart(res: HoldersChartResponse): HolderPoint[] {
+  return (res.data.attributes.token_holders_list ?? [])
+    .map(([day, n]) => ({ t: Math.floor(Date.parse(day) / 1000), holders: num(n) }))
+    .filter((p) => Number.isFinite(p.t) && p.holders > 0)
+    .sort((a, b) => a.t - b.t);
+}
