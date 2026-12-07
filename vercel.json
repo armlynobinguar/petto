@@ -5,7 +5,19 @@
     { "source": "/api/pet/:mint/image.svg", "destination": "/api/pet-image?mint=:mint" },
     { "source": "/api/pet/:mint", "destination": "/api/pet?mint=:mint" },
     { "source": "/api/share/:mint/card.png", "destination": "/api/share-image?mint=:mint" },
+    { "source": "/api/actions/pet/:mint", "destination": "/api/action?mint=:mint" },
     { "source": "/s/:mint", "destination": "/api/share?mint=:mint" },
     { "source": "/((?!api/).*)", "destination": "/index.html" }
+  ],
+  "headers": [
+    {
+      "source": "/actions.json",
+      "headers": [
+        { "key": "Access-Control-Allow-Origin", "value": "*" },
+        { "key": "Access-Control-Allow-Methods", "value": "GET,OPTIONS" },
+        { "key": "Access-Control-Allow-Headers", "value": "Content-Type, Authorization, Content-Encoding, Accept-Encoding" },
+        { "key": "Cache-Control", "value": "public, max-age=300" }
+      ]
+    }
   ]
 }
