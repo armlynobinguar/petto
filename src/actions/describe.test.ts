@@ -85,7 +85,7 @@ describe('thanked', () => {
     const a = thanked(pet(), ORIGIN, 'tip', 10_000_000);
     expect(a.type).toBe('completed');
     expect(a.title).toBe('Mochi says thanks');
-    expect(a.description).toContain(`${ORIGIN}/pet/${BONK}`);
+    expect(a.description).toContain(`${ORIGIN}/pet/${BONK}#fans`);
     expect(a.links).toBeUndefined();
   });
 });

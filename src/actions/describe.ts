@@ -85,7 +85,7 @@ export function thanked(pet: Pet, origin: string, kind: ActionKind, lamports = 0
     type: 'completed',
     icon: shareUrls(origin, pet.token.address).image,
     title: `${pet.name} says thanks`,
-    description: `“${thanksLine(pet, kind, lamports)}” See it on your pet's fan wall at ${shareUrls(origin, pet.token.address).profile}`,
+    description: `“${thanksLine(pet, kind, lamports)}” See it on ${pet.name}'s fan wall: ${shareUrls(origin, pet.token.address).profile}#fans`,
     label: 'Done',
   };
 }
