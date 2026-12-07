@@ -1,15 +1,40 @@
 import { Connection, PublicKey } from '@solana/web3.js';
 
 /**
- * Primary RPC plus fallbacks. Public endpoints rate-limit or reject browser
- * traffic now and then, so wallet reads retry down the list.
- * Override with VITE_SOLANA_RPC and VITE_SOLANA_RPC_FALLBACKS (comma-separated).
+ * Petto's own RPC proxy (api/rpc.ts). Public mainnet RPCs refuse token reads
+ * from browsers (api.mainnet-beta answers 403 to any request with an Origin,
+ * publicnode blocks getTokenAccountsByOwner), so by default the browser asks
+ * the site, which asks the RPC from the server.
  */
-export const RPC_URL = import.meta.env.VITE_SOLANA_RPC || 'https://api.mainnet-beta.solana.com';
-export const RPC_FALLBACKS = (import.meta.env.VITE_SOLANA_RPC_FALLBACKS || 'https://solana-rpc.publicnode.com')
-  .split(',')
-  .map((u) => u.trim())
-  .filter((u) => u && u !== RPC_URL);
+export function proxyRpcUrl(origin: string = typeof window === 'undefined' ? 'http://localhost' : window.location.origin): string {
+  return `${origin.replace(/\/+$/, '')}/api/rpc`;
+}
+
+/** Splits a comma-separated list of RPC URLs. */
+export function parseRpcList(value: string | undefined): string[] {
+  return (value ?? '')
+    .split(',')
+    .map((u) => u.trim())
+    .filter(Boolean);
+}
+
+/**
+ * Primary RPC plus fallbacks, tried in order for wallet reads. The primary is
+ * VITE_SOLANA_RPC (one that allows browser calls) or the proxy; the proxy is
+ * always the last resort.
+ */
+export function rpcEndpoints(
+  env: { VITE_SOLANA_RPC?: string; VITE_SOLANA_RPC_FALLBACKS?: string },
+  proxy = proxyRpcUrl(),
+): { primary: string; fallbacks: string[] } {
+  const primary = env.VITE_SOLANA_RPC?.trim() || proxy;
+  const fallbacks = [...new Set([...parseRpcList(env.VITE_SOLANA_RPC_FALLBACKS), proxy])].filter((u) => u !== primary);
+  return { primary, fallbacks };
+}
+
+const ENDPOINTS = rpcEndpoints(import.meta.env);
+export const RPC_URL = ENDPOINTS.primary;
+export const RPC_FALLBACKS = ENDPOINTS.fallbacks;
 
 const TOKEN_PROGRAM = new PublicKey('TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA');
 const TOKEN_2022_PROGRAM = new PublicKey('TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb');
@@ -43,9 +68,14 @@ async function readMints(connection: Connection, owner: PublicKey): Promise<stri
 }
 
 /** Mints of every fungible token the wallet holds, trying fallback RPCs if the primary fails. */
-export async function getWalletMints(connection: Connection, owner: PublicKey): Promise<string[]> {
+export async function getWalletMints(
+  connection: Connection,
+  owner: PublicKey,
+  fallbacks: string[] = RPC_FALLBACKS,
+  connect: (url: string) => Connection = (url) => new Connection(url, 'confirmed'),
+): Promise<string[]> {
   let lastError: unknown;
-  for (const conn of [connection, ...RPC_FALLBACKS.map((url) => new Connection(url, 'confirmed'))]) {
+  for (const conn of [connection, ...fallbacks.map(connect)]) {
     try {
       return await readMints(conn, owner);
     } catch (e) {
