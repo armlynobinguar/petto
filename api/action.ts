@@ -9,16 +9,18 @@
  * clients call from other origins, so every answer carries the Action
  * headers. Runs on Node because the transactions use @solana/web3.js.
  *
- * POST `?do=cheer` or `?do=tip&amount=<SOL>` with `{ "account": "<wallet>" }`
- * answers a devnet transaction for that wallet to sign. The server holds no
- * keys: the fan signs and pays, and the tip goes to the tip jar.
+ * POST `?do=cheer`, `?do=tip&amount=<SOL>` or `?do=collect` with
+ * `{ "account": "<wallet>" }` answers a devnet transaction for that wallet to
+ * sign. The server holds no keys: the fan signs and pays, tips go to the tip
+ * jar, and a collect mints the pet NFT to the fan exactly like the app does.
  */
 import type { Pet } from '../src/pet/engine';
 import { describePet, unavailable } from '../src/actions/describe';
 import { tipJar } from '../src/actions/jar';
 import type { ActionPostResponse } from '../src/actions/spec';
 import { parseTipSol, TipAmountError } from '../src/actions/tips';
-import { cheerTransaction, encodeForWallet, tipTransaction, toKey, type ActionTxArgs } from '../src/actions/transactions';
+import { cheerTransaction, collectTransaction, encodeForWallet, tipTransaction, toKey, type ActionTxArgs } from '../src/actions/transactions';
+import { onchainName, petUrls } from '../src/nft/metadata';
 import { cacheControl } from './_lib/coingecko';
 import { ActionFailure, actionError, actionJson, devnet, preflight, readAccount } from './_lib/actions';
 import { loadPet, PetError, petTtl } from './_lib/pet';
@@ -58,8 +60,11 @@ export async function POST(req: Request): Promise<Response> {
       if (pet.mood === 'ghost') throw new ActionFailure(400, `${pet.name} is a ghost now and can't eat. Leave a flower instead.`);
       const lamports = parseTipSol(url.searchParams.get('amount'));
       answer = { type: 'transaction', transaction: encodeForWallet(tipTransaction(args, lamports)), message: `Tipping ${pet.name}.` };
+    } else if (kind === 'collect') {
+      const { tx, asset } = collectTransaction(args, { name: onchainName(pet), uri: petUrls(nftOrigin(url), mint).metadata });
+      answer = { type: 'transaction', transaction: encodeForWallet(tx), message: `Collecting ${pet.name} as NFT ${asset}.` };
     } else {
-      throw new ActionFailure(400, 'Pick cheer or tip.');
+      throw new ActionFailure(400, 'Pick cheer, tip or collect.');
     }
     return actionJson(answer);
   } catch (e) {
@@ -76,6 +81,11 @@ async function loadForAction(mint: string): Promise<Pet> {
     if (e instanceof PetError && (e.status === 400 || e.status === 404)) throw new ActionFailure(e.status, e.message);
     throw new ActionFailure(503, 'This pet is napping. Try again in a minute.');
   }
+}
+
+/** Wallets can't reach localhost, so NFTs minted from a dev server point at production, like the app's. */
+function nftOrigin(url: URL): string {
+  return /^(localhost|127\.0\.0\.1|\[::1\])$/.test(url.hostname) ? 'https://playpetto.xyz' : url.origin;
 }
 
 async function latestBlockhash() {

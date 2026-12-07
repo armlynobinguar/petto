@@ -1,4 +1,5 @@
 import { Keypair, SystemInstruction } from '@solana/web3.js';
+import { MPL_CORE_PROGRAM_ID } from '../../src/nft/core';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { GET, OPTIONS, POST } from '../action';
 import { decodeFromAction } from '../../src/actions/transactions';
@@ -103,6 +104,27 @@ describe('POST /api/actions/pet/{mint}', () => {
     expect(tx.instructions[1].data.toString('utf8')).toBe(`petto:1:tip:${BONK}`);
   });
 
+  it('builds a collect that mints the pet NFT to the fan, pointing at live metadata', async () => {
+    const { body, tx } = await transactionOf(await post('do=collect'));
+    const [create, transfer, memo] = tx.instructions;
+    expect(create.programId.equals(MPL_CORE_PROGRAM_ID)).toBe(true);
+    expect(create.data.toString('utf8')).toContain(`https://playpetto.xyz/api/pet/${BONK}`);
+    expect(create.keys[4].pubkey.equals(fan.publicKey)).toBe(true);
+    expect(SystemInstruction.decodeTransfer(transfer).lamports).toBe(0n);
+    expect(memo.data.toString('utf8')).toBe(`petto:1:collect:${BONK}`);
+    // The asset has signed; only the fan is left.
+    expect(tx.signatures.filter((s) => !s.signature).map((s) => s.publicKey.toBase58())).toEqual([fan.publicKey.toBase58()]);
+    expect(body.message).toContain(create.keys[0].pubkey.toBase58());
+  });
+
+  it('points NFTs minted from a dev server at production', async () => {
+    const res = await POST(
+      new Request(`http://localhost:5173/api/action?mint=${BONK}&do=collect`, { method: 'POST', body: JSON.stringify({ account: fan.publicKey.toBase58() }) }),
+    );
+    const { tx } = await transactionOf(res);
+    expect(tx.instructions[0].data.toString('utf8')).toContain(`https://playpetto.xyz/api/pet/${BONK}`);
+  });
+
   it('sends tips to PETTO_TIP_JAR when it is set', async () => {
     const jar = Keypair.generate().publicKey.toBase58();
     vi.stubEnv('PETTO_TIP_JAR', jar);
@@ -122,7 +144,7 @@ describe('POST /api/actions/pet/{mint}', () => {
     expect((await post('do=cheer', {})).status).toBe(400);
     const res = await post('do=rug');
     expect(res.status).toBe(400);
-    expect((await res.json()).message).toMatch(/cheer or tip/);
+    expect((await res.json()).message).toMatch(/cheer, tip or collect/);
   });
 
   it('turns away tips for a ghost, but still takes a flower', async () => {
