@@ -23,6 +23,7 @@ export type IntentId =
   | 'size'
   | 'liquidity'
   | 'volume'
+  | 'fans'
   | 'cheer'
   | 'feeling'
   | 'age'
@@ -73,6 +74,29 @@ export const INTENTS: { id: IntentId; keywords: string[] }[] = [
   { id: 'size', keywords: ['market cap', 'marketcap', 'mcap', 'mc', 'fdv', 'valuation', 'how big', 'size'] },
   { id: 'liquidity', keywords: ['liquidity', 'liq', 'pool', 'reserve', 'reserves', 'depth', 'medicine'] },
   { id: 'volume', keywords: ['volume', 'traded', 'trading', 'snack*', 'food', 'eat', 'eating', 'fed', 'feed'] },
+  {
+    id: 'fans',
+    keywords: [
+      'fans',
+      'fan',
+      'fan wall',
+      'tip',
+      'tips',
+      'tip you',
+      'tipped you',
+      'tipped',
+      'tipping',
+      'tippers',
+      'cheered',
+      'who cheered',
+      'how many cheers',
+      'supporters',
+      'blink',
+      'blinks',
+      'flowers',
+      'donat*',
+    ],
+  },
   {
     id: 'cheer',
     keywords: ['cheer', 'better', 'need', 'heal', 'save', 'make you happy', 'what do you need', 'how can i help', 'help you', 'what would help', 'happier'],
