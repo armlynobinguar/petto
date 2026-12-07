@@ -153,4 +153,8 @@ All app requests go through `/api/cg/*` (Vite proxy locally, [`api/cg.ts`](../ap
 
 Live data refreshes every 60 seconds while the tab is visible. Responses are also kept in `sessionStorage`, and the edge proxy shares them for the same lifetimes.
 
+### Wallet balances
+
+The zoo reads the connected wallet's SPL Token and Token-2022 balances on mainnet with `getTokenAccountsByOwner`. Public mainnet RPCs refuse that call from a browser: `api.mainnet-beta.solana.com` answers 403 to any request with an `Origin` header, and publicnode blocks the method. So the browser posts it to [`api/rpc.ts`](../api/rpc.ts), which forwards only that read to `SOLANA_RPC` (server-side, comma-separated, default the public endpoint). `VITE_SOLANA_RPC` and `VITE_SOLANA_RPC_FALLBACKS` can name RPCs that allow browser calls; the proxy is always tried last.
+
 Data by [CoinGecko API](https://www.coingecko.com/en/api).
