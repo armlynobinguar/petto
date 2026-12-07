@@ -96,12 +96,19 @@ describe('POST /api/actions/pet/{mint}', () => {
     expect(transfer.lamports).toBe(0n);
     expect(tx.instructions[1].data.toString('utf8')).toBe(`petto:1:cheer:${BONK}`);
     expect(body.message).toMatch(/Cheering/);
+    expect(body.links.next.type).toBe('inline');
+    expect(body.links.next.action).toMatchObject({ type: 'completed', label: 'Done' });
   });
 
   it('builds a tip of the chosen amount to the jar', async () => {
     const { tx } = await transactionOf(await post('do=tip&amount=0.05'));
     expect(SystemInstruction.decodeTransfer(tx.instructions[0]).lamports).toBe(50_000_000n);
     expect(tx.instructions[1].data.toString('utf8')).toBe(`petto:1:tip:${BONK}`);
+  });
+
+  it('thanks the fan for the amount they tipped once it lands', async () => {
+    const { body } = await transactionOf(await post('do=tip&amount=0.1'));
+    expect(body.links.next.action.description).toContain('0.1 SOL');
   });
 
   it('builds a collect that mints the pet NFT to the fan, pointing at live metadata', async () => {

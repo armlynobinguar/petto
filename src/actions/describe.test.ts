@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { makePet, type TokenMarket } from '../pet/engine';
-import { actionUrl, describePet, petActions, unavailable } from './describe';
+import { actionUrl, describePet, petActions, thanked, thanksLine, unavailable } from './describe';
 
 const BONK = 'DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263';
 const token: TokenMarket = {
@@ -65,5 +65,27 @@ describe('unavailable', () => {
     expect(a.disabled).toBe(true);
     expect(a.error?.message).toBe('No market data for this token on CoinGecko');
     expect(a.icon).toBe(`${ORIGIN}/og.png`);
+  });
+});
+
+describe('thanked', () => {
+  it('thanks the fan for each kind of action, in the pet voice', () => {
+    expect(thanksLine(pet(), 'cheer')).toMatch(/Thanks for cheering/);
+    expect(thanksLine(pet(), 'tip', 50_000_000)).toMatch(/0\.05 SOL\? For me\?/);
+    expect(thanksLine(pet(), 'collect')).toMatch(/change as \$BONK changes/);
+  });
+
+  it('is quieter for a ghost', () => {
+    const ghost = pet({ liquidityUsd: 100 });
+    expect(thanksLine(ghost, 'cheer')).toBe('A flower for Mochi. It would have liked that.');
+    expect(thanksLine(ghost, 'collect')).toBe('Mochi will live on in your wallet.');
+  });
+
+  it('is a completed card that points at the fan wall', () => {
+    const a = thanked(pet(), ORIGIN, 'tip', 10_000_000);
+    expect(a.type).toBe('completed');
+    expect(a.title).toBe('Mochi says thanks');
+    expect(a.description).toContain(`${ORIGIN}/pet/${BONK}`);
+    expect(a.links).toBeUndefined();
   });
 });

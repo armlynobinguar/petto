@@ -15,7 +15,7 @@
  * jar, and a collect mints the pet NFT to the fan exactly like the app does.
  */
 import type { Pet } from '../src/pet/engine';
-import { describePet, unavailable } from '../src/actions/describe';
+import { describePet, thanked, unavailable } from '../src/actions/describe';
 import { tipJar } from '../src/actions/jar';
 import type { ActionPostResponse } from '../src/actions/spec';
 import { parseTipSol, TipAmountError } from '../src/actions/tips';
@@ -66,6 +66,9 @@ export async function POST(req: Request): Promise<Response> {
     } else {
       throw new ActionFailure(400, 'Pick cheer, tip or collect.');
     }
+    // After the transaction lands, the Blink swaps to the pet saying thanks.
+    const lamports = kind === 'tip' ? parseTipSol(url.searchParams.get('amount')) : 0;
+    answer.links = { next: { type: 'inline', action: thanked(pet, url.origin, kind, lamports) } };
     return actionJson(answer);
   } catch (e) {
     if (e instanceof TipAmountError) return actionError(new ActionFailure(400, e.message));

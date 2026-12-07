@@ -1,9 +1,12 @@
 import { fmtPct, fmtUsd, petSays, type Pet } from '../pet/engine';
 import { MOOD_LABEL } from '../pet/species';
+import { inVoice } from '../pet/talk/voice';
+import { ticker } from '../nft/metadata';
 import { shareUrls } from '../share/links';
 import { petTitle } from '../share/text';
+import type { ActionKind } from './memo';
 import type { ActionGetResponse, LinkedAction } from './spec';
-import { MAX_TIP_SOL, MIN_TIP_SOL, TIP_PRESETS } from './tips';
+import { fmtSol, MAX_TIP_SOL, MIN_TIP_SOL, TIP_PRESETS } from './tips';
 
 /**
  * A pet as a Blink: its live share card, what it would say right now and
@@ -60,6 +63,30 @@ export function describePet(pet: Pet, origin: string): ActionGetResponse {
     description: `“${petSays(pet)}” ${vitals(pet)}. ${ending} Data by CoinGecko API.`,
     label: pet.mood === 'ghost' ? 'Leave a flower' : 'Cheer',
     links: { actions: petActions(pet, origin) },
+  };
+}
+
+/** What the pet says once the fan's transaction has landed. */
+export function thanksLine(pet: Pet, kind: ActionKind, lamports = 0): string {
+  if (pet.mood === 'ghost') return kind === 'collect' ? `${pet.name} will live on in your wallet.` : `A flower for ${pet.name}. It would have liked that.`;
+  switch (kind) {
+    case 'cheer':
+      return inVoice(pet, `I felt that! Thanks for cheering me on.`);
+    case 'tip':
+      return inVoice(pet, `${fmtSol(lamports)}? For me? Thank you!`);
+    case 'collect':
+      return inVoice(pet, `I'm in your wallet now. I'll change as ${ticker(pet.token.symbol)} changes.`);
+  }
+}
+
+/** The card a Blink shows after the transaction: the pet, thanking the fan, with the buttons gone. */
+export function thanked(pet: Pet, origin: string, kind: ActionKind, lamports = 0): ActionGetResponse {
+  return {
+    type: 'completed',
+    icon: shareUrls(origin, pet.token.address).image,
+    title: `${pet.name} says thanks`,
+    description: `“${thanksLine(pet, kind, lamports)}” See it on your pet's fan wall at ${shareUrls(origin, pet.token.address).profile}`,
+    label: 'Done',
   };
 }
 
