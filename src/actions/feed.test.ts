@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildWall, EMPTY_WALL, eventFromParsed, shortAddress, type FanEvent, type ParsedLike } from './feed';
+import { buildWall, EMPTY_WALL, eventFromParsed, eventLine, shortAddress, timeAgo, type FanEvent, type ParsedLike } from './feed';
 
 const BONK = 'DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263';
 const WIF = 'EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm';
@@ -79,5 +79,28 @@ describe('shortAddress', () => {
   it('keeps the ends of an address', () => {
     expect(shortAddress(FAN)).toBe('9GrC…G6Js');
     expect(shortAddress('short')).toBe('short');
+  });
+});
+
+describe('timeAgo', () => {
+  const NOW = 1_765_100_000_000;
+  it('rounds down to the biggest unit', () => {
+    expect(timeAgo(NOW - 20_000, NOW)).toBe('just now');
+    expect(timeAgo(NOW + 5_000, NOW)).toBe('just now');
+    expect(timeAgo(NOW - 5 * 60_000, NOW)).toBe('5m ago');
+    expect(timeAgo(NOW - 3 * 3600_000 - 1, NOW)).toBe('3h ago');
+    expect(timeAgo(NOW - 50 * 3600_000, NOW)).toBe('2d ago');
+  });
+});
+
+describe('eventLine', () => {
+  const base = { signature: 's', fan: FAN, lamports: 0, at: 0 };
+  it('says who did what', () => {
+    expect(eventLine({ ...base, kind: 'tip', lamports: 50_000_000 })).toBe('9GrC…G6Js tipped 0.05 SOL');
+    expect(eventLine({ ...base, kind: 'cheer' })).toBe('9GrC…G6Js cheered');
+    expect(eventLine({ ...base, kind: 'collect' })).toBe('9GrC…G6Js collected it as an NFT');
+  });
+  it('calls a cheer for a ghost a flower', () => {
+    expect(eventLine({ ...base, kind: 'cheer' }, true)).toBe('9GrC…G6Js left a flower');
   });
 });

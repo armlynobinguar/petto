@@ -1,4 +1,5 @@
 import { parseMemo, type ActionKind } from './memo';
+import { fmtSol } from './tips';
 
 /**
  * A pet's fan wall, read back from the tip jar's history on devnet.
@@ -87,3 +88,20 @@ export function buildWall(mint: string, events: FanEvent[], now = Date.now(), ke
 
 /** "9GrC…G6Js" */
 export const shortAddress = (a: string) => (a.length > 10 ? `${a.slice(0, 4)}…${a.slice(-4)}` : a);
+
+/** "just now", "5m ago", "3h ago", "2d ago" */
+export function timeAgo(at: number, now = Date.now()): string {
+  const s = Math.max(0, Math.round((now - at) / 1000));
+  if (s < 60) return 'just now';
+  if (s < 3600) return `${Math.floor(s / 60)}m ago`;
+  if (s < 86400) return `${Math.floor(s / 3600)}h ago`;
+  return `${Math.floor(s / 86400)}d ago`;
+}
+
+/** "9GrC…G6Js tipped 0.05 SOL" */
+export function eventLine(e: FanEvent, ghost = false): string {
+  const who = shortAddress(e.fan);
+  if (e.kind === 'tip') return `${who} tipped ${fmtSol(e.lamports)}`;
+  if (e.kind === 'collect') return `${who} collected it as an NFT`;
+  return ghost ? `${who} left a flower` : `${who} cheered`;
+}
