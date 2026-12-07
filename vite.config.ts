@@ -8,6 +8,7 @@ const DEV_ROUTES: { prefix: string; match: RegExp; file: (m: RegExpExecArray) =>
   { prefix: '/api/share', match: /^\/([^/?]+)\/card\.png\/?(?:\?.*)?$/, file: () => '/api/share-image.ts' },
   { prefix: '/api/actions/pet', match: /^\/([^/?]+)\/?(?:\?.*)?$/, file: () => '/api/action.ts' },
   { prefix: '/s', match: /^\/([^/?]+)\/?(?:\?.*)?$/, file: () => '/api/share.ts' },
+  { prefix: '/api/rpc', match: /^\/?()(?:\?.*)?$/, file: () => '/api/rpc.ts' },
 ];
 
 type Handler = (r: Request) => Promise<Response> | Response;
@@ -24,7 +25,8 @@ function petApi(env: Record<string, string>): Plugin {
   return {
     name: 'petto-pet-api',
     configureServer(server) {
-      for (const k of ['COINGECKO_API_KEY', 'COINGECKO_PLAN', 'PETTO_TIP_JAR', 'SOLANA_DEVNET_RPC']) if (env[k] && !process.env[k]) process.env[k] = env[k];
+      for (const k of ['COINGECKO_API_KEY', 'COINGECKO_PLAN', 'PETTO_TIP_JAR', 'SOLANA_DEVNET_RPC', 'SOLANA_RPC'])
+        if (env[k] && !process.env[k]) process.env[k] = env[k];
       for (const route of DEV_ROUTES) {
         server.middlewares.use(route.prefix, async (req, res, next) => {
           const m = route.match.exec(req.url ?? '');
@@ -40,7 +42,7 @@ function petApi(env: Record<string, string>): Plugin {
             }
             const origin = `http://${req.headers.host ?? 'localhost'}`;
             const query = new URLSearchParams((req.url ?? '').split('?')[1] ?? '');
-            query.set('mint', m[1]);
+            if (m[1]) query.set('mint', m[1]);
             const body = method === 'GET' || method === 'HEAD' ? undefined : new Uint8Array(await readBody(req));
             const headers = { 'content-type': String(req.headers['content-type'] ?? '') };
             const out = await handler(new Request(`${origin}${file.replace('.ts', '')}?${query.toString()}`, { method, body, headers }));
