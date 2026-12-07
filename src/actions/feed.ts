@@ -1,3 +1,4 @@
+import { shortAddr } from '../pet/engine';
 import { parseMemo, type ActionKind } from './memo';
 import { fmtSol } from './tips';
 
@@ -86,8 +87,8 @@ export function buildWall(mint: string, events: FanEvent[], now = Date.now(), ke
   return wall;
 }
 
-/** "9GrC…G6Js" */
-export const shortAddress = (a: string) => (a.length > 10 ? `${a.slice(0, 4)}…${a.slice(-4)}` : a);
+/** "9GrC…G6Js", as the rest of the app shortens addresses. */
+export const shortAddress = shortAddr;
 
 /** "just now", "5m ago", "3h ago", "2d ago" */
 export function timeAgo(at: number, now = Date.now()): string {

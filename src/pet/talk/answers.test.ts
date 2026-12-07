@@ -3,6 +3,7 @@ import type { DailyCandle } from '../../lib/parse';
 import { makePet, type TokenMarket } from '../engine';
 import { buildHistory, DAY } from '../history';
 import * as A from './answers';
+import { EMPTY_WALL, type FanWall } from '../../actions/feed';
 
 const TODAY = Date.parse('2026-12-06T00:00:00Z') / 1000;
 
@@ -170,5 +171,38 @@ describe('the rest', () => {
 
   it('introduces itself', () => {
     expect(A.identity(ctx()).text).toMatch(/^I'm \w+, a Teen \w+ made from \$TALK\./);
+  });
+});
+
+describe('fans', () => {
+  const FAN = '9GrCrNLyFHMYXWjhHHh637Hf5EsZ2wxiZuRddFpyG6Js';
+  const wall = (over: Partial<FanWall> = {}): FanWall => ({ ...EMPTY_WALL(tok().address), ...over });
+  const with_ = (w: FanWall | null, over: Partial<TokenMarket> = {}): A.TalkContext => ({ pet: makePet(tok(over), 'Talky'), history: null, fans: w });
+
+  it('says where the fan wall is when it is not loaded', () => {
+    expect(A.fans(with_(null)).text).toMatch(/can't see my fan wall/);
+    expect(A.fans(with_(null)).sources).toEqual([]);
+  });
+
+  it('asks to be cheered when nobody has yet', () => {
+    const a = A.fans(with_(wall()));
+    expect(a.text).toMatch(/^No fans yet!/);
+    expect(a.sources).toEqual(['fans']);
+  });
+
+  it('counts cheers, tips, collects, today and the biggest tipper', () => {
+    const a = A.fans(with_(wall({ cheers: 3, tips: 2, collects: 1, tippedLamports: 60_000_000, fans: 4, today: 2, topTipper: { fan: FAN, lamports: 50_000_000 } })));
+    expect(a.text).toBe(
+      '4 fans gave me 3 cheers, 2 tips worth 0.06 SOL, one collected me as an NFT. 2 of those today! My biggest tipper is 9GrC…G6Js with 0.05 SOL. Every one is a real devnet transaction, and I love them all.',
+    );
+  });
+
+  it('keeps it short and singular for one fan', () => {
+    expect(A.fans(with_(wall({ cheers: 1, fans: 1, today: 1 }))).text).toBe('1 fan gave me 1 cheer. All of it today! Every one is a real devnet transaction, and I love them all.');
+  });
+
+  it('talks about flowers when it is a ghost', () => {
+    expect(A.fans(with_(wall({ cheers: 2, fans: 2 }), { liquidityUsd: 100 })).text).toBe('2 fans left me 2 flowers.');
+    expect(A.fans(with_(wall(), { liquidityUsd: 100 })).text).toMatch(/flower/);
   });
 });
