@@ -26,7 +26,10 @@ export const CHECK_LIMIT = 25;
 export const FANS_TTL = 15;
 
 const json = (body: unknown, status: number, ttl = 0) =>
-  new Response(JSON.stringify(body), { status, headers: { ...PUBLIC, 'content-type': 'application/json', 'cache-control': cacheControl(status === 200, ttl) } });
+  new Response(JSON.stringify(body), {
+    status,
+    headers: { ...PUBLIC, 'content-type': 'application/json', 'cache-control': cacheControl(status === 200, ttl) },
+  });
 
 export async function GET(req: Request): Promise<Response> {
   const mint = new URL(req.url).searchParams.get('mint') ?? '';
@@ -37,7 +40,12 @@ export async function GET(req: Request): Promise<Response> {
     const rpc = devnet();
     const history = await rpc.getSignaturesForAddress(new PublicKey(jar), { limit: HISTORY_LIMIT });
     const mine = history.filter((s) => !s.err && parseMemo(s.memo)?.mint === mint).slice(0, CHECK_LIMIT);
-    const txs = mine.length ? await rpc.getParsedTransactions(mine.map((s) => s.signature), { maxSupportedTransactionVersion: 0, commitment: 'confirmed' }) : [];
+    const txs = mine.length
+      ? await rpc.getParsedTransactions(
+          mine.map((s) => s.signature),
+          { maxSupportedTransactionVersion: 0, commitment: 'confirmed' },
+        )
+      : [];
     const events = txs.map((tx, i) => eventFromParsed(mine[i].signature, tx as ParsedLike | null, jar, mint)).filter((e): e is FanEvent => e !== null);
     return json({ ...buildWall(mint, events), jar }, 200, FANS_TTL);
   } catch {

@@ -55,7 +55,11 @@ describe('buildWall', () => {
   });
 
   it('counts each kind, the SOL tipped, fans and today', () => {
-    const wall = buildWall(BONK, [ev('cheer', 'a', 0, 1), ev('tip', 'a', 10_000_000, 30), ev('tip', 'b', 50_000_000, 2), ev('collect', 'c', 0, 50), ev('cheer', 'b', 0, 3)], NOW);
+    const wall = buildWall(
+      BONK,
+      [ev('cheer', 'a', 0, 1), ev('tip', 'a', 10_000_000, 30), ev('tip', 'b', 50_000_000, 2), ev('collect', 'c', 0, 50), ev('cheer', 'b', 0, 3)],
+      NOW,
+    );
     expect(wall).toMatchObject({ cheers: 2, tips: 2, collects: 1, tippedLamports: 60_000_000, fans: 3, today: 3 });
     expect(wall.topTipper).toEqual({ fan: 'b', lamports: 50_000_000 });
   });

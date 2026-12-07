@@ -76,7 +76,13 @@ describe('OPTIONS /api/actions/pet/{mint}', () => {
 
 const fan = Keypair.generate();
 const post = (query: string, body: unknown = { account: fan.publicKey.toBase58() }) =>
-  POST(new Request(`https://playpetto.xyz/api/action?mint=${BONK}&${query}`, { method: 'POST', body: JSON.stringify(body), headers: { 'content-type': 'application/json' } }));
+  POST(
+    new Request(`https://playpetto.xyz/api/action?mint=${BONK}&${query}`, {
+      method: 'POST',
+      body: JSON.stringify(body),
+      headers: { 'content-type': 'application/json' },
+    }),
+  );
 
 async function transactionOf(res: Response) {
   expect(res.status).toBe(200);

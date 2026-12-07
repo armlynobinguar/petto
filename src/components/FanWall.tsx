@@ -12,7 +12,11 @@ import { MintError, type MintErrorKind } from '../nft/errors';
 import type { Pet } from '../pet/engine';
 import { Button, Card, Chip, Sticker } from './ui';
 
-type Status = { step: 'idle' } | { step: 'sending'; label: string } | { step: 'done'; result: ActionResult; line: string } | { step: 'failed'; kind: MintErrorKind; message: string };
+type Status =
+  | { step: 'idle' }
+  | { step: 'sending'; label: string }
+  | { step: 'done'; result: ActionResult; line: string }
+  | { step: 'failed'; kind: MintErrorKind; message: string };
 
 const FAILURES: Record<MintErrorKind, string> = {
   'no-wallet': 'Connect a Solana wallet that can sign, like Phantom, Solflare or Backpack.',

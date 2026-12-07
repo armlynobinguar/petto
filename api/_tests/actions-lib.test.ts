@@ -2,7 +2,8 @@ import { Keypair } from '@solana/web3.js';
 import { describe, expect, it } from 'vitest';
 import { ACTION_HEADERS, ActionFailure, actionError, actionJson, preflight, readAccount } from '../_lib/actions';
 
-const post = (body: string) => new Request('https://playpetto.xyz/api/actions/pet/x', { method: 'POST', body, headers: { 'content-type': 'application/json' } });
+const post = (body: string) =>
+  new Request('https://playpetto.xyz/api/actions/pet/x', { method: 'POST', body, headers: { 'content-type': 'application/json' } });
 
 describe('action responses', () => {
   it('carry the spec headers and open CORS', async () => {

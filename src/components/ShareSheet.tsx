@@ -165,7 +165,10 @@ export function ShareSheet({ pet, sample, onClose }: { pet: Pet; sample: boolean
         </LinkButton>
 
         {!sample && (
-          <div className="row" style={{ gap: 10, flexWrap: 'nowrap', alignItems: 'center', border: 'var(--border)', background: 'var(--sky)', padding: '8px 10px' }}>
+          <div
+            className="row"
+            style={{ gap: 10, flexWrap: 'nowrap', alignItems: 'center', border: 'var(--border)', background: 'var(--sky)', padding: '8px 10px' }}
+          >
             <span style={{ flex: 1, minWidth: 0, lineHeight: 1.35 }}>
               <b>This link is a Blink.</b> Blink-aware wallets show cheer, tip and collect buttons right in the post (devnet).
             </span>

@@ -33,7 +33,10 @@ const rpc = {
             instructions: tx.instructions.map((ix) => {
               if (ix.programId.equals(SystemProgram.programId)) {
                 const t = SystemInstruction.decodeTransfer(ix);
-                return { program: 'system', parsed: { type: 'transfer', info: { source: t.fromPubkey.toBase58(), destination: t.toPubkey.toBase58(), lamports: Number(t.lamports) } } };
+                return {
+                  program: 'system',
+                  parsed: { type: 'transfer', info: { source: t.fromPubkey.toBase58(), destination: t.toPubkey.toBase58(), lamports: Number(t.lamports) } },
+                };
               }
               return { program: 'spl-memo', parsed: ix.data.toString('utf8') };
             }),

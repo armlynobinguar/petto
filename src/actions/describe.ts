@@ -55,7 +55,9 @@ function vitals(pet: Pet): string {
 export function describePet(pet: Pet, origin: string): ActionGetResponse {
   const title = `${petTitle(pet)} is ${MOOD_LABEL[pet.mood]}`;
   const ending =
-    pet.mood === 'ghost' ? 'Leave it a flower or keep it as an NFT, on Solana devnet.' : 'Cheer it, tip it or collect it as an NFT, right from this post (Solana devnet).';
+    pet.mood === 'ghost'
+      ? 'Leave it a flower or keep it as an NFT, on Solana devnet.'
+      : 'Cheer it, tip it or collect it as an NFT, right from this post (Solana devnet).';
   return {
     type: 'action',
     icon: shareUrls(origin, pet.token.address).image,

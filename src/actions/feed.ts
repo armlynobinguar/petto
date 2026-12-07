@@ -35,7 +35,17 @@ export interface FanWall {
   topTipper: { fan: string; lamports: number } | null;
 }
 
-export const EMPTY_WALL = (mint: string): FanWall => ({ mint, cheers: 0, tips: 0, collects: 0, tippedLamports: 0, fans: 0, today: 0, latest: [], topTipper: null });
+export const EMPTY_WALL = (mint: string): FanWall => ({
+  mint,
+  cheers: 0,
+  tips: 0,
+  collects: 0,
+  tippedLamports: 0,
+  fans: 0,
+  today: 0,
+  latest: [],
+  topTipper: null,
+});
 
 /** The slice of a jsonParsed transaction the wall needs. */
 export interface ParsedLike {

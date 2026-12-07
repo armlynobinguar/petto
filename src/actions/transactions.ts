@@ -22,10 +22,7 @@ function base({ fan, blockhash, lastValidBlockHeight }: ActionTxArgs): Transacti
 
 /** Transfer to the jar plus the memo. A zero transfer still lists the jar, which is what files it under the jar's history. */
 function toJar(tx: Transaction, args: ActionTxArgs, kind: ActionKind, lamports: number): Transaction {
-  return tx.add(
-    SystemProgram.transfer({ fromPubkey: args.fan, toPubkey: args.jar, lamports }),
-    memoInstruction({ kind, mint: args.mint }, args.fan),
-  );
+  return tx.add(SystemProgram.transfer({ fromPubkey: args.fan, toPubkey: args.jar, lamports }), memoInstruction({ kind, mint: args.mint }, args.fan));
 }
 
 /** A free cheer: only the network fee. */
@@ -44,7 +41,11 @@ export function tipTransaction(args: ActionTxArgs, lamports: number): Transactio
  * app's mint, plus the collect memo. The asset's fresh keypair signs here and
  * is thrown away, so the transaction leaves needing only the fan's signature.
  */
-export function collectTransaction(args: ActionTxArgs, nft: { name: string; uri: string }, asset: Keypair = Keypair.generate()): { tx: Transaction; asset: string } {
+export function collectTransaction(
+  args: ActionTxArgs,
+  nft: { name: string; uri: string },
+  asset: Keypair = Keypair.generate(),
+): { tx: Transaction; asset: string } {
   const tx = base(args).add(createAssetInstruction({ asset: asset.publicKey, payer: args.fan, ...nft }));
   toJar(tx, args, 'collect', 0);
   tx.partialSign(asset);

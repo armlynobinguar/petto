@@ -33,7 +33,8 @@ export async function runAction(href: string, wallet: ActionWallet, connection: 
   try {
     const res = await fetcher(href, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ account: account.toBase58() }) });
     const body = (await res.json()) as ActionPostResponse | { message?: string };
-    if (!res.ok || !('transaction' in body)) throw new MintError(res.status >= 500 ? 'network' : 'unknown', body.message ?? `The action answered ${res.status}`);
+    if (!res.ok || !('transaction' in body))
+      throw new MintError(res.status >= 500 ? 'network' : 'unknown', body.message ?? `The action answered ${res.status}`);
     answer = body;
   } catch (e) {
     if (e instanceof MintError) throw e;

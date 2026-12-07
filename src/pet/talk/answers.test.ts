@@ -191,14 +191,18 @@ describe('fans', () => {
   });
 
   it('counts cheers, tips, collects, today and the biggest tipper', () => {
-    const a = A.fans(with_(wall({ cheers: 3, tips: 2, collects: 1, tippedLamports: 60_000_000, fans: 4, today: 2, topTipper: { fan: FAN, lamports: 50_000_000 } })));
+    const a = A.fans(
+      with_(wall({ cheers: 3, tips: 2, collects: 1, tippedLamports: 60_000_000, fans: 4, today: 2, topTipper: { fan: FAN, lamports: 50_000_000 } })),
+    );
     expect(a.text).toBe(
       '4 fans gave me 3 cheers, 2 tips worth 0.06 SOL, one collected me as an NFT. 2 of those today! My biggest tipper is 9GrC…G6Js with 0.05 SOL. Every one is a real devnet transaction, and I love them all.',
     );
   });
 
   it('keeps it short and singular for one fan', () => {
-    expect(A.fans(with_(wall({ cheers: 1, fans: 1, today: 1 }))).text).toBe('1 fan gave me 1 cheer. All of it today! Every one is a real devnet transaction, and I love them all.');
+    expect(A.fans(with_(wall({ cheers: 1, fans: 1, today: 1 }))).text).toBe(
+      '1 fan gave me 1 cheer. All of it today! Every one is a real devnet transaction, and I love them all.',
+    );
   });
 
   it('talks about flowers when it is a ghost', () => {
