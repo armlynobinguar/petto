@@ -41,6 +41,10 @@ No charts to learn. Just check on your pet.
   <tr>
     <td colspan="2"><img src="docs/images/share-card.png" alt="A Petto share card: Ember the BONK Puppo, happy, with its five vital stats" /><p align="center"><b>Share it on X</b></p></td>
   </tr>
+  <tr>
+    <td width="50%"><img src="docs/images/share-blink.png" alt="The share sheet: the live card, the post, and a note that the link is a Blink with cheer, tip and collect buttons" /><p align="center"><b>Every post is a Blink</b></p></td>
+    <td width="50%"><img src="docs/images/fan-wall.png" alt="A pet's fan wall with cheers, SOL tipped and fans, and a button to cheer or tip" /><p align="center"><b>Cheer it, tip it, meet its fans</b></p></td>
+  </tr>
 </table>
 
 ## How your pet feels
@@ -67,6 +71,8 @@ No charts to learn. Just check on your pet.
 - **Check the weather.** Your zoo's sky changes with the wider Solana market.
 - **Collect your pet.** Mint any pet as a Solana NFT (on devnet for now). Its art and stats keep changing as the token does, with no re-minting.
 - **Show it off.** Share any pet on X. The link shows a live card of your pet, its mood and its stats, as they are right now.
+- **Cheer and tip it from the post.** Every shared pet is a Blink: in wallets that support Blinks, the post itself gets buttons to cheer the pet, tip it SOL or collect it, on devnet for now.
+- **Meet its fans.** Each pet's fan wall shows every cheer, tip and collect, checked on chain, and the pet can tell you who its biggest fan is.
 
 ## Who it's for
 
@@ -80,7 +86,7 @@ No charts to learn. Just check on your pet.
 - [x] Pets as collectible Solana NFTs that change as the token changes (on devnet: mint from any pet's profile; the NFT's art and stats follow the token live)
 - [x] Shareable pet cards for X (share any pet from its profile: the link previews a live card of the pet as it is right now)
 - [x] A smarter pet chat (it remembers its last 30 days, answers about any day, explains its mood and shows where each answer came from)
-- [ ] Tips and actions straight from social posts
+- [x] Tips and actions straight from social posts (every pet is a Blink on devnet: cheer it, tip it or collect it right from a post, and see your fans on its fan wall)
 - [ ] Season leaderboards
 - [ ] Browser extension that shows the pet on the sites you already use
 - [ ] Mobile polish and onboarding
