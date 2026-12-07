@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { CollectPet } from '../components/CollectPet';
+import { FanWall } from '../components/FanWall';
 import { MoodStrip } from '../components/MoodStrip';
 import { PetChat } from '../components/PetChat';
 import { PetSvg } from '../components/PetSvg';
@@ -45,7 +46,8 @@ export function PetProfile() {
   const navigate = useNavigate();
 
   useEffect(() => {
-    if (hash === '#chat' && pet.data) document.getElementById('chat')?.scrollIntoView({ behavior: 'smooth' });
+    // /pet/{mint}#chat and #fans (where a Blink's thank-you points) jump to that section.
+    if ((hash === '#chat' || hash === '#fans') && pet.data) document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: 'smooth' });
   }, [hash, pet.data]);
 
   // /pet/{mint}#share opens the share sheet as soon as the pet has loaded.
@@ -144,6 +146,10 @@ export function PetProfile() {
             <p style={{ fontSize: 17 }}>
               ${t.symbol} · {t.name} · {sp.personality} <b>Move:</b> {sp.move}
             </p>
+          </div>
+
+          <div id="fans">
+            <FanWall pet={p} sample={pet.demo} />
           </div>
 
           <div className="stack" style={{ gap: 10 }}>
