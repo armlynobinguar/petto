@@ -1,3 +1,4 @@
+import { Buffer } from 'buffer';
 import { Keypair, PublicKey, SystemProgram, Transaction } from '@solana/web3.js';
 import { createAssetInstruction } from '../nft/core';
 import { memoInstruction, type ActionKind } from './memo';
