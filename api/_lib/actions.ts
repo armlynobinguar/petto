@@ -3,7 +3,7 @@
  * needs, errors in the spec's shape, reading the fan's account from a POST
  * and the server's devnet connection.
  */
-import { Connection, PublicKey } from '@solana/web3.js';
+import { Connection, PublicKey } from '../../src/lib/web3';
 import { isSolanaAddress } from '../../src/nft/address';
 import { ACTION_VERSION, DEVNET_BLOCKCHAIN_ID, type ActionError } from '../../src/actions/spec';
 

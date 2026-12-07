@@ -8,7 +8,7 @@
  * seconds, so a fresh cheer shows up almost at once. An Edge Function, so
  * Vercel bundles it with its imports from src/.
  */
-import { PublicKey } from '@solana/web3.js';
+import { PublicKey } from '../src/lib/web3';
 import { buildWall, eventFromParsed, type FanEvent, type ParsedLike } from '../src/actions/feed';
 import { tipJar } from '../src/actions/jar';
 import { parseMemo } from '../src/actions/memo';

@@ -1,4 +1,4 @@
-import type { Connection, PublicKey, Transaction } from '@solana/web3.js';
+import type { Connection, PublicKey, Transaction } from '../lib/web3';
 import { classifyMintError, MintError } from '../nft/errors';
 import type { FanWall } from './feed';
 import type { ActionGetResponse, ActionPostResponse } from './spec';
