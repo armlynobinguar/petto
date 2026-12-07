@@ -3,6 +3,7 @@ import react from '@vitejs/plugin-react';
 
 /** Dev routes for the edge functions, matching the rewrites in vercel.json. */
 const DEV_ROUTES: { prefix: string; match: RegExp; file: (m: RegExpExecArray) => string }[] = [
+  { prefix: '/api/pet', match: /^\/([^/?]+)\/fans\/?(?:\?.*)?$/, file: () => '/api/fans.ts' },
   { prefix: '/api/pet', match: /^\/([^/?]+)(\/image\.svg)?\/?(?:\?.*)?$/, file: (m) => (m[2] ? '/api/pet-image.ts' : '/api/pet.ts') },
   { prefix: '/api/share', match: /^\/([^/?]+)\/card\.png\/?(?:\?.*)?$/, file: () => '/api/share-image.ts' },
   { prefix: '/api/actions/pet', match: /^\/([^/?]+)\/?(?:\?.*)?$/, file: () => '/api/action.ts' },

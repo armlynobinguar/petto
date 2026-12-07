@@ -3,6 +3,7 @@
   "rewrites": [
     { "source": "/api/cg/:path*", "destination": "/api/cg?path=:path*" },
     { "source": "/api/pet/:mint/image.svg", "destination": "/api/pet-image?mint=:mint" },
+    { "source": "/api/pet/:mint/fans", "destination": "/api/fans?mint=:mint" },
     { "source": "/api/pet/:mint", "destination": "/api/pet?mint=:mint" },
     { "source": "/api/share/:mint/card.png", "destination": "/api/share-image?mint=:mint" },
     { "source": "/api/actions/pet/:mint", "destination": "/api/action?mint=:mint" },
