@@ -7,7 +7,8 @@
  *
  * GET answers the card and its buttons from the pet's live data. Blink
  * clients call from other origins, so every answer carries the Action
- * headers. Runs on Node because the transactions use @solana/web3.js.
+ * headers. An Edge Function, so Vercel bundles it with its imports from src/
+ * (unbundled Node functions can't resolve them). Buffer is imported, never global.
  *
  * POST `?do=cheer`, `?do=tip&amount=<SOL>` or `?do=collect` with
  * `{ "account": "<wallet>" }` answers a devnet transaction for that wallet to
@@ -27,7 +28,7 @@ import { loadPet, PetError, petTtl } from './_lib/pet';
 
 declare const process: { env: Record<string, string | undefined> };
 
-export const config = { runtime: 'nodejs' };
+export const config = { runtime: 'edge' };
 
 export async function GET(req: Request): Promise<Response> {
   const url = new URL(req.url);
@@ -101,4 +102,12 @@ async function latestBlockhash() {
 
 export function OPTIONS(): Response {
   return preflight();
+}
+
+/** Vercel calls the default export; GET, POST and OPTIONS stay exported for the tests and the dev server. */
+export default function handler(req: Request): Promise<Response> | Response {
+  if (req.method === 'GET' || req.method === 'HEAD') return GET(req);
+  if (req.method === 'POST') return POST(req);
+  if (req.method === 'OPTIONS') return OPTIONS();
+  return actionError(new ActionFailure(405, 'Use GET or POST.'));
 }
