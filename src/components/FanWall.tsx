@@ -6,7 +6,7 @@ import { actionUrl, thanksLine } from '../actions/describe';
 import { eventLine, timeAgo } from '../actions/feed';
 import { blinkUrl } from '../actions/links';
 import { fmtSol, parseTipSol, TIP_PRESETS } from '../actions/tips';
-import { announceFans, useFanWall } from '../actions/useFanWall';
+import { announceFans, type FanWallState } from '../actions/useFanWall';
 import { devnetConnection, explorerTx, FAUCET_URL, metadataOrigin } from '../nft/devnet';
 import { MintError, type MintErrorKind } from '../nft/errors';
 import type { Pet } from '../pet/engine';
@@ -32,12 +32,12 @@ const ExtLink = ({ href, children }: { href: string; children: string }) => (
  * The pet's fans: cheers, tips and collects from its Blink or from here, read
  * back from devnet. The buttons call the same Action a Blink in a post does.
  */
-export function FanWall({ pet, sample }: { pet: Pet; sample: boolean }) {
+export function FanWall({ pet, sample, fans }: { pet: Pet; sample: boolean; fans: FanWallState }) {
   const mint = pet.token.address;
   const ghost = pet.mood === 'ghost';
   const wallet = useWallet();
   const { setVisible } = useWalletModal();
-  const { wall, loading, error } = useFanWall(mint, !sample);
+  const { wall, loading, error } = fans;
   const [status, setStatus] = useState<Status>({ step: 'idle' });
 
   // The app's own origin serves the Action; local dev talks to its own dev server.

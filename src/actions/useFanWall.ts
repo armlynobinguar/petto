@@ -7,6 +7,8 @@ export function announceFans() {
   window.dispatchEvent(new Event(FANS_EVENT));
 }
 
+export type FanWallState = ReturnType<typeof useFanWall>;
+
 /**
  * A pet's fan wall, reloaded whenever an action lands in this tab. Off for
  * sample pets: their mints aren't real, so nobody can have cheered them.

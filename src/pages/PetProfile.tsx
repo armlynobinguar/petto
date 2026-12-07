@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { CollectPet } from '../components/CollectPet';
 import { FanWall } from '../components/FanWall';
+import { useFanWall } from '../actions/useFanWall';
 import { MoodStrip } from '../components/MoodStrip';
 import { PetChat } from '../components/PetChat';
 import { PetSvg } from '../components/PetSvg';
@@ -42,6 +43,7 @@ export function PetProfile() {
   const pet = usePet(address);
   const history = usePetHistory(pet.data, pet.demo);
   const sol = useSolChange();
+  const fans = useFanWall(pet.data?.token.address, !pet.demo);
   const [sharing, setSharing] = useState(false);
   const navigate = useNavigate();
 
@@ -149,7 +151,7 @@ export function PetProfile() {
           </div>
 
           <div id="fans">
-            <FanWall pet={p} sample={pet.demo} />
+            <FanWall pet={p} sample={pet.demo} fans={fans} />
           </div>
 
           <div className="stack" style={{ gap: 10 }}>
@@ -194,7 +196,7 @@ export function PetProfile() {
             </div>
           </div>
 
-          <PetChat key={t.address} pet={p} history={history.data ?? null} solChange24h={sol.data ?? null} />
+          <PetChat key={t.address} pet={p} history={history.data ?? null} solChange24h={sol.data ?? null} fans={fans.wall} />
         </section>
       </div>
       {sharing && <ShareSheet pet={p} sample={pet.demo} onClose={closeShare} />}
