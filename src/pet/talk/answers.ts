@@ -2,13 +2,15 @@
  * What the pet says for each topic, built only from its live data and its 30-day history.
  * Every answer lists the data it used, so the chat can show where an answer came from.
  */
-import { fmtNum, fmtPct, fmtPrice, fmtUsd, type Pet, type PetStats, type Stage } from '../engine';
+import type { FanWall } from '../../actions/feed';
+import { fmtSol } from '../../actions/tips';
+import { fmtNum, fmtPct, fmtPrice, fmtUsd, shortAddr, type Pet, type PetStats, type Stage } from '../engine';
 import { dayLabel, type PetDay, type PetHistory } from '../history';
 import { SPECIES } from '../species';
 import type { Period } from './time';
 import { periodLabel } from './time';
 
-export type Source = 'market' | 'trades' | 'holders' | 'whales' | 'candles' | 'holder-chart' | 'sol' | 'rules';
+export type Source = 'market' | 'trades' | 'holders' | 'whales' | 'candles' | 'holder-chart' | 'sol' | 'fans' | 'rules';
 
 export const SOURCE_LABEL: Record<Source, string> = {
   market: 'Live price, volume and liquidity',
@@ -18,6 +20,7 @@ export const SOURCE_LABEL: Record<Source, string> = {
   candles: '30 daily candles',
   'holder-chart': 'Holder chart, 30 days',
   sol: 'SOL price, last 24h',
+  fans: 'Fan wall, Solana devnet',
   rules: 'How Petto turns data into a pet',
 };
 
@@ -31,6 +34,8 @@ export interface TalkContext {
   history: PetHistory | null;
   /** SOL's 24h change in %, for the weather. */
   solChange24h?: number | null;
+  /** Cheers, tips and collects from the pet's Blink, read from devnet. */
+  fans?: FanWall | null;
 }
 
 const say = (text: string, ...sources: Source[]): Answer => ({ text, sources });
@@ -129,6 +134,30 @@ export function cheer({ pet }: TalkContext): Answer {
   if (s.energy <= 55) toThrive.push(`more than 55% of trades to be buys (now ${Math.round(s.energy)}%)`);
   if (s.health <= 60) toThrive.push(`liquidity above ${fmtUsd(logTarget(60, 3, 6))} (now ${fmtUsd(t.liquidityUsd)})`);
   return say(`I'm happy already. To thrive I'd need ${toThrive.join(', and ')}.`, 'market', 'trades', 'rules');
+}
+
+const plural = (n: number, one: string, many = `${one}s`) => `${fmtNum(n)} ${n === 1 ? one : many}`;
+
+/** Who cheered and tipped the pet, from its fan wall. */
+export function fans({ pet, fans: wall }: TalkContext): Answer {
+  const ghost = pet.mood === 'ghost';
+  if (!wall) return say(`I can't see my fan wall right now. It's on my profile: you can cheer me or tip me from there, or from my Blink on X.`);
+  const total = wall.cheers + wall.tips + wall.collects;
+  if (!total)
+    return say(
+      ghost
+        ? 'Nobody has left me a flower yet. You could be the first, from my fan wall.'
+        : 'No fans yet! You could be my first: press CHEER on my fan wall, or share my Blink so people can cheer me from X.',
+      'fans',
+    );
+  const parts = [`${plural(wall.fans, 'fan')} ${ghost ? 'left me' : 'gave me'} ${plural(wall.cheers, ghost ? 'flower' : 'cheer')}`];
+  if (wall.tips) parts.push(`${plural(wall.tips, 'tip')} worth ${fmtSol(wall.tippedLamports)}`);
+  if (wall.collects) parts.push(`${wall.collects === 1 ? 'one collected me' : `${wall.collects} collected me`} as an NFT`);
+  let text = `${parts.join(', ')}.`;
+  if (wall.today) text += wall.today === total ? ' All of it today!' : ` ${wall.today} of those today!`;
+  if (wall.topTipper) text += ` My biggest tipper is ${shortAddr(wall.topTipper.fan)} with ${fmtSol(wall.topTipper.lamports)}.`;
+  if (!ghost) text += ' Every one is a real devnet transaction, and I love them all.';
+  return say(text, 'fans');
 }
 
 const STAT_TEXT: Record<keyof PetStats, (p: Pet) => string> = {
@@ -404,7 +433,7 @@ export const bye = ({ pet }: TalkContext): Answer =>
 
 export function help({ pet }: TalkContext): Answer {
   return say(
-    `Ask me how I feel and why, what would cheer me up, my price, volume, liquidity or holders, any day this month ("how was Dec 3?"), my best and worst days, when I evolve, or what my traits mean. I only know what ${pet.token.symbol}'s data says.`,
+    `Ask me how I feel and why, what would cheer me up, who my fans are, my price, volume, liquidity or holders, any day this month ("how was Dec 3?"), my best and worst days, when I evolve, or what my traits mean. I only know what ${pet.token.symbol}'s data says.`,
   );
 }
 

@@ -72,6 +72,8 @@ function answerFor(id: IntentId, ctx: TalkContext, question: string, period: Per
       return A.liquidity(ctx);
     case 'volume':
       return A.volume(ctx, period);
+    case 'fans':
+      return A.fans(ctx);
     case 'cheer':
       return A.cheer(ctx);
     case 'feeling':
@@ -135,6 +137,7 @@ function more(last: IntentId, ctx: TalkContext): { id: IntentId; answer: Answer 
 const SUGGEST: Partial<Record<IntentId | 'unknown', string[]>> = {
   feeling: ['Why?', 'What would cheer you up?', 'How was your week?'],
   why: ['What would cheer you up?', 'What does health mean?', 'Who is selling?'],
+  fans: ['What would cheer you up?', 'How are you feeling?', 'How was your week?'],
   cheer: ['How was your week?', 'When do you evolve?', 'Who is selling?'],
   price: ['And last week?', 'What was your best day?', 'What is your market cap?'],
   volume: ['And this week?', 'Who is selling?', 'Are you hungry?'],

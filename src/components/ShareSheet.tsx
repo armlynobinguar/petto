@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { blinkUrl } from '../actions/links';
 import { renderPetCard } from '../nft/card';
 import { metadataOrigin } from '../nft/devnet';
 import type { Pet } from '../pet/engine';
@@ -162,6 +163,20 @@ export function ShareSheet({ pet, sample, onClose }: { pet: Pet; sample: boolean
         <LinkButton to={xIntentUrl(text.trim(), links.page)} variant="dark" size="lg" block external>
           POST ON X
         </LinkButton>
+
+        {!sample && (
+          <div
+            className="row"
+            style={{ gap: 10, flexWrap: 'nowrap', alignItems: 'center', border: 'var(--border)', background: 'var(--sky)', padding: '8px 10px' }}
+          >
+            <span style={{ flex: 1, minWidth: 0, lineHeight: 1.35 }}>
+              <b>This link is a Blink.</b> Blink-aware wallets show cheer, tip and collect buttons right in the post (devnet).
+            </span>
+            <LinkButton to={blinkUrl(metadataOrigin(), mint)} size="sm" external>
+              TRY IT
+            </LinkButton>
+          </div>
+        )}
 
         <div className="row" style={{ gap: 8, flexWrap: 'nowrap', alignItems: 'stretch' }}>
           <code

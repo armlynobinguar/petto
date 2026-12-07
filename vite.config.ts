@@ -3,31 +3,47 @@ import react from '@vitejs/plugin-react';
 
 /** Dev routes for the edge functions, matching the rewrites in vercel.json. */
 const DEV_ROUTES: { prefix: string; match: RegExp; file: (m: RegExpExecArray) => string }[] = [
+  { prefix: '/api/pet', match: /^\/([^/?]+)\/fans\/?(?:\?.*)?$/, file: () => '/api/fans.ts' },
   { prefix: '/api/pet', match: /^\/([^/?]+)(\/image\.svg)?\/?(?:\?.*)?$/, file: (m) => (m[2] ? '/api/pet-image.ts' : '/api/pet.ts') },
   { prefix: '/api/share', match: /^\/([^/?]+)\/card\.png\/?(?:\?.*)?$/, file: () => '/api/share-image.ts' },
+  { prefix: '/api/actions/pet', match: /^\/([^/?]+)\/?(?:\?.*)?$/, file: () => '/api/action.ts' },
   { prefix: '/s', match: /^\/([^/?]+)\/?(?:\?.*)?$/, file: () => '/api/share.ts' },
 ];
 
+type Handler = (r: Request) => Promise<Response> | Response;
+
 /**
- * Serves the pet NFT and share endpoints (`api/pet*.ts`, `api/share*.ts`)
- * from the dev server with the same routes as vercel.json, so metadata,
- * card images and share pages work locally. The key is read from .env on
- * the server and never bundled.
+ * Serves the edge and Node functions under `api/` from the dev server with
+ * the same routes as vercel.json, so metadata, card images, share pages and
+ * pet Blinks work locally. A function answers through its default export or,
+ * like Vercel's Node functions, one export per HTTP method. Query strings and
+ * request bodies pass through. Server-only keys are read from .env and never
+ * bundled.
  */
 function petApi(env: Record<string, string>): Plugin {
   return {
     name: 'petto-pet-api',
     configureServer(server) {
-      for (const k of ['COINGECKO_API_KEY', 'COINGECKO_PLAN']) if (env[k] && !process.env[k]) process.env[k] = env[k];
+      for (const k of ['COINGECKO_API_KEY', 'COINGECKO_PLAN', 'PETTO_TIP_JAR', 'SOLANA_DEVNET_RPC']) if (env[k] && !process.env[k]) process.env[k] = env[k];
       for (const route of DEV_ROUTES) {
         server.middlewares.use(route.prefix, async (req, res, next) => {
           const m = route.match.exec(req.url ?? '');
           if (!m) return next();
           try {
             const file = route.file(m);
-            const mod = (await server.ssrLoadModule(file)) as { default: (r: Request) => Promise<Response> };
+            const mod = (await server.ssrLoadModule(file)) as Record<string, Handler | undefined>;
+            const method = req.method ?? 'GET';
+            const handler = mod[method] ?? mod.default;
+            if (!handler) {
+              res.statusCode = 405;
+              return res.end();
+            }
             const origin = `http://${req.headers.host ?? 'localhost'}`;
-            const out = await mod.default(new Request(`${origin}${file.replace('.ts', '')}?mint=${encodeURIComponent(m[1])}`, { method: req.method }));
+            const query = new URLSearchParams((req.url ?? '').split('?')[1] ?? '');
+            query.set('mint', m[1]);
+            const body = method === 'GET' || method === 'HEAD' ? undefined : new Uint8Array(await readBody(req));
+            const headers = { 'content-type': String(req.headers['content-type'] ?? '') };
+            const out = await handler(new Request(`${origin}${file.replace('.ts', '')}?${query.toString()}`, { method, body, headers }));
             res.statusCode = out.status;
             out.headers.forEach((v, k) => res.setHeader(k, v));
             res.end(Buffer.from(await out.arrayBuffer()));
@@ -38,6 +54,15 @@ function petApi(env: Record<string, string>): Plugin {
       }
     },
   };
+}
+
+function readBody(req: NodeJS.ReadableStream): Promise<Buffer> {
+  return new Promise((resolve, reject) => {
+    const chunks: Buffer[] = [];
+    req.on('data', (c: Buffer) => chunks.push(c));
+    req.on('end', () => resolve(Buffer.concat(chunks)));
+    req.on('error', reject);
+  });
 }
 
 export default defineConfig(({ mode }) => {

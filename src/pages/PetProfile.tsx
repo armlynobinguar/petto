@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { CollectPet } from '../components/CollectPet';
+import { FanWall } from '../components/FanWall';
+import { useFanWall } from '../actions/useFanWall';
 import { MoodStrip } from '../components/MoodStrip';
 import { PetChat } from '../components/PetChat';
 import { PetSvg } from '../components/PetSvg';
@@ -41,11 +43,13 @@ export function PetProfile() {
   const pet = usePet(address);
   const history = usePetHistory(pet.data, pet.demo);
   const sol = useSolChange();
+  const fans = useFanWall(pet.data?.token.address, !pet.demo);
   const [sharing, setSharing] = useState(false);
   const navigate = useNavigate();
 
   useEffect(() => {
-    if (hash === '#chat' && pet.data) document.getElementById('chat')?.scrollIntoView({ behavior: 'smooth' });
+    // /pet/{mint}#chat and #fans (where a Blink's thank-you points) jump to that section.
+    if ((hash === '#chat' || hash === '#fans') && pet.data) document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: 'smooth' });
   }, [hash, pet.data]);
 
   // /pet/{mint}#share opens the share sheet as soon as the pet has loaded.
@@ -146,6 +150,10 @@ export function PetProfile() {
             </p>
           </div>
 
+          <div id="fans">
+            <FanWall pet={p} sample={pet.demo} fans={fans} />
+          </div>
+
           <div className="stack" style={{ gap: 10 }}>
             <h2 style={{ fontSize: 24 }}>DIARY</h2>
             {history.data && <MoodStrip history={history.data} />}
@@ -188,7 +196,7 @@ export function PetProfile() {
             </div>
           </div>
 
-          <PetChat key={t.address} pet={p} history={history.data ?? null} solChange24h={sol.data ?? null} />
+          <PetChat key={t.address} pet={p} history={history.data ?? null} solChange24h={sol.data ?? null} fans={fans.wall} />
         </section>
       </div>
       {sharing && <ShareSheet pet={p} sample={pet.demo} onClose={closeShare} />}

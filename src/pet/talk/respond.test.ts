@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { DailyCandle } from '../../lib/parse';
 import { makePet, type TokenMarket } from '../engine';
 import { buildHistory, DAY } from '../history';
+import { EMPTY_WALL } from '../../actions/feed';
 import { EMPTY_MEMORY, respond, suggestionsFor, type Memory } from './respond';
 
 const NOW = Date.parse('2026-12-06T15:00:00Z');
@@ -59,6 +60,15 @@ describe('respond', () => {
     expect(r.text).toContain('$1.10 right now');
     expect(r.sources).toEqual(['market']);
     expect(r.memory).toEqual({ last: 'price', period: null });
+  });
+
+  it('talks about its fans from the fan wall, then suggests what to ask next', () => {
+    const c = { ...ctx(), fans: { ...EMPTY_WALL(tok().address), cheers: 2, fans: 2 } };
+    const r = respond(c, 'who cheered you?', EMPTY_MEMORY, NOW);
+    expect(r.intent).toBe('fans');
+    expect(r.text).toContain('2 fans gave me 2 cheers.');
+    expect(r.sources).toEqual(['fans']);
+    expect(r.suggestions).toContain('What would cheer you up?');
   });
 
   it('answers a question about a period from history', () => {
