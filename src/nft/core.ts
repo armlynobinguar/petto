@@ -1,4 +1,5 @@
-import { PublicKey, SystemProgram, TransactionInstruction } from '@solana/web3.js';
+import { Buffer } from 'buffer';
+import { PublicKey, SystemProgram, TransactionInstruction } from '../lib/web3';
 
 /**
  * Just enough of Metaplex Core to mint and read pet NFTs, on top of the

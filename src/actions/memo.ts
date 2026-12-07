@@ -1,4 +1,5 @@
-import { PublicKey, TransactionInstruction } from '@solana/web3.js';
+import { Buffer } from 'buffer';
+import { PublicKey, TransactionInstruction } from '../lib/web3';
 import { isSolanaAddress } from '../nft/address';
 
 /**

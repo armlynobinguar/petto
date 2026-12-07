@@ -5,9 +5,10 @@
  * `/api/fans?mint=<mint>`. Reads the tip jar's recent devnet history, keeps
  * the transactions whose memo names this pet, and checks each one on chain
  * before it counts (see src/actions/feed.ts). Shared at the edge for a few
- * seconds, so a fresh cheer shows up almost at once.
+ * seconds, so a fresh cheer shows up almost at once. An Edge Function, so
+ * Vercel bundles it with its imports from src/.
  */
-import { PublicKey } from '@solana/web3.js';
+import { PublicKey } from '../src/lib/web3';
 import { buildWall, eventFromParsed, type FanEvent, type ParsedLike } from '../src/actions/feed';
 import { tipJar } from '../src/actions/jar';
 import { parseMemo } from '../src/actions/memo';
@@ -18,7 +19,7 @@ import { PUBLIC } from './_lib/pet';
 
 declare const process: { env: Record<string, string | undefined> };
 
-export const config = { runtime: 'nodejs' };
+export const config = { runtime: 'edge' };
 
 /** How far back the jar's history is read, and how many of the pet's actions are checked. */
 export const HISTORY_LIMIT = 300;
@@ -51,4 +52,9 @@ export async function GET(req: Request): Promise<Response> {
   } catch {
     return json({ error: 'Solana devnet is busy. Try again in a minute.' }, 503);
   }
+}
+
+/** Vercel calls the default export; GET stays exported for the tests and the dev server. */
+export default function handler(req: Request): Promise<Response> {
+  return GET(req);
 }
