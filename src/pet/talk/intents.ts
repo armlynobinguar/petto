@@ -11,6 +11,7 @@ import { matches, score, words } from './words';
 
 export type IntentId =
   | 'advice'
+  | 'season'
   | 'stat'
   | 'whales'
   | 'trades'
@@ -58,6 +59,10 @@ export const INTENTS: { id: IntentId; keywords: string[] }[] = [
       'worth buying',
       'good buy',
     ],
+  },
+  {
+    id: 'season',
+    keywords: ['season', 'seasons', 'leaderboard', 'leaderboards', 'rank', 'ranked', 'ranking', 'points', 'standings', 'winning', 'podium', 'season score'],
   },
   { id: 'stat', keywords: ['stat', 'stats', 'score', 'bar', 'meter', 'health', 'hunger', 'energy', 'mood stat', 'family stat'] },
   { id: 'whales', keywords: ['whale', 'whales', 'top holders', 'top 10', 'top10', 'concentrat*', 'rich', 'big wallets', 'big holders'] },
