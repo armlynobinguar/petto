@@ -10,7 +10,16 @@ import { actionFromParsed, type ParsedLike, type PetAction } from '../../src/act
 import { tipJar } from '../../src/actions/jar';
 import { parseMemo } from '../../src/actions/memo';
 import { PublicKey } from '../../src/lib/web3';
-import { parseDailyCandles, parsePools, parseTokens, type Envelope, type OhlcvResponse, type PoolAttrs, type Resource, type TokenAttrs } from '../../src/lib/parse';
+import {
+  parseDailyCandles,
+  parsePools,
+  parseTokens,
+  type Envelope,
+  type OhlcvResponse,
+  type PoolAttrs,
+  type Resource,
+  type TokenAttrs,
+} from '../../src/lib/parse';
 import { makePet, type TokenMarket } from '../../src/pet/engine';
 import { buildHistory } from '../../src/pet/history';
 import { petEntry, rankPets, type SeasonBoard } from '../../src/season/board';
@@ -61,7 +70,9 @@ export async function loadSeasonActions(season: Season): Promise<PetAction[]> {
   const jar = tipJar(process.env);
   const rpc = devnet();
   const history = await rpc.getSignaturesForAddress(new PublicKey(jar), { limit: JAR_HISTORY });
-  const picked = history.filter((s) => !s.err && (s.blockTime ?? 0) >= season.start && (s.blockTime ?? 0) < season.end && parseMemo(s.memo)).slice(0, ACTION_LIMIT);
+  const picked = history
+    .filter((s) => !s.err && (s.blockTime ?? 0) >= season.start && (s.blockTime ?? 0) < season.end && parseMemo(s.memo))
+    .slice(0, ACTION_LIMIT);
   const actions: PetAction[] = [];
   for (let i = 0; i < picked.length; i += 50) {
     const chunk = picked.slice(i, i + 50);

@@ -172,7 +172,9 @@ export function season({ pet, history, fans: wall, seasonRank }: TalkContext, no
   const title = (w: string) => w[0] + w.slice(1).toLowerCase();
   const head = `Season ${s.number} (${title(s.month.slice(0, 3))}${s.month.slice(3)}), ${plural(left, 'day')} left`;
   if (!history) return say(`${head}. I can't remember this month yet, so I can't add up my points. Ask me again in a moment!`, 'rules');
-  const earned = score.parts.filter((p) => p.points !== 0).map((p) => `${p.label.toLowerCase()} ${p.points > 0 ? '+' : '−'}${fmtNum(Math.abs(p.points))} (${p.detail})`);
+  const earned = score.parts
+    .filter((p) => p.points !== 0)
+    .map((p) => `${p.label.toLowerCase()} ${p.points > 0 ? '+' : '−'}${fmtNum(Math.abs(p.points))} (${p.detail})`);
   let text = `${head}: I have ${plural(score.total, 'point')}${earned.length ? `: ${earned.join(', ')}` : ''}.`;
   if (seasonRank === 1) text += " I'm number one on the board! Wearing the crown this month.";
   else if (seasonRank) text += ` I'm #${seasonRank} on the board.`;

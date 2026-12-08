@@ -89,7 +89,9 @@ describe('the season board', () => {
     expect(cheered.rank).toBe(1);
     expect(board.pets.map((p) => p.rank)).toEqual([...board.pets.map((p) => p.rank)].sort((a, b) => a - b));
 
-    expect(board.trainers).toEqual([expect.objectContaining({ rank: 1, wallet: FAN, points: 35, cheers: 1, tips: 1, tippedLamports: 20_000_000, topPet: CHEERED })]);
+    expect(board.trainers).toEqual([
+      expect.objectContaining({ rank: 1, wallet: FAN, points: 35, cheers: 1, tips: 1, tippedLamports: 20_000_000, topPet: CHEERED }),
+    ]);
   });
 
   it('still ranks pets when devnet is down, without trainers', async () => {

@@ -18,11 +18,20 @@ const token = (address: string, symbol: string): TokenMarket => ({
   sells24h: 10,
 });
 
-const row = (name: string, points: number, changePct: number | null = 0) => ({ ...petEntry(makePet(token(name, name), name), scoreSeason(null, seasonNumbered(1))), points, changePct });
+const row = (name: string, points: number, changePct: number | null = 0) => ({
+  ...petEntry(makePet(token(name, name), name), scoreSeason(null, seasonNumbered(1))),
+  points,
+  changePct,
+});
 
 describe('ranking', () => {
   it('ranks best first and lets ties share a rank', () => {
-    const out = ranked([{ id: 'a', points: 5 }, { id: 'b', points: 9 }, { id: 'c', points: 5 }, { id: 'd', points: 1 }]);
+    const out = ranked([
+      { id: 'a', points: 5 },
+      { id: 'b', points: 9 },
+      { id: 'c', points: 5 },
+      { id: 'd', points: 1 },
+    ]);
     expect(out.map((r) => [r.id, r.rank])).toEqual([
       ['b', 1],
       ['a', 2],

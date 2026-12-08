@@ -11,7 +11,10 @@ import { MOOD_STAGE } from '../pet/species';
 const RULES: [string, string][] = [
   ['GOOD DAYS', `Every day this month: thriving ${DAY_POINTS.thriving}, happy ${DAY_POINTS.happy}, hungry ${DAY_POINTS.hungry}, sick ${DAY_POINTS.sick}.`],
   ['GLOW-UP', `${GLOW_PER_PCT} points per % the price rose this season, up to ${GLOW_MAX}. A fall costs 1 point per %.`],
-  ['MILESTONES', `Evolving +${MILESTONE_POINTS.evolved}, a new monthly high +${MILESTONE_POINTS['new-high']}, a holder party +${MILESTONE_POINTS['holders-milestone']}.`],
+  [
+    'MILESTONES',
+    `Evolving +${MILESTONE_POINTS.evolved}, a new monthly high +${MILESTONE_POINTS['new-high']}, a holder party +${MILESTONE_POINTS['holders-milestone']}.`,
+  ],
   ['FANS', `Each cheer +${FAN_POINTS.cheers}, tip +${FAN_POINTS.tips} and collect +${FAN_POINTS.collects}, checked on Solana devnet.`],
 ];
 
@@ -60,7 +63,13 @@ export function Season() {
                   LEADING {b.season.label}
                 </span>
                 <div className="stage" style={{ height: 170, background: MOOD_STAGE[champ.mood], borderColor: 'var(--paper)', margin: '10px 0' }}>
-                  <PetSvg species={champ.species} mood={champ.mood} accessory={champ.accessory ?? 'crown'} size={130} title={`${champ.name}, leading the season`} />
+                  <PetSvg
+                    species={champ.species}
+                    mood={champ.mood}
+                    accessory={champ.accessory ?? 'crown'}
+                    size={130}
+                    title={`${champ.name}, leading the season`}
+                  />
                 </div>
                 <b style={{ fontSize: 18 }}>
                   {champ.name} · ${champ.symbol}

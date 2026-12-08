@@ -97,5 +97,13 @@ export function scoreSeason(history: Pick<PetHistory, 'days' | 'events'> | null,
   const events = (history?.events ?? []).filter((e) => inSeason(season, e.t));
   const changePct = seasonChange(days);
   const parts = [dayPoints(days), glowPoints(changePct), milestonePoints(events), fanPoints(fans)];
-  return { total: Math.max(0, parts.reduce((s, p) => s + p.points, 0)), parts, days: days.length, changePct };
+  return {
+    total: Math.max(
+      0,
+      parts.reduce((s, p) => s + p.points, 0),
+    ),
+    parts,
+    days: days.length,
+    changePct,
+  };
 }

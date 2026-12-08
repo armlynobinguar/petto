@@ -59,11 +59,7 @@ export function PetBoard({ pets, compact, highlight }: { pets: PetEntry[]; compa
                   </span>
                 </Link>
               </td>
-              {!compact && (
-                <td style={{ ...cell, textAlign: 'right', fontWeight: 700 }}>
-                  {p.changePct === null ? '—' : fmtPct(p.changePct)}
-                </td>
-              )}
+              {!compact && <td style={{ ...cell, textAlign: 'right', fontWeight: 700 }}>{p.changePct === null ? '—' : fmtPct(p.changePct)}</td>}
               <td className="display" style={{ ...cell, textAlign: 'right' }}>
                 {fmtNum(p.points)}
               </td>
@@ -106,7 +102,12 @@ export function TrainerBoard({ trainers, names, me }: { trainers: TrainerEntry[]
                 <span aria-label={`Rank ${t.rank}`}>{medal(t.rank)}</span>
               </td>
               <td style={cell}>
-                <a href={`https://explorer.solana.com/address/${t.wallet}?cluster=devnet`} target="_blank" rel="noreferrer" style={{ fontWeight: 700, color: 'inherit' }}>
+                <a
+                  href={`https://explorer.solana.com/address/${t.wallet}?cluster=devnet`}
+                  target="_blank"
+                  rel="noreferrer"
+                  style={{ fontWeight: 700, color: 'inherit' }}
+                >
                   {shortAddr(t.wallet)}
                 </a>
                 {t.wallet === me && <b> (you)</b>}

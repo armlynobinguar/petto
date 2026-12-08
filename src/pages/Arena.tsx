@@ -132,7 +132,9 @@ export function Arena() {
               {season.data?.season.label ?? 'SEASON'} LEADERBOARD
             </div>
             <p style={{ marginTop: 6 }}>
-              {season.data ? `${season.data.season.month} · ${daysLeft(season.data.season)} days left · ${endsLabel(season.data.season)}` : 'A new season every month'}
+              {season.data
+                ? `${season.data.season.month} · ${daysLeft(season.data.season)} days left · ${endsLabel(season.data.season)}`
+                : 'A new season every month'}
             </p>
           </Card>
           {season.loading ? (

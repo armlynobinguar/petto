@@ -42,7 +42,12 @@ describe('season points', () => {
   });
 
   it('pays for evolving, new highs and holder parties only', () => {
-    const p = milestonePoints([event(1, 'evolved', 'EVOLVED'), event(2, 'new-high', 'NEW HIGH'), event(3, 'best-day', 'BEST DAY'), event(4, 'holders-milestone', 'PARTY')]);
+    const p = milestonePoints([
+      event(1, 'evolved', 'EVOLVED'),
+      event(2, 'new-high', 'NEW HIGH'),
+      event(3, 'best-day', 'BEST DAY'),
+      event(4, 'holders-milestone', 'PARTY'),
+    ]);
     expect(p.points).toBe(225);
     expect(p.detail).toBe('evolved, new high, party');
   });

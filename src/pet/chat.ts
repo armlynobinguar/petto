@@ -17,7 +17,11 @@ export function chat(
   question: string,
   opts: { history?: PetHistory | null; solChange24h?: number | null; fans?: FanWall | null; seasonRank?: number | null; memory?: Memory } = {},
 ): Reply {
-  return respond({ pet, history: opts.history ?? null, solChange24h: opts.solChange24h, fans: opts.fans, seasonRank: opts.seasonRank }, question, opts.memory ?? EMPTY_MEMORY);
+  return respond(
+    { pet, history: opts.history ?? null, solChange24h: opts.solChange24h, fans: opts.fans, seasonRank: opts.seasonRank },
+    question,
+    opts.memory ?? EMPTY_MEMORY,
+  );
 }
 
 /** Just the text of a reply, for callers that don't keep a conversation. */

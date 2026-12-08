@@ -201,7 +201,12 @@ export function PetProfile() {
             </div>
           </div>
 
-          <PetChat key={t.address} pet={p} history={history.data ?? null} solChange24h={sol.data ?? null} fans={fans.wall}
+          <PetChat
+            key={t.address}
+            pet={p}
+            history={history.data ?? null}
+            solChange24h={sol.data ?? null}
+            fans={fans.wall}
             seasonRank={season.demo ? null : (findPet(season.data, t.address)?.rank ?? null)}
           />
         </section>
