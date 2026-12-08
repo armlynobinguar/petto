@@ -13,7 +13,7 @@ const RULES: [string, string][] = [
   ['GLOW-UP', `${GLOW_PER_PCT} points per % the price rose this season, up to ${GLOW_MAX}. A fall costs 1 point per %.`],
   [
     'MILESTONES',
-    `Evolving +${MILESTONE_POINTS.evolved}, a new monthly high +${MILESTONE_POINTS['new-high']}, a holder party +${MILESTONE_POINTS['holders-milestone']}.`,
+    `Evolving +${MILESTONE_POINTS.evolved} (once a season), a new monthly high +${MILESTONE_POINTS['new-high']}, a holder party +${MILESTONE_POINTS['holders-milestone']}.`,
   ],
   ['FANS', `Each cheer +${FAN_POINTS.cheers}, tip +${FAN_POINTS.tips} and collect +${FAN_POINTS.collects}, checked on Solana devnet.`],
 ];

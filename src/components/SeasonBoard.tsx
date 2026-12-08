@@ -36,7 +36,7 @@ export function PetBoard({ pets, compact, highlight }: { pets: PetEntry[]; compa
         <tbody>
           {pets.map((p) => (
             <tr key={p.mint} style={{ background: p.mint === highlight ? 'var(--mint)' : undefined }}>
-              <td className="display" style={{ ...cell, fontSize: p.rank <= 3 ? 20 : 16, width: 44 }}>
+              <td className="display" style={{ ...cell, fontSize: p.rank <= 3 ? 28 : 16, width: 52 }}>
                 <span aria-label={`Rank ${p.rank}`}>{medal(p.rank)}</span>
               </td>
               <td style={cell}>
@@ -98,7 +98,7 @@ export function TrainerBoard({ trainers, names, me }: { trainers: TrainerEntry[]
         <tbody>
           {trainers.map((t) => (
             <tr key={t.wallet} style={{ background: t.wallet === me ? 'var(--mint)' : undefined }}>
-              <td className="display" style={{ ...cell, width: 44, fontSize: t.rank <= 3 ? 20 : 16 }}>
+              <td className="display" style={{ ...cell, width: 52, fontSize: t.rank <= 3 ? 28 : 16 }}>
                 <span aria-label={`Rank ${t.rank}`}>{medal(t.rank)}</span>
               </td>
               <td style={cell}>
