@@ -5,7 +5,8 @@
  *   sick 0), so a pet that stays healthy all month beats one that spiked once.
  * - Glow-up: 2 points per % the price rose from the season's first close to its last, capped at
  *   300; a fall costs 1 point per %, down to -100.
- * - Milestones: evolving (+100), a new monthly high (+50) or a holder milestone (+75) this season.
+ * - Milestones: evolving (+100, once a season, so bobbing across a stage line doesn't farm points),
+ *   a new monthly high (+50) or a holder milestone (+75) this season.
  * - Fans: every cheer (+10), tip (+25) and collect (+50) from the pet's Blink, read from devnet.
  *
  * Pure, so the server board, the profile card and the chat all score the same way.
@@ -77,7 +78,8 @@ export function glowPoints(changePct: number | null): ScorePart {
 }
 
 export function milestonePoints(events: readonly HistoryEvent[]): ScorePart {
-  const hits = events.filter((e) => MILESTONE_POINTS[e.kind]);
+  // Evolving counts once: a pet hovering at a stage line would otherwise evolve every other day.
+  const hits = events.filter((e, i) => MILESTONE_POINTS[e.kind] && (e.kind !== 'evolved' || events.findIndex((x) => x.kind === 'evolved') === i));
   const points = hits.reduce((s, e) => s + (MILESTONE_POINTS[e.kind] ?? 0), 0);
   const detail = hits.length ? hits.map((e) => e.tag.toLowerCase()).join(', ') : 'None yet';
   return { id: 'milestones', label: 'Milestones', points, detail };

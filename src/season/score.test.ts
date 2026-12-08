@@ -52,6 +52,11 @@ describe('season points', () => {
     expect(p.detail).toBe('evolved, new high, party');
   });
 
+  it('counts evolving only once a season', () => {
+    const p = milestonePoints([event(1, 'evolved', 'EVOLVED'), event(2, 'shrank', 'SHRANK'), event(3, 'evolved', 'EVOLVED')]);
+    expect(p).toMatchObject({ points: 100, detail: 'evolved' });
+  });
+
   it('counts fan actions', () => {
     expect(fanPoints({ cheers: 3, tips: 2, collects: 1 })).toMatchObject({ points: 130, detail: '3 cheers, 2 tips, 1 collect' });
     expect(fanPoints({ cheers: 0, tips: 0, collects: 0 }).detail).toBe('No cheers yet');
