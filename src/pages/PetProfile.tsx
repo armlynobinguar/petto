@@ -6,6 +6,7 @@ import { useFanWall } from '../actions/useFanWall';
 import { MoodStrip } from '../components/MoodStrip';
 import { PetChat } from '../components/PetChat';
 import { PetSvg } from '../components/PetSvg';
+import { SeasonCard } from '../components/SeasonCard';
 import { ShareSheet } from '../components/ShareSheet';
 import { DemoBanner, ErrorBox } from '../components/States';
 import { Button, Card, Chip, StatBar, Sticker } from '../components/ui';
@@ -14,6 +15,8 @@ import { Sparkline } from '../components/Sparkline';
 import { diaryEntries } from '../pet/diary';
 import { fmtNum, fmtPct, fmtUsd, shortAddr, type TokenMarket } from '../pet/engine';
 import { ACCESSORIES, MOOD_LABEL, MOOD_STAGE, SPECIES } from '../pet/species';
+import { findPet } from '../season/board';
+import { useSeason } from '../season/useSeason';
 
 function PriceCard({ token, sample }: { token: TokenMarket; sample: boolean }) {
   const candles = useCandles(sample ? { ...token, poolAddress: undefined } : token);
@@ -44,6 +47,7 @@ export function PetProfile() {
   const history = usePetHistory(pet.data, pet.demo);
   const sol = useSolChange();
   const fans = useFanWall(pet.data?.token.address, !pet.demo);
+  const season = useSeason();
   const [sharing, setSharing] = useState(false);
   const navigate = useNavigate();
 
@@ -132,6 +136,7 @@ export function PetProfile() {
             <span className="muted">Data by CoinGecko API</span>
           </Card>
           <PriceCard token={t} sample={pet.demo} />
+          <SeasonCard history={history.data ?? null} fans={fans.wall} entry={season.demo ? null : findPet(season.data, t.address)} sample={pet.demo} />
           <CollectPet pet={p} sample={pet.demo} />
         </section>
 
@@ -196,7 +201,14 @@ export function PetProfile() {
             </div>
           </div>
 
-          <PetChat key={t.address} pet={p} history={history.data ?? null} solChange24h={sol.data ?? null} fans={fans.wall} />
+          <PetChat
+            key={t.address}
+            pet={p}
+            history={history.data ?? null}
+            solChange24h={sol.data ?? null}
+            fans={fans.wall}
+            seasonEntry={season.demo ? null : findPet(season.data, t.address)}
+          />
         </section>
       </div>
       {sharing && <ShareSheet pet={p} sample={pet.demo} onClose={closeShare} />}

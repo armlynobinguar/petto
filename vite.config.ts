@@ -1,5 +1,14 @@
 import { defineConfig, loadEnv, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
+import { registerHooks } from 'node:module';
+
+// The dev server runs functions under Node, and web3.js's browser build (which server code imports,
+// see src/lib/web3.ts) imports jayson's browser client by its folder, which Node's ESM loader
+// refuses. Point that one import at the folder's index so the fan wall and /api/season run locally.
+// Vercel bundles functions, so this only matters here.
+registerHooks({
+  resolve: (specifier, context, next) => next(specifier === 'jayson/lib/client/browser' ? 'jayson/lib/client/browser/index.js' : specifier, context),
+});
 
 /** Dev routes for the edge functions, matching the rewrites in vercel.json. */
 const DEV_ROUTES: { prefix: string; match: RegExp; file: (m: RegExpExecArray) => string }[] = [
@@ -9,6 +18,7 @@ const DEV_ROUTES: { prefix: string; match: RegExp; file: (m: RegExpExecArray) =>
   { prefix: '/api/actions/pet', match: /^\/([^/?]+)\/?(?:\?.*)?$/, file: () => '/api/action.ts' },
   { prefix: '/s', match: /^\/([^/?]+)\/?(?:\?.*)?$/, file: () => '/api/share.ts' },
   { prefix: '/api/rpc', match: /^\/?()(?:\?.*)?$/, file: () => '/api/rpc.ts' },
+  { prefix: '/api/season', match: /^\/?()(?:\?.*)?$/, file: () => '/api/season.ts' },
 ];
 
 type Handler = (r: Request) => Promise<Response> | Response;

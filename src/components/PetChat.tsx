@@ -3,6 +3,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { chat, EMPTY_MEMORY, SOURCE_LABEL, SUGGESTIONS, type Memory, type Source } from '../pet/chat';
 import type { Pet } from '../pet/engine';
 import type { PetHistory } from '../pet/history';
+import type { PetEntry } from '../season/board';
 import { Button } from './ui';
 
 interface Msg {
@@ -39,7 +40,19 @@ function save(mint: string, s: Saved) {
   }
 }
 
-export function PetChat({ pet, history, solChange24h, fans }: { pet: Pet; history?: PetHistory | null; solChange24h?: number | null; fans?: FanWall | null }) {
+export function PetChat({
+  pet,
+  history,
+  solChange24h,
+  fans,
+  seasonEntry,
+}: {
+  pet: Pet;
+  history?: PetHistory | null;
+  solChange24h?: number | null;
+  fans?: FanWall | null;
+  seasonEntry?: PetEntry | null;
+}) {
   const mint = pet.token.address;
   const [state, setState] = useState<Saved>(
     () =>
@@ -66,7 +79,7 @@ export function PetChat({ pet, history, solChange24h, fans }: { pet: Pet; histor
     setThinking(true);
     window.setTimeout(() => {
       setState((s) => {
-        const r = chat(pet, q, { history, solChange24h, fans, memory: s.memory });
+        const r = chat(pet, q, { history, solChange24h, fans, seasonEntry, memory: s.memory });
         return { msgs: [...s.msgs, { from: 'pet', text: r.text, sources: r.sources }], memory: r.memory, suggestions: r.suggestions };
       });
       setThinking(false);

@@ -1,12 +1,14 @@
 import { useMemo, useState } from 'react';
 import { PetSvg } from '../components/PetSvg';
 import { DemoBanner, LoadingPets } from '../components/States';
-import { Button, Card, Sticker } from '../components/ui';
-import { MOCK_LEADERBOARD } from '../data/mock';
+import { PetBoard } from '../components/SeasonBoard';
+import { Button, Card, LinkButton, Sticker } from '../components/ui';
 import { useZoo } from '../lib/data';
 import { battle } from '../pet/battle';
 import type { Pet } from '../pet/engine';
 import { MOOD_STAGE } from '../pet/species';
+import { daysLeft, endsLabel } from '../season/calendar';
+import { useSeason } from '../season/useSeason';
 import { useWalletMints } from '../wallet/useWalletMints';
 
 function Fighter({ pet, label }: { pet: Pet; label: string }) {
@@ -26,6 +28,7 @@ function Fighter({ pet, label }: { pet: Pet; label: string }) {
 export function Arena() {
   const wallet = useWalletMints();
   const zoo = useZoo(wallet.mints);
+  const season = useSeason();
   const pets = (zoo.data ?? []).filter((p) => p.mood !== 'ghost');
   const [ai, setAi] = useState(0);
   const [bi, setBi] = useState(1);
@@ -126,39 +129,25 @@ export function Arena() {
         <aside className="split__side">
           <Card dark style={{ boxShadow: '6px 6px 0 var(--orange)' }}>
             <div className="display" style={{ color: 'var(--yellow)', fontSize: 20 }}>
-              SEASON 1 LEADERBOARD
+              {season.data?.season.label ?? 'SEASON'} LEADERBOARD
             </div>
-            <p style={{ marginTop: 6 }}>Resets 1 Jan · top 100 earn the Season 1 badge</p>
+            <p style={{ marginTop: 6 }}>
+              {season.data
+                ? `${season.data.season.month} · ${daysLeft(season.data.season)} days left · ${endsLabel(season.data.season)}`
+                : 'A new season every month'}
+            </p>
           </Card>
-          <div className="card" style={{ padding: 0, overflowX: 'auto' }}>
-            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 14 }}>
-              <caption className="sr-only">Season 1 leaderboard: rank, trainer, top pet and points</caption>
-              <thead>
-                <tr style={{ background: 'var(--yellow)' }}>
-                  {['#', 'Trainer', 'Top pet', 'Pts'].map((h) => (
-                    <th key={h} scope="col" style={{ textAlign: h === 'Pts' ? 'right' : 'left', padding: 10, borderBottom: 'var(--border)' }}>
-                      {h}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {MOCK_LEADERBOARD.map((r) => (
-                  <tr key={r.rank}>
-                    <td className="display" style={{ padding: 10, borderBottom: '2px solid var(--ink)' }}>
-                      {r.rank}
-                    </td>
-                    <td style={{ padding: 10, borderBottom: '2px solid var(--ink)', fontWeight: 700 }}>{r.name}</td>
-                    <td style={{ padding: 10, borderBottom: '2px solid var(--ink)' }}>{r.pet}</td>
-                    <td style={{ padding: 10, borderBottom: '2px solid var(--ink)', textAlign: 'right', fontWeight: 700 }}>{r.pts.toLocaleString()}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          {season.loading ? (
+            <div className="skeleton" style={{ height: 240 }} role="status" aria-label="Loading the season leaderboard" />
+          ) : (
+            <PetBoard pets={(season.data?.pets ?? []).slice(0, 5)} compact highlight={a?.id} />
+          )}
           <span className="muted" style={{ fontWeight: 700 }}>
-            Leaderboard shows sample trainers until seasons go live.
+            {season.demo ? 'Sample season: add a CoinGecko key to rank live pets. ' : ''}Battles are for fun; season points come from a whole month of data.
           </span>
+          <LinkButton to="/season" size="sm">
+            FULL LEADERBOARDS
+          </LinkButton>
         </aside>
       </div>
     </div>

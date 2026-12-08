@@ -1,4 +1,6 @@
 import { shortAddr } from '../pet/engine';
+import { seasonAt } from '../season/calendar';
+import type { FanCounts } from '../season/score';
 import { parseMemo, type ActionKind } from './memo';
 import { fmtSol } from './tips';
 
@@ -33,6 +35,8 @@ export interface FanWall {
   latest: FanEvent[];
   /** The wallet that tipped the most, if anyone tipped. */
   topTipper: { fan: string; lamports: number } | null;
+  /** Cheers, tips and collects during the current season, for its points. */
+  season: FanCounts;
 }
 
 export const EMPTY_WALL = (mint: string): FanWall => ({
@@ -45,6 +49,7 @@ export const EMPTY_WALL = (mint: string): FanWall => ({
   today: 0,
   latest: [],
   topTipper: null,
+  season: { cheers: 0, tips: 0, collects: 0 },
 });
 
 /** The slice of a jsonParsed transaction the wall needs. */
@@ -62,15 +67,33 @@ function transferTo(ix: ParsedIx, jar: string): TransferInfo | null {
   return p?.type === 'transfer' && p.info?.destination === jar ? p.info : null;
 }
 
-/** A Petto action for `mint` from one parsed transaction, or null if it isn't one. */
-export function eventFromParsed(signature: string, tx: ParsedLike | null, jar: string, mint: string): FanEvent | null {
+/** A Petto action for any pet, with the pet it was for. */
+export type PetAction = FanEvent & { mint: string };
+
+/** The Petto action in one parsed transaction, whichever pet it was for, or null if it isn't one. */
+export function actionFromParsed(signature: string, tx: ParsedLike | null, jar: string): PetAction | null {
   if (!tx || !tx.meta || tx.meta.err) return null;
   const ixs = tx.transaction.message.instructions;
   const memo = ixs.map((ix) => (ix.program === 'spl-memo' && typeof ix.parsed === 'string' ? parseMemo(ix.parsed) : null)).find(Boolean);
-  if (!memo || memo.mint !== mint) return null;
+  if (!memo) return null;
   const transfer = ixs.map((ix) => transferTo(ix, jar)).find(Boolean);
   if (!transfer) return null;
-  return { signature, kind: memo.kind, fan: transfer.source, lamports: memo.kind === 'tip' ? transfer.lamports : 0, at: (tx.blockTime ?? 0) * 1000 };
+  return {
+    signature,
+    kind: memo.kind,
+    mint: memo.mint,
+    fan: transfer.source,
+    lamports: memo.kind === 'tip' ? transfer.lamports : 0,
+    at: (tx.blockTime ?? 0) * 1000,
+  };
+}
+
+/** A Petto action for `mint` from one parsed transaction, or null if it isn't one. */
+export function eventFromParsed(signature: string, tx: ParsedLike | null, jar: string, mint: string): FanEvent | null {
+  const action = actionFromParsed(signature, tx, jar);
+  if (!action || action.mint !== mint) return null;
+  const { mint: _, ...event } = action;
+  return event;
 }
 
 const DAY = 24 * 3600 * 1000;
@@ -80,7 +103,9 @@ export function buildWall(mint: string, events: FanEvent[], now = Date.now(), ke
   const sorted = [...events].sort((a, b) => b.at - a.at);
   const fans = new Set<string>();
   const tipped = new Map<string, number>();
+  const seasonStart = seasonAt(now).start * 1000;
   for (const e of sorted) {
+    if (e.at >= seasonStart) wall.season[e.kind === 'cheer' ? 'cheers' : e.kind === 'tip' ? 'tips' : 'collects']++;
     fans.add(e.fan);
     if (now - e.at < DAY) wall.today++;
     if (e.kind === 'cheer') wall.cheers++;

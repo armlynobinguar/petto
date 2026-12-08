@@ -77,6 +77,14 @@ describe('buildWall', () => {
   it('is empty with no actions', () => {
     expect(buildWall(BONK, [], NOW)).toEqual(EMPTY_WALL(BONK));
   });
+
+  it('counts this season’s actions apart, for season points', () => {
+    const dec3 = Date.parse('2026-12-03T12:00:00Z');
+    const at = (kind: FanEvent['kind'], iso: string): FanEvent => ({ signature: `${kind}-${iso}`, kind, fan: 'a', lamports: 0, at: Date.parse(iso) });
+    const wall = buildWall(BONK, [at('cheer', '2026-12-02T00:00:00Z'), at('tip', '2026-12-01T00:00:00Z'), at('cheer', '2026-11-30T23:59:00Z')], dec3);
+    expect(wall.cheers).toBe(2);
+    expect(wall.season).toEqual({ cheers: 1, tips: 1, collects: 0 });
+  });
 });
 
 describe('shortAddress', () => {

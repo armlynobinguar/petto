@@ -45,6 +45,9 @@ No charts to learn. Just check on your pet.
     <td width="50%"><img src="docs/images/share-blink.png" alt="The share sheet: the live card, the post, and a note that the link is a Blink with cheer, tip and collect buttons" /><p align="center"><b>Every post is a Blink</b></p></td>
     <td width="50%"><img src="docs/images/fan-wall.png" alt="A pet's fan wall with cheers, SOL tipped and fans, and a button to cheer or tip" /><p align="center"><b>Cheer it, tip it, meet its fans</b></p></td>
   </tr>
+  <tr>
+    <td colspan="2"><img src="docs/images/season.png" alt="The Season 1 leaderboards: trending Solana pets ranked by season points, with where each pet's points came from, the leading pet and how points work" /><p align="center"><b>Climb the season leaderboards</b></p></td>
+  </tr>
 </table>
 
 ## How your pet feels
@@ -67,6 +70,7 @@ No charts to learn. Just check on your pet.
 - **Talk to your pet.** Ask why it feels the way it does, what would cheer it up, or how any day this month went. It answers only from what really happened to its token, shows which data it used, and follows up when you ask "why?" or "and yesterday?".
 - **Read its diary.** Every pet remembers its last 30 days: its best and worst days, new highs, feasts and quiet days, when it evolved and when it passed a holder milestone, with a mood strip for the whole month.
 - **Battle in the Arena.** Pit two pets against each other based on how their tokens did today.
+- **Climb the season leaderboards.** Every month is a new season. Pets score for good days, glow-ups, milestones and fans, and trainers score for every cheer, tip and collect they give. Cheer any pet to put it on the board, and ask your pet how its season is going.
 - **Pay respects in the Graveyard.** Pets whose tokens died get a memorial.
 - **Check the weather.** Your zoo's sky changes with the wider Solana market.
 - **Collect your pet.** Mint any pet as a Solana NFT (on devnet for now). Its art and stats keep changing as the token does, with no re-minting.
@@ -87,7 +91,7 @@ No charts to learn. Just check on your pet.
 - [x] Shareable pet cards for X (share any pet from its profile: the link previews a live card of the pet as it is right now)
 - [x] A smarter pet chat (it remembers its last 30 days, answers about any day, explains its mood and shows where each answer came from)
 - [x] Tips and actions straight from social posts (every pet is a Blink on devnet: cheer it, tip it or collect it right from a post, and see your fans on its fan wall)
-- [ ] Season leaderboards
+- [x] Season leaderboards (a new season every month: pets ranked by good days, glow-up, milestones and fans; trainers ranked by what they gave; on the Season page, in the Arena, on every pet's profile and in its chat)
 - [ ] Browser extension that shows the pet on the sites you already use
 - [ ] Mobile polish and onboarding
 

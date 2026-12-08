@@ -48,6 +48,8 @@ function answerFor(id: IntentId, ctx: TalkContext, question: string, period: Per
   switch (id) {
     case 'advice':
       return A.advice(ctx);
+    case 'season':
+      return A.season(ctx);
     case 'stat':
       return A.stat(ctx, statIn(question));
     case 'whales':
@@ -137,6 +139,7 @@ function more(last: IntentId, ctx: TalkContext): { id: IntentId; answer: Answer 
 const SUGGEST: Partial<Record<IntentId | 'unknown', string[]>> = {
   feeling: ['Why?', 'What would cheer you up?', 'How was your week?'],
   why: ['What would cheer you up?', 'What does health mean?', 'Who is selling?'],
+  season: ['Who are your fans?', 'What was your best day?', 'When do you evolve?'],
   fans: ['What would cheer you up?', 'How are you feeling?', 'How was your week?'],
   cheer: ['How was your week?', 'When do you evolve?', 'Who is selling?'],
   price: ['And last week?', 'What was your best day?', 'What is your market cap?'],

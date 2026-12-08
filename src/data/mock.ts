@@ -234,14 +234,6 @@ export const MOCK_GRAVES: Grave[] = [
   },
 ];
 
-export const MOCK_LEADERBOARD = [
-  { rank: 1, name: 'degenbeto.sol', pet: 'Draggo · Legend', pts: 9420 },
-  { rank: 2, name: 'ana.sol', pet: 'Duchess · Adult', pts: 8115 },
-  { rank: 3, name: 'noodlemaxi.sol', pet: 'Big Noodle · Adult', pts: 7902 },
-  { rank: 4, name: 'mika.sol', pet: 'Hops · Teen', pts: 6388 },
-  { rank: 5, name: 'bowlgang.sol', pet: 'Ramen · Teen', pts: 5940 },
-];
-
 export const MOCK_QUESTS = [
   { name: 'Check on 3 pets', reward: '+20', done: true },
   { name: 'Adopt a pool under 1h old', reward: '+50', done: false },

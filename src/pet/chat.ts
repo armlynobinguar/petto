@@ -5,6 +5,7 @@
 import type { FanWall } from '../actions/feed';
 import type { Pet } from './engine';
 import type { PetHistory } from './history';
+import type { TalkContext } from './talk/answers';
 import { EMPTY_MEMORY, respond, type Memory, type Reply } from './talk/respond';
 
 export type { Memory, Reply } from './talk/respond';
@@ -15,9 +16,13 @@ export { SOURCE_LABEL, type Source } from './talk/answers';
 export function chat(
   pet: Pet,
   question: string,
-  opts: { history?: PetHistory | null; solChange24h?: number | null; fans?: FanWall | null; memory?: Memory } = {},
+  opts: { history?: PetHistory | null; solChange24h?: number | null; fans?: FanWall | null; seasonEntry?: TalkContext['seasonEntry']; memory?: Memory } = {},
 ): Reply {
-  return respond({ pet, history: opts.history ?? null, solChange24h: opts.solChange24h, fans: opts.fans }, question, opts.memory ?? EMPTY_MEMORY);
+  return respond(
+    { pet, history: opts.history ?? null, solChange24h: opts.solChange24h, fans: opts.fans, seasonEntry: opts.seasonEntry },
+    question,
+    opts.memory ?? EMPTY_MEMORY,
+  );
 }
 
 /** Just the text of a reply, for callers that don't keep a conversation. */

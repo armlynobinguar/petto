@@ -12,6 +12,7 @@ const Zoo = named(() => import('./pages/Zoo'), 'Zoo');
 const PetProfile = named(() => import('./pages/PetProfile'), 'PetProfile');
 const Adopt = named(() => import('./pages/Adopt'), 'Adopt');
 const Arena = named(() => import('./pages/Arena'), 'Arena');
+const Season = named(() => import('./pages/Season'), 'Season');
 const Graveyard = named(() => import('./pages/Graveyard'), 'Graveyard');
 const Extension = named(() => import('./pages/Extension'), 'Extension');
 
@@ -49,6 +50,7 @@ export function App() {
             <Route path="pet/:address" element={page(<PetProfile />)} />
             <Route path="adopt" element={page(<Adopt />)} />
             <Route path="arena" element={page(<Arena />)} />
+            <Route path="season" element={page(<Season />)} />
             <Route path="graveyard" element={page(<Graveyard />)} />
             <Route path="extension" element={page(<Extension />)} />
             <Route path="*" element={<NotFound />} />

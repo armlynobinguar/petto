@@ -7,6 +7,9 @@ import { fmtSol } from '../../actions/tips';
 import { fmtNum, fmtPct, fmtPrice, fmtUsd, shortAddr, type Pet, type PetStats, type Stage } from '../engine';
 import { dayLabel, type PetDay, type PetHistory } from '../history';
 import { SPECIES } from '../species';
+import { daysLeft, seasonAt } from '../../season/calendar';
+import type { PetEntry } from '../../season/board';
+import { NO_FANS, scoreSeason } from '../../season/score';
 import type { Period } from './time';
 import { periodLabel } from './time';
 
@@ -36,6 +39,8 @@ export interface TalkContext {
   solChange24h?: number | null;
   /** Cheers, tips and collects from the pet's Blink, read from devnet. */
   fans?: FanWall | null;
+  /** The pet's row on this season's board, when it's on it. */
+  seasonEntry?: Pick<PetEntry, 'rank' | 'points' | 'parts'> | null;
 }
 
 const say = (text: string, ...sources: Source[]): Answer => ({ text, sources });
@@ -158,6 +163,27 @@ export function fans({ pet, fans: wall }: TalkContext): Answer {
   if (wall.topTipper) text += ` My biggest tipper is ${shortAddr(wall.topTipper.fan)} with ${fmtSol(wall.topTipper.lamports)}.`;
   if (!ghost) text += ' Every one is a real devnet transaction, and I love them all.';
   return say(text, 'fans');
+}
+
+/** The pet's season so far: its points, where they came from and its rank. */
+export function season({ pet, history, fans: wall, seasonEntry: entry }: TalkContext, now = Date.now()): Answer {
+  const s = seasonAt(now);
+  // On the board, say the board's numbers so the chat, the card and the board agree.
+  const score = entry ? { total: entry.points, parts: entry.parts } : scoreSeason(history, s, wall?.season ?? NO_FANS);
+  const left = daysLeft(s, now);
+  const title = (w: string) => w[0] + w.slice(1).toLowerCase();
+  const head = `Season ${s.number} (${title(s.month.slice(0, 3))}${s.month.slice(3)}), ${plural(left, 'day')} left`;
+  if (!history && !entry) return say(`${head}. I can't remember this month yet, so I can't add up my points. Ask me again in a moment!`, 'rules');
+  const earned = score.parts
+    .filter((p) => p.points !== 0)
+    .map((p) => `${p.label.toLowerCase()} ${p.points > 0 ? '+' : '−'}${fmtNum(Math.abs(p.points))} (${p.detail})`);
+  let text = `${head}: I have ${plural(score.total, 'point')}${earned.length ? `: ${earned.join(', ')}` : ''}.`;
+  if (entry?.rank === 1) text += " I'm number one on the board! Wearing the crown this month.";
+  else if (entry) text += ` I'm #${entry.rank} on the board.`;
+  else if (pet.mood !== 'ghost') text += ' I am not on the board yet: one cheer from my fan wall puts me there.';
+  const sources: Source[] = ['candles', 'rules'];
+  if (wall) sources.splice(1, 0, 'fans');
+  return say(text, ...sources);
 }
 
 const STAT_TEXT: Record<keyof PetStats, (p: Pet) => string> = {
@@ -433,7 +459,7 @@ export const bye = ({ pet }: TalkContext): Answer =>
 
 export function help({ pet }: TalkContext): Answer {
   return say(
-    `Ask me how I feel and why, what would cheer me up, who my fans are, my price, volume, liquidity or holders, any day this month ("how was Dec 3?"), my best and worst days, when I evolve, or what my traits mean. I only know what ${pet.token.symbol}'s data says.`,
+    `Ask me how I feel and why, what would cheer me up, who my fans are, how my season is going, my price, volume, liquidity or holders, any day this month ("how was Dec 3?"), my best and worst days, when I evolve, or what my traits mean. I only know what ${pet.token.symbol}'s data says.`,
   );
 }
 
