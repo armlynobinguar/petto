@@ -9,6 +9,7 @@ const DEV_ROUTES: { prefix: string; match: RegExp; file: (m: RegExpExecArray) =>
   { prefix: '/api/actions/pet', match: /^\/([^/?]+)\/?(?:\?.*)?$/, file: () => '/api/action.ts' },
   { prefix: '/s', match: /^\/([^/?]+)\/?(?:\?.*)?$/, file: () => '/api/share.ts' },
   { prefix: '/api/rpc', match: /^\/?()(?:\?.*)?$/, file: () => '/api/rpc.ts' },
+  { prefix: '/api/season', match: /^\/?()(?:\?.*)?$/, file: () => '/api/season.ts' },
 ];
 
 type Handler = (r: Request) => Promise<Response> | Response;
