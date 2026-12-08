@@ -210,3 +210,32 @@ describe('fans', () => {
     expect(A.fans(with_(wall(), { liquidityUsd: 100 })).text).toMatch(/flower/);
   });
 });
+
+describe('season', () => {
+  const NOW = Date.parse('2026-12-06T12:00:00Z');
+
+  it('adds up its season from the days it remembers, and asks for a cheer to get ranked', () => {
+    const a = A.season(ctx(), NOW);
+    expect(a.text).toBe(
+      'Season 1 (Dec 2026), 26 days left: I have 144 points: good days +100 (5 days happy, 1 day sick), glow-up +44 (+22.2% this season). I am not on the board yet: one cheer from my fan wall puts me there.',
+    );
+    expect(a.sources).toEqual(['candles', 'rules']);
+  });
+
+  it('counts this season’s fans and says its rank', () => {
+    const fans = { ...EMPTY_WALL(tok().address), season: { cheers: 2, tips: 1, collects: 0 } };
+    const a = A.season({ ...ctx(), fans, seasonRank: 4 }, NOW);
+    expect(a.text).toMatch(/I have 189 points: .*fans \+45 \(2 cheers, 1 tip\)\. I'm #4 on the board\.$/);
+    expect(a.sources).toEqual(['candles', 'fans', 'rules']);
+  });
+
+  it('wears the crown at number one', () => {
+    expect(A.season({ ...ctx(), seasonRank: 1 }, NOW).text).toMatch(/number one on the board!/);
+  });
+
+  it('waits for its memory before counting', () => {
+    expect(A.season({ ...ctx(), history: null }, NOW).text).toBe(
+      "Season 1 (Dec 2026), 26 days left. I can't remember this month yet, so I can't add up my points. Ask me again in a moment!",
+    );
+  });
+});
