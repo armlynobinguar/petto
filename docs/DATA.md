@@ -134,22 +134,44 @@ The chat ([`src/pet/talk/`](../src/pet/talk)) answers only from the token's data
 - **Voice**: each species has a few sounds and actions in its personality ("_wags tail_", "Mrrp.", "Ribbit!"). They open about one reply in three, chosen deterministically, and unwell pets drop the bouncy ones.
 - **Memory of the conversation**: the chat is kept for the tab session, so a reload doesn't wipe it.
 
+## Seasons and leaderboards
+
+A season is a calendar month in UTC; Season 1 is December 2026 ([`src/season/calendar.ts`](../src/season/calendar.ts)). Points only count what happened inside the season, so every pet starts each month from zero. The rules live in [`src/season/score.ts`](../src/season/score.ts):
+
+| Part       | Rule                                                                                                                                   |
+| ---------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| Good days  | Every day of the season scores by its mood from the 30-day memory: thriving 30, happy 20, hungry 5, sick 0                             |
+| Glow-up    | From the season's first daily close to its last: 2 points per % up, capped at 300; a fall costs 1 point per %, down to −100            |
+| Milestones | Evolving +100 (once a season, so a pet bobbing across a stage line can't farm it), a new monthly high +50, each holder milestone +75   |
+| Fans       | Each cheer +10, tip +25 and collect +50 sent from the pet's Blink or fan wall, checked on devnet exactly like the fan wall checks them |
+
+A total never goes below zero. Equal points share a rank (1, 2, 2, 4); the bigger glow-up goes first within a shared rank.
+
+**Who is on the board.** [`api/season.ts`](../api/season.ts) (an Edge Function) builds the board: every pet that got a cheer, tip or collect this season, then today's trending Solana pools, up to 20 pets. So a single cheer puts any pet on the board. Each pet is scored from its pool's daily candles (`ohlcv/day`, 31 days), the same ones its memory uses. The board is shared at the edge for ten minutes, so CoinGecko sees at most about 22 requests per ten minutes however many people look.
+
+**Trainers.** The same function reads the tip jar's devnet history for the season (up to 1,000 signatures, 200 checked actions) and ranks each wallet by the points its actions gave pets, ties going to the bigger tipper. Each trainer row names the pet they backed most. If devnet is busy, the pets board still loads and trainers come back on the next refresh.
+
+**On a pet's profile.** A ranked pet's season card and chat quote the board's own numbers. A pet off the board is scored in the browser from its 30-day memory and this season's fan counts (the fan wall reports them apart), so its points can include holder milestones the board doesn't fetch.
+
+Without a CoinGecko key the app shows a sample season: the sample pets scored by the same rules from their made-up months, with no trainers.
+
 ## Endpoints used
 
 All app requests go through `/api/cg/*` (Vite proxy locally, [`api/cg.ts`](../api/cg.ts) on Vercel) so the API key stays on the server. The NFT and share endpoints call CoinGecko server-side through the same allow-list.
 
-| Endpoint                                                  | Used for                  | Client cache |
-| --------------------------------------------------------- | ------------------------- | ------------ |
-| `/onchain/networks/solana/tokens/multi/{addresses}`       | Zoo pets (30 per call)    | 30 s         |
-| `/onchain/networks/solana/tokens/{address}`               | Pet profile, token lookup | 30 s         |
-| `/onchain/networks/solana/tokens/{address}/info`          | Holders, top-10 share     | 10 min       |
-| `/onchain/networks/solana/trending_pools`, `/new_pools`   | Adopt eggs                | 60 s         |
-| `/onchain/networks/solana/pools/{pool}/ohlcv/hour`        | 24h chart                 | 5 min        |
-| `/onchain/networks/solana/pools/{pool}/ohlcv/day`         | 30-day memory and diary   | 5 min        |
-| `/onchain/networks/solana/tokens/{address}/holders_chart` | Holders over 30 days      | 1 h          |
-| `/simple/price?ids=solana`                                | Habitat weather           | 60 s         |
-| `/onchain/networks/solana/tokens/{address}` and `/info`   | NFT metadata and card     | edge 30 s    |
-| `/onchain/networks/solana/tokens/{address}` and `/info`   | Share page and share card | edge 30 s    |
+| Endpoint                                                      | Used for                  | Client cache |
+| ------------------------------------------------------------- | ------------------------- | ------------ |
+| `/onchain/networks/solana/tokens/multi/{addresses}`           | Zoo pets (30 per call)    | 30 s         |
+| `/onchain/networks/solana/tokens/{address}`                   | Pet profile, token lookup | 30 s         |
+| `/onchain/networks/solana/tokens/{address}/info`              | Holders, top-10 share     | 10 min       |
+| `/onchain/networks/solana/trending_pools`, `/new_pools`       | Adopt eggs                | 60 s         |
+| `/onchain/networks/solana/pools/{pool}/ohlcv/hour`            | 24h chart                 | 5 min        |
+| `/onchain/networks/solana/pools/{pool}/ohlcv/day`             | 30-day memory and diary   | 5 min        |
+| `/onchain/networks/solana/tokens/{address}/holders_chart`     | Holders over 30 days      | 1 h          |
+| `/simple/price?ids=solana`                                    | Habitat weather           | 60 s         |
+| `/onchain/networks/solana/tokens/{address}` and `/info`       | NFT metadata and card     | edge 30 s    |
+| `/onchain/networks/solana/tokens/{address}` and `/info`       | Share page and share card | edge 30 s    |
+| `trending_pools`, `tokens/multi` and `pools/{pool}/ohlcv/day` | Season board              | edge 10 min  |
 
 Live data refreshes every 60 seconds while the tab is visible. Responses are also kept in `sessionStorage`, and the edge proxy shares them for the same lifetimes.
 
