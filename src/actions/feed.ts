@@ -62,15 +62,33 @@ function transferTo(ix: ParsedIx, jar: string): TransferInfo | null {
   return p?.type === 'transfer' && p.info?.destination === jar ? p.info : null;
 }
 
-/** A Petto action for `mint` from one parsed transaction, or null if it isn't one. */
-export function eventFromParsed(signature: string, tx: ParsedLike | null, jar: string, mint: string): FanEvent | null {
+/** A Petto action for any pet, with the pet it was for. */
+export type PetAction = FanEvent & { mint: string };
+
+/** The Petto action in one parsed transaction, whichever pet it was for, or null if it isn't one. */
+export function actionFromParsed(signature: string, tx: ParsedLike | null, jar: string): PetAction | null {
   if (!tx || !tx.meta || tx.meta.err) return null;
   const ixs = tx.transaction.message.instructions;
   const memo = ixs.map((ix) => (ix.program === 'spl-memo' && typeof ix.parsed === 'string' ? parseMemo(ix.parsed) : null)).find(Boolean);
-  if (!memo || memo.mint !== mint) return null;
+  if (!memo) return null;
   const transfer = ixs.map((ix) => transferTo(ix, jar)).find(Boolean);
   if (!transfer) return null;
-  return { signature, kind: memo.kind, fan: transfer.source, lamports: memo.kind === 'tip' ? transfer.lamports : 0, at: (tx.blockTime ?? 0) * 1000 };
+  return {
+    signature,
+    kind: memo.kind,
+    mint: memo.mint,
+    fan: transfer.source,
+    lamports: memo.kind === 'tip' ? transfer.lamports : 0,
+    at: (tx.blockTime ?? 0) * 1000,
+  };
+}
+
+/** A Petto action for `mint` from one parsed transaction, or null if it isn't one. */
+export function eventFromParsed(signature: string, tx: ParsedLike | null, jar: string, mint: string): FanEvent | null {
+  const action = actionFromParsed(signature, tx, jar);
+  if (!action || action.mint !== mint) return null;
+  const { mint: _, ...event } = action;
+  return event;
 }
 
 const DAY = 24 * 3600 * 1000;
