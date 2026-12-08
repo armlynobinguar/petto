@@ -1,4 +1,6 @@
 import { shortAddr } from '../pet/engine';
+import { seasonAt } from '../season/calendar';
+import type { FanCounts } from '../season/score';
 import { parseMemo, type ActionKind } from './memo';
 import { fmtSol } from './tips';
 
@@ -33,6 +35,8 @@ export interface FanWall {
   latest: FanEvent[];
   /** The wallet that tipped the most, if anyone tipped. */
   topTipper: { fan: string; lamports: number } | null;
+  /** Cheers, tips and collects during the current season, for its points. */
+  season: FanCounts;
 }
 
 export const EMPTY_WALL = (mint: string): FanWall => ({
@@ -45,6 +49,7 @@ export const EMPTY_WALL = (mint: string): FanWall => ({
   today: 0,
   latest: [],
   topTipper: null,
+  season: { cheers: 0, tips: 0, collects: 0 },
 });
 
 /** The slice of a jsonParsed transaction the wall needs. */
@@ -98,7 +103,9 @@ export function buildWall(mint: string, events: FanEvent[], now = Date.now(), ke
   const sorted = [...events].sort((a, b) => b.at - a.at);
   const fans = new Set<string>();
   const tipped = new Map<string, number>();
+  const seasonStart = seasonAt(now).start * 1000;
   for (const e of sorted) {
+    if (e.at >= seasonStart) wall.season[e.kind === 'cheer' ? 'cheers' : e.kind === 'tip' ? 'tips' : 'collects']++;
     fans.add(e.fan);
     if (now - e.at < DAY) wall.today++;
     if (e.kind === 'cheer') wall.cheers++;
