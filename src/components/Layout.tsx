@@ -7,6 +7,7 @@ const NAV = [
   { to: '/zoo', label: 'MY ZOO' },
   { to: '/adopt', label: 'ADOPT' },
   { to: '/arena', label: 'ARENA' },
+  { to: '/season', label: 'SEASON' },
   { to: '/graveyard', label: 'GRAVEYARD' },
 ];
 
