@@ -222,15 +222,22 @@ describe('season', () => {
     expect(a.sources).toEqual(['candles', 'rules']);
   });
 
-  it('counts this season’s fans and says its rank', () => {
+  it('counts this season’s fans when it is off the board', () => {
     const fans = { ...EMPTY_WALL(tok().address), season: { cheers: 2, tips: 1, collects: 0 } };
-    const a = A.season({ ...ctx(), fans, seasonRank: 4 }, NOW);
-    expect(a.text).toMatch(/I have 189 points: .*fans \+45 \(2 cheers, 1 tip\)\. I'm #4 on the board\.$/);
+    const a = A.season({ ...ctx(), fans }, NOW);
+    expect(a.text).toMatch(/I have 189 points: .*fans \+45 \(2 cheers, 1 tip\)\. I am not on the board/);
     expect(a.sources).toEqual(['candles', 'fans', 'rules']);
   });
 
+  it('says the board’s own numbers and rank when it is on the board', () => {
+    const parts = [{ id: 'days' as const, label: 'Good days', points: 120, detail: '6 days happy' }];
+    const a = A.season({ ...ctx(), seasonEntry: { rank: 4, points: 120, parts } }, NOW);
+    expect(a.text).toBe("Season 1 (Dec 2026), 26 days left: I have 120 points: good days +120 (6 days happy). I'm #4 on the board.");
+  });
+
   it('wears the crown at number one', () => {
-    expect(A.season({ ...ctx(), seasonRank: 1 }, NOW).text).toMatch(/number one on the board!/);
+    const entry = { rank: 1, points: 10, parts: [] };
+    expect(A.season({ ...ctx(), seasonEntry: entry }, NOW).text).toMatch(/I have 10 points\. I'm number one on the board!/);
   });
 
   it('waits for its memory before counting', () => {

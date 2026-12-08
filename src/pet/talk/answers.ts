@@ -8,6 +8,7 @@ import { fmtNum, fmtPct, fmtPrice, fmtUsd, shortAddr, type Pet, type PetStats, t
 import { dayLabel, type PetDay, type PetHistory } from '../history';
 import { SPECIES } from '../species';
 import { daysLeft, seasonAt } from '../../season/calendar';
+import type { PetEntry } from '../../season/board';
 import { NO_FANS, scoreSeason } from '../../season/score';
 import type { Period } from './time';
 import { periodLabel } from './time';
@@ -38,8 +39,8 @@ export interface TalkContext {
   solChange24h?: number | null;
   /** Cheers, tips and collects from the pet's Blink, read from devnet. */
   fans?: FanWall | null;
-  /** The pet's rank on this season's board, when it's on it. */
-  seasonRank?: number | null;
+  /** The pet's row on this season's board, when it's on it. */
+  seasonEntry?: Pick<PetEntry, 'rank' | 'points' | 'parts'> | null;
 }
 
 const say = (text: string, ...sources: Source[]): Answer => ({ text, sources });
@@ -165,19 +166,20 @@ export function fans({ pet, fans: wall }: TalkContext): Answer {
 }
 
 /** The pet's season so far: its points, where they came from and its rank. */
-export function season({ pet, history, fans: wall, seasonRank }: TalkContext, now = Date.now()): Answer {
+export function season({ pet, history, fans: wall, seasonEntry: entry }: TalkContext, now = Date.now()): Answer {
   const s = seasonAt(now);
-  const score = scoreSeason(history, s, wall?.season ?? NO_FANS);
+  // On the board, say the board's numbers so the chat, the card and the board agree.
+  const score = entry ? { total: entry.points, parts: entry.parts } : scoreSeason(history, s, wall?.season ?? NO_FANS);
   const left = daysLeft(s, now);
   const title = (w: string) => w[0] + w.slice(1).toLowerCase();
   const head = `Season ${s.number} (${title(s.month.slice(0, 3))}${s.month.slice(3)}), ${plural(left, 'day')} left`;
-  if (!history) return say(`${head}. I can't remember this month yet, so I can't add up my points. Ask me again in a moment!`, 'rules');
+  if (!history && !entry) return say(`${head}. I can't remember this month yet, so I can't add up my points. Ask me again in a moment!`, 'rules');
   const earned = score.parts
     .filter((p) => p.points !== 0)
     .map((p) => `${p.label.toLowerCase()} ${p.points > 0 ? '+' : '−'}${fmtNum(Math.abs(p.points))} (${p.detail})`);
   let text = `${head}: I have ${plural(score.total, 'point')}${earned.length ? `: ${earned.join(', ')}` : ''}.`;
-  if (seasonRank === 1) text += " I'm number one on the board! Wearing the crown this month.";
-  else if (seasonRank) text += ` I'm #${seasonRank} on the board.`;
+  if (entry?.rank === 1) text += " I'm number one on the board! Wearing the crown this month.";
+  else if (entry) text += ` I'm #${entry.rank} on the board.`;
   else if (pet.mood !== 'ghost') text += ' I am not on the board yet: one cheer from my fan wall puts me there.';
   const sources: Source[] = ['candles', 'rules'];
   if (wall) sources.splice(1, 0, 'fans');

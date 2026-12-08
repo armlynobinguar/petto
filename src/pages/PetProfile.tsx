@@ -207,7 +207,7 @@ export function PetProfile() {
             history={history.data ?? null}
             solChange24h={sol.data ?? null}
             fans={fans.wall}
-            seasonRank={season.demo ? null : (findPet(season.data, t.address)?.rank ?? null)}
+            seasonEntry={season.demo ? null : findPet(season.data, t.address)}
           />
         </section>
       </div>
