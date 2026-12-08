@@ -15,9 +15,9 @@ export { SOURCE_LABEL, type Source } from './talk/answers';
 export function chat(
   pet: Pet,
   question: string,
-  opts: { history?: PetHistory | null; solChange24h?: number | null; fans?: FanWall | null; memory?: Memory } = {},
+  opts: { history?: PetHistory | null; solChange24h?: number | null; fans?: FanWall | null; seasonRank?: number | null; memory?: Memory } = {},
 ): Reply {
-  return respond({ pet, history: opts.history ?? null, solChange24h: opts.solChange24h, fans: opts.fans }, question, opts.memory ?? EMPTY_MEMORY);
+  return respond({ pet, history: opts.history ?? null, solChange24h: opts.solChange24h, fans: opts.fans, seasonRank: opts.seasonRank }, question, opts.memory ?? EMPTY_MEMORY);
 }
 
 /** Just the text of a reply, for callers that don't keep a conversation. */
