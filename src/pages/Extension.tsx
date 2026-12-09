@@ -4,8 +4,19 @@ import { Card } from '../components/ui';
 
 const STEPS = [
   { n: 1, title: 'PIN PETTO', body: 'Open the extensions menu (the puzzle piece in the toolbar) and pin Petto so your pets are one click away.' },
-  { n: 2, title: 'CONNECT A WALLET', body: 'Read-only. We hatch one pet per token you hold. Skip it to just browse.' },
-  { n: 3, title: 'VISIT A TOKEN PAGE', body: 'Open any Solana token on a DEX or explorer. Its pet pops up in the corner with a health check.' },
+  {
+    n: 2,
+    title: 'SCROLL AS USUAL',
+    body: 'A tiny pet appears next to every Solana mint and $TICKER that is a live token: on X, DEX Screener, Birdeye, Solscan, pump.fun, CoinGecko and GeckoTerminal. Hover it for its mood and stats.',
+  },
+  { n: 3, title: 'WATCH YOUR PETS', body: "Press WATCH on any pet's card, or paste a mint in the popup. The popup shows every pet you watch, live." },
+];
+
+const UNPACKED = [
+  'Clone the repo, then run pnpm install and pnpm ext:build.',
+  'Open chrome://extensions (or edge://extensions) and turn on Developer mode.',
+  'Choose Load unpacked and pick the extension/dist folder.',
+  'Open a token on pump.fun or a post with a $TICKER on X: its pet is there.',
 ];
 
 export function Extension() {
@@ -17,7 +28,9 @@ export function Extension() {
         </div>
         <div className="stack" style={{ gap: 14, flex: '1 1 400px' }}>
           <h1 style={{ fontSize: 'clamp(44px, 6vw, 72px)' }}>PETTO IN YOUR BROWSER</h1>
-          <p style={{ fontSize: 19, lineHeight: 1.5 }}>Your pets in the toolbar, and a pet health check on every Solana token page you visit.</p>
+          <p style={{ fontSize: 19, lineHeight: 1.5 }}>
+            Your pets in the toolbar, a live pet next to every Solana mint and $TICKER on X, and a pet health check on every token page you open.
+          </p>
           <div>
             <InstallExtension />
           </div>
@@ -26,6 +39,16 @@ export function Extension() {
 
       <h2 style={{ fontSize: 32 }}>EVERY BROWSER</h2>
       <BrowserGrid />
+
+      <h2 style={{ fontSize: 32 }}>LOAD IT UNPACKED TODAY</h2>
+      <Card shadow className="stack" style={{ gap: 10 }}>
+        <p style={{ lineHeight: 1.5 }}>Until the store listings are live, Chrome, Edge, Brave and Arc can run Petto straight from the source:</p>
+        <ol className="stack" style={{ gap: 6, margin: 0, paddingLeft: 22, lineHeight: 1.5, fontWeight: 700 }}>
+          {UNPACKED.map((step) => (
+            <li key={step}>{step}</li>
+          ))}
+        </ol>
+      </Card>
 
       <h2 style={{ fontSize: 32 }}>AFTER YOU INSTALL</h2>
       <div className="grid-auto" style={{ ['--min' as string]: '260px' }}>
@@ -40,7 +63,8 @@ export function Extension() {
         ))}
       </div>
       <div className="demo-banner" style={{ background: 'transparent' }}>
-        Privacy: Petto only reads the token address on pages you visit. No browsing history is stored. Market data from CoinGecko API.
+        Privacy: Petto only runs on the sites above, and only sends the token mints it finds to playpetto.xyz. No browsing history is stored, and every site can
+        be switched off from the popup. Market data from CoinGecko API.
       </div>
     </div>
   );
