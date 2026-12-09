@@ -1,0 +1,228 @@
+/* Petto popup — Sticker Brutal, as on playpetto.xyz */
+@font-face {
+  font-family: 'Archivo Black';
+  src: url('fonts/archivo-black-latin-400.woff') format('woff');
+  font-weight: 400;
+}
+@font-face {
+  font-family: 'Space Grotesk';
+  src: url('fonts/space-grotesk-latin-700.woff') format('woff');
+  font-weight: 500 700;
+}
+
+:root {
+  --yellow: #ffe14d;
+  --ink: #111111;
+  --orange: #ff6b35;
+  --mint: #7cf5c4;
+  --paper: #ffffff;
+  --border: 3px solid var(--ink);
+  --shadow-sm: 3px 3px 0 var(--ink);
+  --shadow: 5px 5px 0 var(--ink);
+  --font-display: 'Archivo Black', 'Arial Black', Impact, sans-serif;
+  --font-body: 'Space Grotesk', 'Segoe UI', system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  width: 360px;
+  margin: 0;
+  padding: 14px;
+  background: var(--yellow);
+  color: var(--ink);
+  font: 500 13px/1.4 var(--font-body);
+}
+
+h1,
+h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 0.95;
+}
+
+h1 {
+  font-size: 26px;
+}
+
+h2 {
+  font-size: 15px;
+  margin: 16px 0 8px;
+}
+
+p {
+  margin: 0;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.top p {
+  font-weight: 700;
+}
+
+.pets,
+.toggles {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.pet {
+  display: grid;
+  grid-template-columns: 44px 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px;
+  background: var(--paper);
+  border: var(--border);
+  box-shadow: var(--shadow-sm);
+}
+
+.pet .face {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 44px;
+  height: 44px;
+  border: 2px solid var(--ink);
+}
+
+.pet .name {
+  font-family: var(--font-display);
+  font-size: 13px;
+  line-height: 1.1;
+}
+
+.pet .meta {
+  font-size: 11px;
+  font-weight: 700;
+  color: #444;
+}
+
+.pet .side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.chip {
+  padding: 1px 7px;
+  border: 2px solid var(--ink);
+  font: 400 10px/1.4 var(--font-display);
+}
+
+.link {
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.remove {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: 700 11px var(--font-body);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.empty {
+  padding: 10px;
+  background: var(--paper);
+  border: 2px dashed var(--ink);
+  font-weight: 700;
+}
+
+.add {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.add input {
+  flex: 1;
+  min-width: 0;
+  padding: 8px;
+  border: var(--border);
+  font: 500 12px var(--font-body);
+}
+
+.btn {
+  padding: 8px 12px;
+  background: var(--paper);
+  color: var(--ink);
+  border: var(--border);
+  box-shadow: var(--shadow-sm);
+  font: 400 12px/1 var(--font-display);
+  cursor: pointer;
+}
+
+.btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+
+.btn-primary {
+  background: var(--orange);
+}
+
+.status {
+  min-height: 18px;
+  margin-top: 6px;
+  font-weight: 700;
+}
+
+.toggle {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 10px;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  font-weight: 700;
+}
+
+#features {
+  margin-top: 8px;
+}
+
+.toggle input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--ink);
+}
+
+footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 16px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+a {
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 2px;
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
