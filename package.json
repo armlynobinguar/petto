@@ -13,7 +13,8 @@
     "test:watch": "vitest",
     "lint": "eslint .",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "ext:build": "node scripts/build-extension.mjs"
   },
   "dependencies": {
     "@solana/wallet-adapter-base": "^0.9.28",
