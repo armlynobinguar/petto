@@ -155,6 +155,31 @@ A total never goes below zero. Equal points share a rank (1, 2, 2, 4); the bigge
 
 Without a CoinGecko key the app shows a sample season: the sample pets scored by the same rules from their made-up months, with no trainers.
 
+## The browser extension
+
+The extension (in [`extension/`](../extension), Manifest V3 for Chrome, Edge, Brave and Arc) shows pets on the sites people already use: X, DEX Screener, Birdeye, Solscan, pump.fun, CoinGecko and GeckoTerminal. It runs nowhere else, and each site can be switched off from its popup.
+
+**Finding tokens.** The content script reads the page's text and links:
+
+- **Mints:** any whole base58 word of 32 to 44 characters that decodes to 32 bytes. Programs and quote tokens (SOL, USDC, USDT) are skipped. Links to token pages on explorers and launchpads count too, so a shortened `Dez…263` link still gets its pet.
+- **$TICKERs:** cashtags like `$BONK`, but not prices (`$5`), money or chains (`$USD`, `$SOL`). A ticker becomes a pet only if exactly one mint is known for it. Sources are tried from the most to the least trusted, and the first that knows the symbol decides: your watchlist, a short list of long-standing tokens, pets already found on the page, then today's trending pools. If that source knows two mints, there is no badge: a wrong pet is worse than none.
+- **Token pages:** a pump.fun coin, a Birdeye or Solscan token, or a DEX Screener or GeckoTerminal pair puts the pet in the page's corner. A pair is turned into its base token with the pool endpoint.
+
+Editors (like X's compose box), form fields and code are never read. A badge only appears once a real pet comes back, so wallets and programs never get one.
+
+**Fetching pets.** Every request comes from the extension's service worker and goes to Petto's public endpoints only: `/api/pet/{mint}` (the same live JSON a collected pet's NFT points at), and `/api/cg` for pools and trending pools. No key is in the extension. The worker:
+
+- asks for each pet once, however many tabs and badges want it, and keeps it for 60 s (the edge cache's lifetime). Addresses that aren't pets are remembered for 30 minutes.
+- runs at most 3 requests at a time and gives up on any that takes over 8 s.
+- after a rate limit, pauses **every** request until `retry-after` has passed (30 s if missing, 5 minutes at most).
+- while paused or failing, shows the last pet it saw for up to 30 minutes, marked as the last check-up (dashed border). With nothing to show, a token page's corner says the pet is napping and tries again, after the rate limit or a minute later.
+
+Each page looks up at most 40 mints and shows at most 60 badges.
+
+**What is stored.** Only the popup's switches and your watchlist (up to 30 pets), in `chrome.storage.sync`. The extension keeps no history of the pages you visit, and sends nothing but the mints it finds.
+
+**Building it.** `pnpm ext:build` bundles it into `extension/dist` for _Load unpacked_. `pnpm ext:build --origin http://localhost:5173` points a build at `pnpm dev`.
+
 ## Endpoints used
 
 All app requests go through `/api/cg/*` (Vite proxy locally, [`api/cg.ts`](../api/cg.ts) on Vercel) so the API key stays on the server. The NFT and share endpoints call CoinGecko server-side through the same allow-list.
@@ -172,6 +197,9 @@ All app requests go through `/api/cg/*` (Vite proxy locally, [`api/cg.ts`](../ap
 | `/onchain/networks/solana/tokens/{address}` and `/info`       | NFT metadata and card     | edge 30 s    |
 | `/onchain/networks/solana/tokens/{address}` and `/info`       | Share page and share card | edge 30 s    |
 | `trending_pools`, `tokens/multi` and `pools/{pool}/ohlcv/day` | Season board              | edge 10 min  |
+| `/onchain/networks/solana/tokens/{address}` and `/info`       | Extension badges and card | 60 s         |
+| `/onchain/networks/solana/pools/{pool}`                       | Extension, pair pages     | 1 day        |
+| `/onchain/networks/solana/trending_pools`                     | Extension, $TICKERs       | 10 min       |
 
 Live data refreshes every 60 seconds while the tab is visible. Responses are also kept in `sessionStorage`, and the edge proxy shares them for the same lifetimes.
 
