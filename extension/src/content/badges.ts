@@ -44,7 +44,8 @@ export class Badges {
     if (this.hosts.size >= LIMITS.badges) return;
     const texts: Text[] = [];
     const walker = this.doc.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
-      acceptNode: (n) => (this.seen.has(n) || (n as Text).data.length < 3 || skipElement(n.parentElement) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT),
+      acceptNode: (n) =>
+        this.seen.has(n) || (n as Text).data.length < 3 || skipElement(n.parentElement) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT,
     });
     for (let n = walker.nextNode(); n; n = walker.nextNode()) texts.push(n as Text);
     for (const t of texts) {

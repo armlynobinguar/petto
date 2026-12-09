@@ -137,7 +137,8 @@ export class PetClient {
       }
     }
     if (res.kind === 'busy') return { status: 'busy', retryAt: this.pausedUntil };
-    if (res.kind === 'status') return res.status === 400 || res.status === 404 ? { status: 'none' } : { status: 'error', message: `Petto answered ${res.status}` };
+    if (res.kind === 'status')
+      return res.status === 400 || res.status === 404 ? { status: 'none' } : { status: 'error', message: `Petto answered ${res.status}` };
     return { status: 'error', message: res.message };
   }
 
@@ -205,7 +206,8 @@ export function trendingTokens(json: unknown): TrendingToken[] {
   for (const i of included) {
     const mint = i?.attributes?.address;
     const symbol = i?.attributes?.symbol;
-    if (i?.type === 'token' && isSolanaAddress(mint) && typeof symbol === 'string' && symbol) out.push({ symbol: symbol.replace(/^\$+/, '').toUpperCase(), mint });
+    if (i?.type === 'token' && isSolanaAddress(mint) && typeof symbol === 'string' && symbol)
+      out.push({ symbol: symbol.replace(/^\$+/, '').toUpperCase(), mint });
   }
   return out;
 }

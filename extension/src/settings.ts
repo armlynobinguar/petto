@@ -47,7 +47,8 @@ export function sanitize(raw: unknown): Settings {
   if (Array.isArray(r.watchlist)) {
     for (const w of r.watchlist) {
       const item = w as Partial<WatchItem> | null;
-      if (item && isSolanaAddress(item.mint)) out.watchlist = watch(out.watchlist, { mint: item.mint, symbol: text(item.symbol, 12), name: text(item.name, 40) });
+      if (item && isSolanaAddress(item.mint))
+        out.watchlist = watch(out.watchlist, { mint: item.mint, symbol: text(item.symbol, 12), name: text(item.name, 40) });
     }
   }
   return out;

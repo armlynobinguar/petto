@@ -8,7 +8,17 @@ const paths = (svg: string) => [...svg.matchAll(/<path [^>]*\/>/g)].map((m) => m
 
 describe('petDrawing', () => {
   it('draws the same paths as the NFT card, for every mood', () => {
-    const base = { address: 'DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263', symbol: 'BONK', name: 'Bonk', priceUsd: 1, change1h: 0, volume24h: 5e5, marketCapUsd: 1e8, buys24h: 300, sells24h: 200 };
+    const base = {
+      address: 'DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263',
+      symbol: 'BONK',
+      name: 'Bonk',
+      priceUsd: 1,
+      change1h: 0,
+      volume24h: 5e5,
+      marketCapUsd: 1e8,
+      buys24h: 300,
+      sells24h: 200,
+    };
     for (const t of [
       { ...base, change24h: 30, liquidityUsd: 2e6 },
       { ...base, change24h: 0, liquidityUsd: 0, volume24h: 0 },

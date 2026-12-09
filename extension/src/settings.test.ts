@@ -24,7 +24,11 @@ describe('settings', () => {
   });
 
   it('keeps what was stored and repairs the rest', () => {
-    const s = sanitize({ sites: { x: false, pumpfun: 'yes', evil: false }, badges: false, watchlist: [{ mint: BONK, symbol: 'BONK', name: 'Ember' }, { mint: 'nope' }, null] });
+    const s = sanitize({
+      sites: { x: false, pumpfun: 'yes', evil: false },
+      badges: false,
+      watchlist: [{ mint: BONK, symbol: 'BONK', name: 'Ember' }, { mint: 'nope' }, null],
+    });
     expect(s.sites.x).toBe(false);
     expect(s.sites.pumpfun).toBe(true);
     expect('evil' in s.sites).toBe(false);

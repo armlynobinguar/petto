@@ -6,9 +6,7 @@ import type { Overlay } from './overlay';
 import type { PagePets } from './pets';
 
 export type CornerState =
-  | { kind: 'hidden' }
-  | { kind: 'pet'; pet: PetSummary; stale: boolean }
-  | { kind: 'napping'; reason: 'busy' | 'error'; retryInMs: number };
+  { kind: 'hidden' } | { kind: 'pet'; pet: PetSummary; stale: boolean } | { kind: 'napping'; reason: 'busy' | 'error'; retryInMs: number };
 
 /** Retries after an outage, slower than after a rate limit. */
 export const ERROR_RETRY_MS = 60_000;

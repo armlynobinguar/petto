@@ -11,7 +11,19 @@ const POOL = '58oQChx4yWmvKdwLLZzBi4ChoCc2fqCUWBkwMihLYQo2';
 
 const petJson = (mint: string) =>
   buildMetadata(
-    makePet({ address: mint, symbol: 'BONK', name: 'Bonk', priceUsd: 1, change1h: 0, change24h: 3, volume24h: 5e5, liquidityUsd: 2e6, marketCapUsd: 1e8, buys24h: 300, sells24h: 200 }),
+    makePet({
+      address: mint,
+      symbol: 'BONK',
+      name: 'Bonk',
+      priceUsd: 1,
+      change1h: 0,
+      change24h: 3,
+      volume24h: 5e5,
+      liquidityUsd: 2e6,
+      marketCapUsd: 1e8,
+      buys24h: 300,
+      sells24h: 200,
+    }),
     ORIGIN,
   );
 
@@ -74,7 +86,9 @@ describe('PetClient.pet', () => {
 
   it('pauses every request after a rate limit, for as long as retry-after says', async () => {
     let limited = true;
-    const { client, calls, tick } = setup((url) => (limited ? json({ error: 'Rate limited' }, 503, { 'retry-after': '20' }) : json(petJson(url.split('/').pop()!))));
+    const { client, calls, tick } = setup((url) =>
+      limited ? json({ error: 'Rate limited' }, 503, { 'retry-after': '20' }) : json(petJson(url.split('/').pop()!)),
+    );
     expect(await client.pet(BONK)).toEqual({ status: 'busy', retryAt: 1_000_000 + 20_000 });
     // A different pet doesn't even try while paused.
     expect(await client.pet(WIF)).toMatchObject({ status: 'busy' });
@@ -139,7 +153,9 @@ describe('PetClient.pet', () => {
 
 describe('PetClient.poolMint', () => {
   it("finds a pool's base token through the CoinGecko proxy and caches it", async () => {
-    const { client, calls } = setup(() => json({ data: { id: `solana_${POOL}`, relationships: { base_token: { data: { id: `solana_${BONK}`, type: 'token' } } } } }));
+    const { client, calls } = setup(() =>
+      json({ data: { id: `solana_${POOL}`, relationships: { base_token: { data: { id: `solana_${BONK}`, type: 'token' } } } } }),
+    );
     expect(await client.poolMint(POOL)).toBe(BONK);
     expect(await client.poolMint(POOL)).toBe(BONK);
     expect(calls).toEqual([`${ORIGIN}/api/cg/onchain/networks/solana/pools/${POOL}`]);

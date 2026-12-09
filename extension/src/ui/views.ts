@@ -32,7 +32,14 @@ export function badgeView(p: PetSummary, stale = false): El {
   const label = `${titleOf(p)}, the ${ticker(p.symbol)} pet, is ${MOOD_LABEL[p.mood].toLowerCase()}. Open its card.`;
   return h(
     'button',
-    { type: 'button', class: `badge${stale ? ' stale' : ''}`, style: moodBg(p), 'aria-label': label, title: `${titleOf(p)} · ${MOOD_LABEL[p.mood]}`, 'data-mint': p.mint },
+    {
+      type: 'button',
+      class: `badge${stale ? ' stale' : ''}`,
+      style: moodBg(p),
+      'aria-label': label,
+      title: `${titleOf(p)} · ${MOOD_LABEL[p.mood]}`,
+      'data-mint': p.mint,
+    },
     petDrawing(p, 18),
     h('span', { class: 'badge-mood' }, MOOD_LABEL[p.mood]),
   );
@@ -75,7 +82,11 @@ export function cardView(p: PetSummary, { watched, stale }: CardOptions): El {
         'div',
         { class: 'actions' },
         h('a', { class: 'btn btn-primary', href: p.profileUrl, target: '_blank', rel: 'noopener noreferrer' }, 'OPEN PET'),
-        h('button', { type: 'button', class: `btn${watched ? ' on' : ''}`, 'data-action': 'watch', 'aria-pressed': watched ? 'true' : 'false' }, watched ? 'WATCHING' : 'WATCH'),
+        h(
+          'button',
+          { type: 'button', class: `btn${watched ? ' on' : ''}`, 'data-action': 'watch', 'aria-pressed': watched ? 'true' : 'false' },
+          watched ? 'WATCHING' : 'WATCH',
+        ),
       ),
       h('p', { class: 'foot' }, stale ? 'Petto is busy, so this is the last check-up. ' : '', 'Data by CoinGecko API'),
     ),
@@ -89,7 +100,13 @@ export function cornerView(p: PetSummary, stale = false): El {
     { class: 'corner' },
     h(
       'button',
-      { type: 'button', class: `corner-pet${stale ? ' stale' : ''}`, style: moodBg(p), 'data-action': 'open', 'aria-label': `${titleOf(p)} is ${MOOD_LABEL[p.mood].toLowerCase()}. Open its card.` },
+      {
+        type: 'button',
+        class: `corner-pet${stale ? ' stale' : ''}`,
+        style: moodBg(p),
+        'data-action': 'open',
+        'aria-label': `${titleOf(p)} is ${MOOD_LABEL[p.mood].toLowerCase()}. Open its card.`,
+      },
       petDrawing(p, 64),
       h('span', { class: 'chip' }, `${ticker(p.symbol)} · ${MOOD_LABEL[p.mood]}`),
     ),
@@ -99,7 +116,8 @@ export function cornerView(p: PetSummary, stale = false): El {
 
 /** Shown in the corner when a token page's pet can't be loaded right now. */
 export function nappingView(reason: 'busy' | 'error', retryInS?: number): El {
-  const text = reason === 'busy' ? `Petto is catching its breath. Trying again${retryInS ? ` in ${retryInS}s` : ' soon'}.` : "Couldn't reach Petto. Your pet is napping.";
+  const text =
+    reason === 'busy' ? `Petto is catching its breath. Trying again${retryInS ? ` in ${retryInS}s` : ' soon'}.` : "Couldn't reach Petto. Your pet is napping.";
   return h(
     'div',
     { class: 'corner' },

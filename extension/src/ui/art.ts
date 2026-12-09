@@ -21,7 +21,13 @@ export function petDrawing(pet: Drawable, size: number): El {
   const vb = art.viewBox;
   return h(
     'svg',
-    { xmlns: 'http://www.w3.org/2000/svg', width: Math.round((size * vb.w) / vb.h), height: size, viewBox: `${vb.x} ${vb.y} ${vb.w} ${vb.h}`, 'aria-hidden': 'true' },
+    {
+      xmlns: 'http://www.w3.org/2000/svg',
+      width: Math.round((size * vb.w) / vb.h),
+      height: size,
+      viewBox: `${vb.x} ${vb.y} ${vb.w} ${vb.h}`,
+      'aria-hidden': 'true',
+    },
     h('g', { opacity: art.opacity }, art.body.map(path)),
     art.accessory && h('g', { transform: `translate(0 ${art.accY})` }, path(art.accessory)),
     art.fx && path(art.fx),

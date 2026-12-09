@@ -67,7 +67,13 @@ export function summarize(json: unknown, origin: string): PetSummary {
   }
 
   const traitText = attrs.get('Traits');
-  const traits = typeof traitText === 'string' && traitText !== 'None' ? traitText.split(',').map((t) => t.trim()).filter(Boolean) : [];
+  const traits =
+    typeof traitText === 'string' && traitText !== 'None'
+      ? traitText
+          .split(',')
+          .map((t) => t.trim())
+          .filter(Boolean)
+      : [];
   const accessory = byName(ACCESSORIES, attrs.get('Accessory')) ?? null;
 
   const description = typeof meta.description === 'string' ? meta.description : '';
