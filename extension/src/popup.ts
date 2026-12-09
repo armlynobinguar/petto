@@ -1,13 +1,15 @@
 /**
- * The toolbar popup: the pets you watch, live, and a box to watch another.
+ * The toolbar popup: the pets you watch, live, a box to watch another, and
+ * switches for each site and for badges and the corner pet.
  */
 import { isSolanaAddress } from '../../src/nft/address';
 import { ORIGIN } from './config';
 import { ask } from './messages';
 import type { Lookup } from './pet/client';
 import { loadSettings, unwatch, updateSettings, watch, type Settings } from './settings';
+import { SITES, type SiteId } from './sites';
 import { toDom, type El } from './ui/h';
-import { emptyRow, watchRow } from './ui/popup-views';
+import { emptyRow, toggleRow, watchRow } from './ui/popup-views';
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 
@@ -68,11 +70,37 @@ async function removeMint(e: Event) {
   renderPets();
 }
 
+function renderToggles() {
+  render(
+    $('sites'),
+    SITES.map((s) => toggleRow(`site:${s.id}`, s.name, settings.sites[s.id])),
+  );
+  render($('features'), [
+    toggleRow('badges', 'Pets next to mints and $TICKERs', settings.badges),
+    toggleRow('cornerPet', "A pet in the corner of a token's page", settings.cornerPet),
+  ]);
+}
+
+/** Applies a switch. Open tabs pick it up straight away through storage. */
+async function toggle(e: Event) {
+  const input = e.target as HTMLInputElement;
+  const id = input.getAttribute('data-toggle');
+  if (!id) return;
+  const on = input.checked;
+  settings = await updateSettings((s) => {
+    if (id.startsWith('site:')) return { ...s, sites: { ...s.sites, [id.slice(5) as SiteId]: on } };
+    if (id === 'badges' || id === 'cornerPet') return { ...s, [id]: on };
+    return s;
+  });
+}
+
 async function main() {
   settings = await loadSettings();
   $<HTMLAnchorElement>('home').href = ORIGIN;
   $('add').addEventListener('submit', (e) => void addMint(e));
   $('pets').addEventListener('click', (e) => void removeMint(e));
+  for (const id of ['sites', 'features']) $(id).addEventListener('change', (e) => void toggle(e));
+  renderToggles();
   await refreshPets();
 }
 
