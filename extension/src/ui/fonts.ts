@@ -1,5 +1,3 @@
-import { BODY, DISPLAY } from './styles';
-
 /**
  * Loads Petto's two fonts from the extension itself, never from a font CDN,
  * so no third party learns which pages you visit. Fonts added to
@@ -22,5 +20,3 @@ export function loadFonts(doc: Document = document): void {
     });
   }
 }
-
-export { BODY, DISPLAY };
