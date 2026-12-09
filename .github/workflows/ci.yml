@@ -48,6 +48,9 @@ jobs:
           # CI never needs a real key; the app falls back to sample data.
           VITE_USE_MOCK: 'true'
 
+      - name: Build the browser extension
+        run: pnpm run ext:build
+
       - name: Check no secrets were committed
         run: |
           if git ls-files | grep -E '(^|/)\.env($|\.)' | grep -v '\.env\.example$'; then
@@ -59,4 +62,10 @@ jobs:
         with:
           name: dist
           path: dist
+          retention-days: 7
+
+      - uses: actions/upload-artifact@v5
+        with:
+          name: petto-extension
+          path: extension/dist
           retention-days: 7

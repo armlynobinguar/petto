@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Petto</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="top">
+      <img src="icons/48.png" width="36" height="36" alt="" />
+      <div>
+        <h1>PETTO</h1>
+        <p>Your token, alive.</p>
+      </div>
+    </header>
+
+    <section aria-labelledby="pets-title">
+      <h2 id="pets-title">MY PETS</h2>
+      <ul id="pets" class="pets" aria-live="polite"></ul>
+      <form id="add" class="add">
+        <label for="mint" class="sr">Token mint to watch</label>
+        <input id="mint" name="mint" placeholder="Paste a Solana token mint" autocomplete="off" spellcheck="false" />
+        <button type="submit" class="btn btn-primary">WATCH</button>
+      </form>
+      <p id="add-status" class="status" role="status"></p>
+    </section>
+
+    <section aria-labelledby="sites-title">
+      <h2 id="sites-title">WHERE PETS SHOW UP</h2>
+      <ul id="sites" class="toggles"></ul>
+      <ul id="features" class="toggles"></ul>
+    </section>
+
+    <footer>
+      <a id="home" href="https://playpetto.xyz" target="_blank" rel="noopener noreferrer">Open Petto</a>
+      <span>Data by CoinGecko API</span>
+    </footer>
+    <script src="popup.js"></script>
+  </body>
+</html>

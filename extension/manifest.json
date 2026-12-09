@@ -1,0 +1,47 @@
+{
+  "manifest_version": 3,
+  "name": "Petto",
+  "short_name": "Petto",
+  "description": "Your token, alive. See a Solana token's pet, its mood and its stats right on the sites you already use.",
+  "version": "0.0.0",
+  "icons": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "action": {
+    "default_title": "Petto",
+    "default_popup": "popup.html",
+    "default_icon": { "16": "icons/16.png", "32": "icons/32.png" }
+  },
+  "background": { "service_worker": "background.js" },
+  "permissions": ["storage"],
+  "host_permissions": ["https://playpetto.xyz/*"],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://x.com/*",
+        "https://twitter.com/*",
+        "https://dexscreener.com/*",
+        "https://birdeye.so/*",
+        "https://solscan.io/*",
+        "https://pump.fun/*",
+        "https://www.coingecko.com/*",
+        "https://www.geckoterminal.com/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["fonts/*.woff"],
+      "matches": [
+        "https://x.com/*",
+        "https://twitter.com/*",
+        "https://dexscreener.com/*",
+        "https://birdeye.so/*",
+        "https://solscan.io/*",
+        "https://pump.fun/*",
+        "https://www.coingecko.com/*",
+        "https://www.geckoterminal.com/*"
+      ]
+    }
+  ]
+}
