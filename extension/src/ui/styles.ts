@@ -1,7 +1,8 @@
 /**
  * "Sticker Brutal", the app's look, for the extension's shadow roots: thick
- * ink borders, hard offset shadows, yellow and mood colours. Shadow DOM keeps
- * the host page's CSS out and ours in.
+ * ink borders, hard offset shadows, yellow and mood colours. A thin white
+ * edge, like a cut-out sticker, keeps them readable on dark sites (X, DEX
+ * Screener, pump.fun). Shadow DOM keeps the host page's CSS out and ours in.
  */
 export const DISPLAY = "'Petto Display', 'Archivo Black', 'Arial Black', Impact, sans-serif";
 export const BODY = "'Petto Body', 'Space Grotesk', 'Segoe UI', system-ui, sans-serif";
@@ -12,16 +13,16 @@ export const CSS = `
 .badge {
   display: inline-flex; align-items: center; gap: 3px; vertical-align: middle;
   margin: 0 2px; padding: 1px 6px 1px 3px; height: 22px;
-  border: 2px solid #111; border-radius: 999px; box-shadow: 2px 2px 0 #111;
+  border: 2px solid #111; border-radius: 999px; box-shadow: 2px 2px 0 #111, 0 0 0 1.5px #fff;
   font: 700 10px/1 ${BODY}; letter-spacing: 0.02em; color: #111; cursor: pointer;
 }
-.badge:hover, .badge:focus-visible { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 #111; }
+.badge:hover, .badge:focus-visible { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 #111, 0 0 0 1.5px #fff; }
 .badge:focus-visible, .btn:focus-visible, .corner-pet:focus-visible, .close:focus-visible { outline: 3px solid #FF6B35; outline-offset: 2px; }
 .badge svg, .corner-pet svg { display: block; flex: none; }
 .stale { border-style: dashed; }
 
 .card {
-  width: 292px; background: #fff; color: #111; border: 3px solid #111; box-shadow: 6px 6px 0 #111;
+  width: 292px; background: #fff; color: #111; border: 3px solid #111; box-shadow: 6px 6px 0 #111, 0 0 0 2px #fff, 6px 6px 0 2px #fff;
   font: 500 13px/1.35 ${BODY}; text-align: left;
 }
 .stage { position: relative; display: flex; justify-content: center; padding: 10px 0 6px; border-bottom: 3px solid #111; }
@@ -55,10 +56,10 @@ export const CSS = `
 .corner { position: relative; display: flex; align-items: flex-end; }
 .corner-pet {
   display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 10px 6px;
-  border: 3px solid #111; box-shadow: 5px 5px 0 #111; color: #111; cursor: pointer; font: inherit;
+  border: 3px solid #111; box-shadow: 5px 5px 0 #111, 0 0 0 2px #fff, 5px 5px 0 2px #fff; color: #111; cursor: pointer; font: inherit;
 }
 .corner-pet .chip { position: static; }
-.corner-pet:hover { transform: translate(-1px, -1px); box-shadow: 6px 6px 0 #111; }
+.corner-pet:hover { transform: translate(-1px, -1px); box-shadow: 6px 6px 0 #111, 0 0 0 2px #fff, 6px 6px 0 2px #fff; }
 .napping { flex-direction: row; max-width: 300px; background: #fff; cursor: default; gap: 8px; font: 700 12px/1.3 ${BODY}; }
 .napping .btn { flex: none; }
 .close {
