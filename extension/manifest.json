@@ -32,7 +32,16 @@
   "web_accessible_resources": [
     {
       "resources": ["fonts/*.woff"],
-      "matches": ["https://x.com/*", "https://twitter.com/*", "https://dexscreener.com/*", "https://birdeye.so/*", "https://solscan.io/*", "https://pump.fun/*", "https://www.coingecko.com/*", "https://www.geckoterminal.com/*"]
+      "matches": [
+        "https://x.com/*",
+        "https://twitter.com/*",
+        "https://dexscreener.com/*",
+        "https://birdeye.so/*",
+        "https://solscan.io/*",
+        "https://pump.fun/*",
+        "https://www.coingecko.com/*",
+        "https://www.geckoterminal.com/*"
+      ]
     }
   ]
 }
