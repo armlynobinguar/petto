@@ -32,7 +32,7 @@ export function escapeHtml(s: string): string {
 
 /** Only these attribute names are ever written; anything else (on*, style from data) is dropped. */
 const SAFE_ATTR =
-  /^(class|id|role|title|href|target|rel|type|tabindex|part|style|width|height|viewBox|d|fill|stroke|stroke-width|stroke-linejoin|stroke-linecap|opacity|transform|x|y|xmlns|aria-[a-z]+|data-[a-z-]+)$/;
+  /^(class|checked|id|role|title|href|target|rel|type|tabindex|part|style|width|height|viewBox|d|fill|stroke|stroke-width|stroke-linejoin|stroke-linecap|opacity|transform|x|y|xmlns|aria-[a-z]+|data-[a-z-]+)$/;
 
 /** Links may only go to http(s) pages. */
 const safeHref = (v: string) => (/^https?:\/\//i.test(v) ? v : '#');
