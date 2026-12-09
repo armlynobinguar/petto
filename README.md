@@ -48,6 +48,10 @@ No charts to learn. Just check on your pet.
   <tr>
     <td colspan="2"><img src="docs/images/season.png" alt="The Season 1 leaderboards: trending Solana pets ranked by season points, with where each pet's points came from, the leading pet and how points work" /><p align="center"><b>Climb the season leaderboards</b></p></td>
   </tr>
+  <tr>
+    <td width="60%"><img src="docs/images/extension.png" alt="The Petto browser extension on an X timeline: a small pet badge after $BONK, the BONK mint, $JUP and $WIF, and Ember the BONK Puppo's card with its mood, today's numbers and five stats" /><p align="center"><b>Meet pets where you already scroll</b></p></td>
+    <td width="40%"><img src="docs/images/extension-popup.png" alt="The extension's popup: a watched pet with its live mood, a box to watch a mint, and a switch for each site" /><p align="center"><b>Your pets in the toolbar</b></p></td>
+  </tr>
 </table>
 
 ## How your pet feels
@@ -76,6 +80,7 @@ No charts to learn. Just check on your pet.
 - **Collect your pet.** Mint any pet as a Solana NFT (on devnet for now). Its art and stats keep changing as the token does, with no re-minting.
 - **Show it off.** Share any pet on X. The link shows a live card of your pet, its mood and its stats, as they are right now.
 - **Cheer and tip it from the post.** Every shared pet is a Blink: in wallets that support Blinks, the post itself gets buttons to cheer the pet, tip it SOL or collect it, on devnet for now.
+- **Meet pets where you already are.** With the browser extension, every Solana mint and $TICKER on X, DEX Screener, Birdeye, Solscan, pump.fun, CoinGecko and GeckoTerminal gets a tiny live pet. Hover it for its mood and stats, open a token's page and its pet waits in the corner, and keep a watchlist in the toolbar.
 - **Meet its fans.** Each pet's fan wall shows every cheer, tip and collect, checked on chain, and the pet can tell you who its biggest fan is.
 
 ## Who it's for
@@ -92,7 +97,7 @@ No charts to learn. Just check on your pet.
 - [x] A smarter pet chat (it remembers its last 30 days, answers about any day, explains its mood and shows where each answer came from)
 - [x] Tips and actions straight from social posts (every pet is a Blink on devnet: cheer it, tip it or collect it right from a post, and see your fans on its fan wall)
 - [x] Season leaderboards (a new season every month: pets ranked by good days, glow-up, milestones and fans; trainers ranked by what they gave; on the Season page, in the Arena, on every pet's profile and in its chat)
-- [ ] Browser extension that shows the pet on the sites you already use
+- [x] Browser extension that shows the pet on the sites you already use (Chrome and Edge: a live pet next to every mint and $TICKER on X, DEX Screener, Birdeye, Solscan, pump.fun, CoinGecko and GeckoTerminal, a pet in the corner of token pages, and your watchlist in the toolbar)
 - [ ] Mobile polish and onboarding
 
 ## For developers
@@ -102,6 +107,15 @@ pnpm install
 cp .env.example .env   # add a CoinGecko API key
 pnpm dev
 ```
+
+### Browser extension
+
+```bash
+pnpm ext:build                                  # talks to https://playpetto.xyz
+pnpm ext:build --origin http://localhost:5173   # or to your `pnpm dev`
+```
+
+Then open `chrome://extensions` (or `edge://extensions`), turn on **Developer mode**, choose **Load unpacked** and pick `extension/dist`. Open a coin on pump.fun or a post with `$BONK` on X to meet its pet. The extension holds no keys: it only calls Petto's public `/api/pet/{mint}` and `/api/cg` endpoints. How it finds tokens and fetches pets is in [docs/DATA.md](docs/DATA.md#the-browser-extension).
 
 ## Credits
 
