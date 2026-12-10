@@ -50,8 +50,10 @@ export function Card({
   dark,
   style,
   className,
+  id,
 }: {
   children: ReactNode;
+  id?: string;
   shadow?: 'sm' | 'lg' | boolean;
   dark?: boolean;
   style?: CSSProperties;
@@ -59,7 +61,7 @@ export function Card({
 }) {
   const cls = ['card', shadow === 'lg' ? 'card--shadow-lg' : shadow ? 'card--shadow' : '', dark ? 'card--dark' : '', className ?? ''].filter(Boolean).join(' ');
   return (
-    <div className={cls} style={style}>
+    <div id={id} className={cls} style={style}>
       {children}
     </div>
   );
