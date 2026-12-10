@@ -10,14 +10,14 @@ const ICONS: Record<string, React.ReactNode> = {
 };
 
 const TABS = [
-  { to: '/zoo', label: 'ZOO', icon: 'zoo' },
-  { to: '/adopt', label: 'ADOPT', icon: 'adopt' },
-  { to: '/arena', label: 'ARENA', icon: 'arena' },
-  { to: '/season', label: 'SEASON', icon: 'season' },
-  { to: '/graveyard', label: 'GHOSTS', icon: 'graveyard' },
+  { to: '/zoo', label: 'Zoo', icon: 'zoo' },
+  { to: '/adopt', label: 'Adopt', icon: 'adopt' },
+  { to: '/arena', label: 'Arena', icon: 'arena' },
+  { to: '/season', label: 'Season', icon: 'season' },
+  { to: '/graveyard', label: 'Ghosts', icon: 'graveyard' },
 ];
 
-/** Bottom navigation on phones, where a thumb can reach it. Hidden on wider screens. */
+/** A floating pill dock on phones, where a thumb can reach it, clear of the home indicator. Hidden on wider screens. */
 export function TabBar() {
   return (
     <nav aria-label="Main" className="tabbar">
@@ -25,14 +25,14 @@ export function TabBar() {
         <NavLink key={t.to} to={t.to} className={({ isActive }) => `tabbar__tab${isActive ? ' is-active' : ''}`}>
           <svg
             viewBox="0 0 24 24"
-            width="24"
-            height="24"
+            width="22"
+            height="22"
             aria-hidden="true"
             fill="none"
             stroke="currentColor"
             strokeWidth="2.5"
             strokeLinejoin="round"
-            strokeLinecap="square"
+            strokeLinecap="round"
           >
             {ICONS[t.icon]}
           </svg>

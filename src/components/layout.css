@@ -212,7 +212,7 @@
   font-weight: 700;
 }
 
-/* Phone navigation: a tab bar along the bottom, clear of the home indicator. */
+/* Phone navigation: a floating pill dock along the bottom, clear of the home indicator. */
 .tabbar {
   display: none;
 }
@@ -224,43 +224,48 @@
 
   .tabbar {
     position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
+    left: max(12px, env(safe-area-inset-left));
+    right: max(12px, env(safe-area-inset-right));
+    bottom: calc(12px + env(safe-area-inset-bottom));
     z-index: 20;
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 2px;
+    padding: 6px;
     background: var(--paper);
-    border-top: var(--border);
-    padding-bottom: env(safe-area-inset-bottom);
+    border: var(--border);
+    border-radius: var(--r-pill);
+    box-shadow: var(--shadow-2);
   }
 
   .tabbar__tab {
-    min-height: 58px;
+    min-height: 50px;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 3px;
+    gap: 2px;
+    border-radius: var(--r-pill);
     text-decoration: none;
     font: 10px var(--font-display);
-    letter-spacing: 0.02em;
     -webkit-tap-highlight-color: transparent;
   }
 
-  .tabbar__tab.is-active {
+  .tabbar__tab.is-active,
+  .tabbar__tab.is-active:hover {
     background: var(--ink);
     color: var(--yellow);
   }
 
-  .tabbar__tab.is-active:hover {
-    color: var(--yellow);
-  }
-
-  /* Keep the last of the page (and the footer) above the tab bar. */
+  /* Keep the last of the page (and the footer) above the dock. */
   .layout {
-    padding-bottom: calc(58px + env(safe-area-inset-bottom));
+    padding-bottom: calc(var(--dock-h) + env(safe-area-inset-bottom));
   }
+}
+
+:root {
+  /* The dock's height plus the gap under it, for anything that must clear it. */
+  --dock-h: 88px;
 }
 
 /* A single dismissible suggestion, bottom corner on desktops, above the tab bar on phones. */
@@ -288,7 +293,7 @@
     left: 12px;
     right: 12px;
     width: auto;
-    bottom: calc(58px + env(safe-area-inset-bottom) + 12px);
+    bottom: calc(var(--dock-h) + env(safe-area-inset-bottom));
   }
 }
 
