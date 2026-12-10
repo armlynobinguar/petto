@@ -144,14 +144,55 @@
   color: var(--paper);
 }
 
-.how .card {
+/* Three icon cards that fill the ink band, instead of a half-empty row of numbers. */
+.container.how__steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  padding-top: 28px;
+  padding-bottom: 28px;
+}
+
+.how__step {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
   color: var(--ink);
+}
+
+.how__icon {
+  flex: none;
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border: var(--border-2);
+  border-radius: 12px;
+}
+
+.species-card__stage {
+  height: 150px;
+  display: grid;
+  place-items: center;
+  border-bottom: var(--border-2);
 }
 
 .powered {
   background: var(--paper);
   border-top: var(--border);
   border-bottom: var(--border);
+}
+
+.powered__chip {
+  padding: 8px 16px;
+  font: 15px var(--font-display);
+  border-width: 3px;
+}
+
+@media (max-width: 860px) {
+  .container.how__steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 /* Page bands: vertical rhythm only, so .container keeps its phone side padding. */
@@ -175,7 +216,7 @@
 }
 
 .band__title {
-  font-size: clamp(38px, 9vw, 52px);
+  font: var(--fs-h1) / 1.05 var(--font-display);
 }
 
 @media (max-width: 640px) {

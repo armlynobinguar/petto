@@ -65,19 +65,38 @@ function MintField() {
   );
 }
 
+/** 24px line icons for the steps, in the dock's stroke style. */
+const ICON = {
+  link: 'M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1',
+  egg: 'M12 3c4 0 7 7 7 11a7 7 0 0 1-14 0c0-4 3-11 7-11z',
+  chat: 'M4 5h16v11H9l-5 4z',
+};
+
 const STEPS = [
-  { n: '01', title: 'CONNECT OR PASTE', body: 'Link your wallet, or paste any Solana token address.', bg: 'var(--paper)' },
-  { n: '02', title: 'WATCH IT HATCH', body: 'Each token hatches into one of six species, picked from the token itself.', bg: 'var(--mint)' },
-  { n: '03', title: 'KEEP IT ALIVE', body: 'Live market data drives its health, mood and growth. Feed it, battle it, show it off.', bg: 'var(--pink)' },
+  { icon: ICON.link, title: 'Connect or paste', body: 'Link your wallet, or paste any Solana token address.', bg: 'var(--paper)', ic: 'var(--yellow)' },
+  {
+    icon: ICON.egg,
+    title: 'Watch it hatch',
+    body: 'Each token hatches into one of six species, picked from the token itself.',
+    bg: 'var(--mint)',
+    ic: 'var(--paper)',
+  },
+  {
+    icon: ICON.chat,
+    title: 'Keep it alive',
+    body: 'Live market data drives its health, mood and growth. Chat with it, battle it, show it off.',
+    bg: 'var(--pink)',
+    ic: 'var(--paper)',
+  },
 ];
 
 const FEATURES = [
-  { title: 'MY BAG ZOO', body: 'Your whole wallet, hatched into a zoo you can check in seconds.', bg: 'var(--paper)' },
-  { title: 'MARKET WEATHER', body: 'Sun, rain or storm in every habitat, based on the whole Solana market.', bg: 'var(--sky)' },
-  { title: 'PET BATTLES', body: 'Challenge friends. The token that did better in 24h wins.', bg: 'var(--paper)' },
-  { title: 'TALK TO YOUR PET', body: 'Ask why it is sad. It explains its token in plain words.', bg: 'var(--mint)' },
-  { title: 'THE GRAVEYARD', body: 'Dead tokens become ghosts. Pay respects, learn the warning signs.', bg: 'var(--paper)' },
-  { title: 'BROWSER EXTENSION', body: 'Your pets in the toolbar, and a health check on every token page.', bg: 'var(--pink)' },
+  { title: 'My bag zoo', body: 'Your whole wallet, hatched into a zoo you can check in seconds.', bg: 'var(--paper)' },
+  { title: 'Market weather', body: 'Sun, rain or storm in every habitat, based on the whole Solana market.', bg: 'var(--sky)' },
+  { title: 'Pet battles', body: 'Challenge friends. The token that did better in 24h wins.', bg: 'var(--paper)' },
+  { title: 'Talk to your pet', body: 'Ask why it is sad. It explains its token in plain words, and shows the data it used.', bg: 'var(--mint)' },
+  { title: 'The graveyard', body: 'Dead tokens become ghosts. Pay respects, learn the warning signs.', bg: 'var(--paper)' },
+  { title: 'Browser extension', body: 'Your pets in the toolbar, and a health check on every token page.', bg: 'var(--pink)' },
 ];
 
 export function Landing() {
@@ -85,100 +104,118 @@ export function Landing() {
     <div className="landing">
       <section className="hero-band">
         <div className="container hero">
-        <div className="hero__copy">
-          <Sticker tilt={-2}>Built on Solana</Sticker>
-          <h1 className="hero__title">Your token, alive.</h1>
-          <p className="hero__lead">
-            Petto turns any Solana token into a pet. Volume feeds it, new holders cheer it up, and if liquidity drains, it gets sick. You see a token's health
-            at a glance.
-          </p>
-          <MintField />
-          <div className="row hero__more" style={{ gap: 12 }}>
-            <LinkButton to="/zoo">Hatch my wallet's zoo</LinkButton>
-            <InstallExtension compact />
+          <div className="hero__copy">
+            <Sticker tilt={-2}>Built on Solana</Sticker>
+            <h1 className="hero__title">Your token, alive.</h1>
+            <p className="hero__lead">
+              Petto turns any Solana token into a pet. Volume feeds it, new holders cheer it up, and if liquidity drains, it gets sick. You see a token's health
+              at a glance.
+            </p>
+            <MintField />
+            <div className="row hero__more" style={{ gap: 12 }}>
+              <LinkButton to="/zoo">Hatch my wallet's zoo</LinkButton>
+              <InstallExtension compact />
+            </div>
+            <InstallExtension linksOnly />
           </div>
-          <InstallExtension linksOnly />
-        </div>
-        <div className="hero__art stage" role="img" aria-label="Three Petto pets on a shelf: a hungry Kitto, a thriving Puppo and a happy Froggo">
-          <span className="hero__tag">
-            <Sticker tilt={-3}>Three tokens, three moods</Sticker>
-          </span>
-          <div className="hero__ground" aria-hidden="true" />
-          <div className="hero__shelf" aria-hidden="true">
-            {SHELF.map((p) => (
-              <figure key={p.species} className={p.mood === 'thriving' ? 'hero__pet hero__pet--mid' : 'hero__pet'}>
-                <PetSvg species={p.species} mood={p.mood} accessory={p.accessory} size={p.size} className={p.mood === 'thriving' ? 'anim-bob' : undefined} />
-                <MoodBadge mood={p.mood} filled />
-              </figure>
-            ))}
+          <div className="hero__art stage" role="img" aria-label="Three Petto pets on a shelf: a hungry Kitto, a thriving Puppo and a happy Froggo">
+            <span className="hero__tag">
+              <Sticker tilt={-3}>Three tokens, three moods</Sticker>
+            </span>
+            <div className="hero__ground" aria-hidden="true" />
+            <div className="hero__shelf" aria-hidden="true">
+              {SHELF.map((p) => (
+                <figure key={p.species} className={p.mood === 'thriving' ? 'hero__pet hero__pet--mid' : 'hero__pet'}>
+                  <PetSvg species={p.species} mood={p.mood} accessory={p.accessory} size={p.size} className={p.mood === 'thriving' ? 'anim-bob' : undefined} />
+                  <MoodBadge mood={p.mood} filled />
+                </figure>
+              ))}
+            </div>
           </div>
-        </div>
         </div>
       </section>
 
       <section id="how" className="how">
-        <div className="container stack band" style={{ gap: 28 }}>
-          <h2 className="band__title" style={{ color: 'var(--yellow)' }}>
-            HOW IT WORKS
-          </h2>
-          <div className="grid-auto" style={{ ['--min' as string]: '260px', ['--gap' as string]: '20px' }}>
-            {STEPS.map((s) => (
-              <div key={s.n} className="card" style={{ background: s.bg, borderColor: 'var(--paper)' }}>
-                <div className="display" style={{ fontSize: 48 }}>
-                  {s.n}
-                </div>
-                <h3 style={{ fontSize: 22, margin: '10px 0' }}>{s.title}</h3>
-                <p style={{ lineHeight: 1.5 }}>{s.body}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section id="species" className="container stack band" style={{ gap: 28 }}>
-        <h2 className="band__title">MEET THE PETTOS</h2>
-        <div className="grid-auto grid-auto--pair" style={{ ['--min' as string]: '180px' }}>
-          {SPECIES_LIST.map((s) => (
-            <div key={s.id} className="card card--shadow stack" style={{ gap: 8 }}>
-              <div className="stage" style={{ height: 170, background: s.stage }}>
-                <PetSvg species={s.id} mood="happy" size={120} />
-              </div>
-              <h3 style={{ fontSize: 20 }}>{s.name.toUpperCase()}</h3>
-              <span className="muted" style={{ fontWeight: 700 }}>
-                {s.rarity} · {s.hatchesFrom}
+        <div className="container how__steps">
+          <h2 className="sr-only">How it works</h2>
+          {STEPS.map((st) => (
+            <div key={st.title} className="card how__step" style={{ background: st.bg }}>
+              <span className="how__icon" style={{ background: st.ic }} aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  width="24"
+                  height="24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.2"
+                  strokeLinejoin="round"
+                  strokeLinecap="round"
+                >
+                  <path d={st.icon} />
+                </svg>
               </span>
+              <div className="stack" style={{ gap: 4 }}>
+                <h3 className="t-h3">{st.title}</h3>
+                <p style={{ fontSize: 15 }}>{st.body}</p>
+              </div>
             </div>
           ))}
         </div>
       </section>
 
-      <section className="container stack band band--flush-top" style={{ gap: 28 }}>
-        <h2 className="band__title">MORE THAN A PET</h2>
-        <div className="grid-auto" style={{ ['--min' as string]: '260px' }}>
+      <section id="species" className="container stack band" style={{ gap: 24 }}>
+        <div className="section-title">
+          <h2 className="band__title">Meet the pettos</h2>
+          <span className="muted" style={{ fontWeight: 700 }}>
+            Six species, picked from the token itself
+          </span>
+        </div>
+        <div className="grid-auto grid-auto--pair" style={{ ['--min' as string]: '180px', ['--gap' as string]: '14px' }}>
+          {SPECIES_LIST.map((s) => (
+            <div key={s.id} className="card card--flat stack species-card" style={{ gap: 6, padding: 0, overflow: 'hidden' }}>
+              <div className="species-card__stage" style={{ background: s.stage }}>
+                <PetSvg species={s.id} mood="happy" size={104} />
+              </div>
+              <div className="stack" style={{ gap: 4, padding: '8px 12px 12px' }}>
+                <h3 className="t-h3">{s.name}</h3>
+                <span className="label" style={{ color: 'var(--ink-2)' }}>
+                  {s.rarity} · {s.hatchesFrom}
+                </span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="container stack band band--flush-top" style={{ gap: 24 }}>
+        <h2 className="band__title">More than a pet</h2>
+        <div className="grid-auto" style={{ ['--min' as string]: '260px', ['--gap' as string]: '14px' }}>
           {FEATURES.map((f) => (
-            <div key={f.title} className="card" style={{ background: f.bg }}>
-              <h3 style={{ fontSize: 22, marginBottom: 8 }}>{f.title}</h3>
-              <p style={{ lineHeight: 1.5 }}>{f.body}</p>
+            <div key={f.title} className="card card--shadow" style={{ background: f.bg }}>
+              <h3 className="t-h3" style={{ marginBottom: 6 }}>
+                {f.title}
+              </h3>
+              <p>{f.body}</p>
             </div>
           ))}
         </div>
       </section>
 
       <section className="powered">
-        <div className="container row band band--short" style={{ justifyContent: 'space-between', gap: 24 }}>
-          <h2 style={{ fontSize: 34 }}>POWERED BY</h2>
-          <div className="row" style={{ gap: 14 }}>
-            <span className="card display">SOLANA</span>
-            <span className="card display">COINGECKO API</span>
+        <div className="container row band band--short" style={{ justifyContent: 'space-between', gap: 20 }}>
+          <h2 className="t-h2">Powered by</h2>
+          <div className="row" style={{ gap: 10 }}>
+            <span className="chip powered__chip">Solana</span>
+            <span className="chip powered__chip">CoinGecko API</span>
           </div>
           <p style={{ maxWidth: 420 }}>Live onchain market data from CoinGecko API. Pets, Blinks and tips on Solana.</p>
         </div>
       </section>
 
-      <section className="container stack band band--tall" style={{ alignItems: 'center', gap: 24, textAlign: 'center' }}>
-        <h2 style={{ fontSize: 'clamp(44px, 6vw, 80px)' }}>YOUR BAGS ARE LONELY.</h2>
+      <section className="container stack band band--tall" style={{ alignItems: 'center', gap: 22, textAlign: 'center' }}>
+        <h2 className="t-display">Your bags are lonely.</h2>
         <LinkButton to="/zoo" variant="primary" size="lg">
-          HATCH YOUR ZOO
+          Hatch your zoo
         </LinkButton>
       </section>
     </div>
