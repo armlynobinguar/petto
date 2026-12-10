@@ -21,10 +21,39 @@
   --font-display: 'Archivo Black', system-ui, sans-serif;
   --font-body: 'Space Grotesk', system-ui, sans-serif;
 
+  /* Revamp: a warm app surface, so yellow is saved for brand moments, and a softer second ink. */
+  --sun: #fff6c4;
+  --ink-2: #3d3a33;
+  --up: #0a7a45;
+  --down: #b3261e;
+
   --border: 3px solid var(--ink);
-  --shadow-sm: 3px 3px 0 var(--ink);
-  --shadow: 5px 5px 0 var(--ink);
-  --shadow-lg: 8px 8px 0 var(--ink);
+  --border-2: 2px solid var(--ink);
+
+  /* Die-cut corners: chips and inputs, cards and buttons, stages. Badges and the dock are pills. */
+  --r-1: 8px;
+  --r-2: 14px;
+  --r-3: 22px;
+  --r-pill: 999px;
+
+  /* Three hard shadows, never blurred: small controls, cards, one hero object per screen. */
+  --shadow-1: 2px 2px 0 var(--ink);
+  --shadow-2: 4px 4px 0 var(--ink);
+  --shadow-3: 8px 8px 0 var(--ink);
+  /* Older names, kept so nothing that still uses them breaks. */
+  --shadow-sm: var(--shadow-1);
+  --shadow: var(--shadow-2);
+  --shadow-lg: var(--shadow-3);
+
+  /* Seven type steps. Archivo Black for display, headings and buttons; Space Grotesk for the rest. */
+  --fs-display: clamp(44px, 7vw, 80px);
+  --fs-h1: clamp(34px, 5vw, 44px);
+  --fs-h2: 28px;
+  --fs-h3: 19px;
+  --fs-body: 16px;
+  --fs-num: 15px;
+  --fs-label: 13px;
+
   --max: 1360px;
 }
 
