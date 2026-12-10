@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { MOOD_STAGE, type Mood } from './species';
-import { changeTone, MOOD_NAME, MOOD_ORDER, MOOD_TONE, MOOD_TONE_HEX, moodCountLabel, moodCounts } from './tone';
+import { changeTone, sentenceCase, MOOD_NAME, MOOD_ORDER, MOOD_TONE, MOOD_TONE_HEX, moodCountLabel, moodCounts } from './tone';
 
 const MOODS = Object.keys(MOOD_STAGE) as Mood[];
 
@@ -62,5 +62,17 @@ describe('changeTone', () => {
     [Number.NaN, 'flat'],
   ] as const)('%s is %s', (pct, tone) => {
     expect(changeTone(pct)).toBe(tone);
+  });
+});
+
+describe('sentenceCase', () => {
+  it.each([
+    ['BEST DAY', 'Best day'],
+    ['DEC 6', 'Dec 6'],
+    ['TODAY', 'Today'],
+    ['day 1', 'Day 1'],
+    ['', ''],
+  ])('%s → %s', (input, out) => {
+    expect(sentenceCase(input)).toBe(out);
   });
 });

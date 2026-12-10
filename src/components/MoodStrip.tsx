@@ -1,6 +1,7 @@
 import { fmtPct, fmtUsd } from '../pet/engine';
 import { dayLabel, type PetHistory } from '../pet/history';
-import { MOOD_LABEL, MOOD_STAGE } from '../pet/species';
+import { MOOD_LABEL } from '../pet/species';
+import { MOOD_TONE } from '../pet/tone';
 
 /**
  * The pet's month at a glance: one square per day, coloured by that day's mood, with the day's
@@ -17,13 +18,13 @@ export function MoodStrip({ history }: { history: PetHistory }) {
     <figure className="stack" style={{ gap: 6, margin: 0 }}>
       <ol
         aria-label={`Mood over the last ${history.days.length} days: ${summary}`}
-        style={{ display: 'grid', gridTemplateColumns: `repeat(${history.days.length}, minmax(0, 1fr))`, gap: 3, listStyle: 'none', margin: 0, padding: 0 }}
+        style={{ display: 'grid', gridTemplateColumns: `repeat(${history.days.length}, minmax(0, 1fr))`, gap: 2, listStyle: 'none', margin: 0, padding: 0 }}
       >
         {history.days.map((d) => (
           <li
             key={d.t}
             title={`${dayLabel(d.t)}: ${MOOD_LABEL[d.mood]}, ${fmtPct(d.changePct)}, ${fmtUsd(d.volume)} traded`}
-            style={{ height: 22, background: MOOD_STAGE[d.mood], border: '2px solid var(--ink)' }}
+            style={{ height: 22, background: MOOD_TONE[d.mood], border: '1.5px solid var(--ink)', borderRadius: 3 }}
           >
             <span className="sr-only">
               {dayLabel(d.t)}: {MOOD_LABEL[d.mood].toLowerCase()}, {fmtPct(d.changePct)}

@@ -15,7 +15,7 @@ import { Sparkline } from '../components/Sparkline';
 import { diaryEntries } from '../pet/diary';
 import { fmtNum, fmtPct, fmtUsd, shortAddr, type TokenMarket } from '../pet/engine';
 import { ACCESSORIES, SPECIES } from '../pet/species';
-import { MOOD_TONE } from '../pet/tone';
+import { MOOD_TONE, sentenceCase } from '../pet/tone';
 import { vitals } from '../pet/vitals';
 import { findPet } from '../season/board';
 import { useSeason } from '../season/useSeason';
@@ -167,10 +167,10 @@ export function PetProfile() {
                 {diaryEntries(p, history.data ?? null).map((d, i) => (
                   <li key={i} className="diary__row">
                     <span className="diary__when" style={{ background: d.bg }}>
-                      {d.when}
+                      {sentenceCase(d.when)}
                     </span>
                     <span>
-                      <b>{d.tag}</b> “{d.text}”
+                      <b>{sentenceCase(d.tag)}</b> “{d.text}”
                     </span>
                   </li>
                 ))}

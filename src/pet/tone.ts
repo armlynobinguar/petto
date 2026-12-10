@@ -51,3 +51,9 @@ export function changeTone(pct: number | null | undefined): 'up' | 'down' | 'fla
   if (pct == null || !Number.isFinite(pct) || Math.abs(pct) < 0.05) return 'flat';
   return pct > 0 ? 'up' : 'down';
 }
+
+/** "BEST DAY" → "Best day", "DEC 6" → "Dec 6": older all-caps labels in the calmer sentence case. */
+export function sentenceCase(s: string): string {
+  const lower = s.toLowerCase();
+  return lower.charAt(0).toUpperCase() + lower.slice(1);
+}
