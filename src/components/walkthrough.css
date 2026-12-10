@@ -1,0 +1,86 @@
+.walkthrough {
+  width: min(460px, 94vw);
+}
+
+.walkthrough__stage {
+  position: relative;
+  height: 210px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: var(--border);
+}
+
+.walkthrough__close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  min-width: 44px;
+}
+
+.walkthrough__body {
+  gap: 14px;
+  padding: 20px 22px 22px;
+}
+
+.walkthrough__title {
+  font-size: clamp(28px, 7vw, 34px);
+}
+
+.walkthrough__nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.walkthrough__dots {
+  display: flex;
+  gap: 4px;
+}
+
+/* 12px dots inside 32px tap targets. */
+.walkthrough__dot {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  position: relative;
+}
+
+.walkthrough__dot::after {
+  content: '';
+  position: absolute;
+  inset: 10px;
+  border: 2px solid var(--ink);
+  background: var(--paper);
+}
+
+.walkthrough__dot.is-active::after {
+  background: var(--ink);
+}
+
+.walkthrough__skip {
+  align-self: center;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  background: none;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+  color: var(--ink);
+}
+
+@media (max-width: 640px) {
+  .walkthrough {
+    width: 100vw;
+  }
+
+  .walkthrough__stage {
+    height: 180px;
+  }
+}

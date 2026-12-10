@@ -1,6 +1,11 @@
 import { NavLink, Outlet, Link, useLocation } from 'react-router-dom';
 import { ErrorBoundary } from './ErrorBoundary';
 import { ConnectButton } from '../wallet/ConnectButton';
+import { useTour } from '../onboard/useTour';
+import { Walkthrough } from './Walkthrough';
+import { TabBar } from './TabBar';
+import { Nudge } from './Nudge';
+import { OfflineBar } from './OfflineBar';
 import './layout.css';
 
 const NAV = [
@@ -13,6 +18,7 @@ const NAV = [
 
 export function Layout() {
   const { pathname } = useLocation();
+  const tour = useTour(pathname);
   return (
     <div className="layout">
       <a href="#main" className="skip-link">
@@ -33,6 +39,7 @@ export function Layout() {
           <ConnectButton size="sm" />
         </div>
       </header>
+      <OfflineBar />
       <main id="main">
         <ErrorBoundary resetKey={pathname}>
           <Outlet />
@@ -52,6 +59,9 @@ export function Layout() {
           </span>
         </div>
       </footer>
+      <TabBar />
+      <Nudge pathname={pathname} touring={tour.open} />
+      {tour.open && <Walkthrough onClose={tour.close} />}
     </div>
   );
 }

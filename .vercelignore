@@ -4,4 +4,7 @@
 !.env.example
 node_modules
 dist
-extension
+# The browser extension is built separately, but the web app reuses its
+# token-link rules (src/onboard/shared.ts imports extension/src) and tsc checks
+# the extension too, so upload its source and skip only its build output.
+extension/dist

@@ -169,3 +169,61 @@
 .section-title h2 {
   font-size: clamp(26px, 3.2vw, 36px);
 }
+
+/* Dialogs: a centred card on wide screens, a bottom sheet within thumb reach on phones. */
+.sheet {
+  border: var(--border);
+  box-shadow: var(--shadow-lg);
+  padding: 0;
+  width: min(620px, 94vw);
+  max-height: 92vh;
+  background: var(--yellow);
+  color: var(--ink);
+}
+
+.sheet--narrow {
+  width: min(440px, 92vw);
+}
+
+.sheet::backdrop {
+  background: rgb(17 17 17 / 55%);
+}
+
+@media (max-width: 640px) {
+  .sheet,
+  .sheet--narrow {
+    width: 100vw;
+    max-width: 100vw;
+    margin: auto 0 0;
+    border-width: 3px 0 0;
+    box-shadow: none;
+    max-height: 90dvh;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .sheet[open] {
+    animation: sheet-up 220ms ease-out;
+  }
+}
+
+@keyframes sheet-up {
+  from {
+    transform: translateY(40px);
+    opacity: 0.4;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet[open] {
+    animation: none;
+  }
+}
+
+.install-steps {
+  margin: 0;
+  padding: 12px 12px 12px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  line-height: 1.45;
+}

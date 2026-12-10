@@ -95,12 +95,7 @@ export function ShareSheet({ pet, sample, onClose }: { pet: Pet; sample: boolean
   }
 
   return (
-    <dialog
-      ref={dialog}
-      onClose={onClose}
-      aria-label={`Share ${petTitle(pet)}`}
-      style={{ border: 'var(--border)', boxShadow: 'var(--shadow-lg)', padding: 0, width: 'min(620px, 94vw)', background: 'var(--yellow)' }}
-    >
+    <dialog ref={dialog} onClose={onClose} aria-label={`Share ${petTitle(pet)}`} className="sheet">
       <div className="stack" style={{ gap: 14, padding: 22 }}>
         <div className="row" style={{ justifyContent: 'space-between' }}>
           <h2 style={{ fontSize: 26 }}>SHARE {pet.name.toUpperCase()}</h2>

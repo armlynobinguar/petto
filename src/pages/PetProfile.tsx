@@ -17,6 +17,7 @@ import { fmtNum, fmtPct, fmtUsd, shortAddr, type TokenMarket } from '../pet/engi
 import { ACCESSORIES, MOOD_LABEL, MOOD_STAGE, SPECIES } from '../pet/species';
 import { findPet } from '../season/board';
 import { useSeason } from '../season/useSeason';
+import './profile.css';
 
 function PriceCard({ token, sample }: { token: TokenMarket; sample: boolean }) {
   const candles = useCandles(sample ? { ...token, poolAddress: undefined } : token);
@@ -106,8 +107,8 @@ export function PetProfile() {
     <div className="container page">
       {pet.demo && <DemoBanner>Showing a sample pet. Add a CoinGecko key to load this token live.</DemoBanner>}
       <div className="split">
-        <section className="split__side" style={{ flexBasis: 380 }}>
-          <Card dark style={{ boxShadow: '8px 8px 0 var(--orange)' }} className="stack">
+        <section className="split__side profile__side" style={{ flexBasis: 380 }}>
+          <Card dark style={{ boxShadow: '8px 8px 0 var(--orange)' }} className="stack profile__passport">
             <div className="row" style={{ justifyContent: 'space-between' }}>
               <span className="display" style={{ color: 'var(--yellow)', fontSize: 20 }}>
                 PET PASSPORT
@@ -126,7 +127,7 @@ export function PetProfile() {
               ))}
             </dl>
           </Card>
-          <Card className="stack" style={{ gap: 10 }}>
+          <Card className="stack profile__stats" style={{ gap: 10 }}>
             <span className="display" style={{ fontSize: 18 }}>
               VITAL STATS
             </span>
@@ -135,13 +136,19 @@ export function PetProfile() {
             ))}
             <span className="muted">Data by CoinGecko API</span>
           </Card>
-          <PriceCard token={t} sample={pet.demo} />
-          <SeasonCard history={history.data ?? null} fans={fans.wall} entry={season.demo ? null : findPet(season.data, t.address)} sample={pet.demo} />
-          <CollectPet pet={p} sample={pet.demo} />
+          <div className="profile__price">
+            <PriceCard token={t} sample={pet.demo} />
+          </div>
+          <div className="profile__season">
+            <SeasonCard history={history.data ?? null} fans={fans.wall} entry={season.demo ? null : findPet(season.data, t.address)} sample={pet.demo} />
+          </div>
+          <div className="profile__collect">
+            <CollectPet pet={p} sample={pet.demo} />
+          </div>
         </section>
 
-        <section className="split__main">
-          <div className="stack" style={{ gap: 10 }}>
+        <section className="split__main profile__main">
+          <div className="stack profile__head" style={{ gap: 10 }}>
             <div className="row" style={{ gap: 10 }}>
               <Sticker tilt={-2}>{sp.rarity.toUpperCase()}</Sticker>
               <Chip bg={MOOD_STAGE[p.mood]}>{MOOD_LABEL[p.mood]}</Chip>
@@ -155,11 +162,11 @@ export function PetProfile() {
             </p>
           </div>
 
-          <div id="fans">
+          <div id="fans" className="profile__fans">
             <FanWall pet={p} sample={pet.demo} fans={fans} />
           </div>
 
-          <div className="stack" style={{ gap: 10 }}>
+          <div className="stack profile__diary" style={{ gap: 10 }}>
             <h2 style={{ fontSize: 24 }}>DIARY</h2>
             {history.data && <MoodStrip history={history.data} />}
             {diaryEntries(p, history.data ?? null).map((d, i) => (
@@ -181,7 +188,7 @@ export function PetProfile() {
             ))}
           </div>
 
-          <div className="stack" style={{ gap: 10 }}>
+          <div className="stack profile__traits" style={{ gap: 10 }}>
             <h2 style={{ fontSize: 24 }}>TRAITS & ACCESSORIES</h2>
             <div className="row" style={{ gap: 8 }}>
               {p.traits.length ? (
@@ -201,14 +208,16 @@ export function PetProfile() {
             </div>
           </div>
 
-          <PetChat
-            key={t.address}
-            pet={p}
-            history={history.data ?? null}
-            solChange24h={sol.data ?? null}
-            fans={fans.wall}
-            seasonEntry={season.demo ? null : findPet(season.data, t.address)}
-          />
+          <div className="profile__chat">
+            <PetChat
+              key={t.address}
+              pet={p}
+              history={history.data ?? null}
+              solChange24h={sol.data ?? null}
+              fans={fans.wall}
+              seasonEntry={season.demo ? null : findPet(season.data, t.address)}
+            />
+          </div>
         </section>
       </div>
       {sharing && <ShareSheet pet={p} sample={pet.demo} onClose={closeShare} />}

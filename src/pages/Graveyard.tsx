@@ -25,7 +25,7 @@ export function Graveyard() {
             </Button>
           ))}
         </div>
-        <div className="grid-auto" style={{ ['--min' as string]: '220px' }}>
+        <div className="grid-auto grid-auto--pair" style={{ ['--min' as string]: '220px' }}>
           {graves.map((g) => {
             const n = g.respects + (respects[g.pet] ?? 0);
             return (

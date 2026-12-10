@@ -30,7 +30,7 @@ export function CollectedPets() {
       </div>
 
       {collected.loading || (count > 0 && live.loading) ? (
-        <div className="grid-auto" style={{ ['--min' as string]: '190px' }} role="status" aria-label="Loading collected pets">
+        <div className="grid-auto grid-auto--pair" style={{ ['--min' as string]: '190px' }} role="status" aria-label="Loading collected pets">
           {Array.from({ length: Math.max(count, 2) }).map((_, i) => (
             <div key={i} className="skeleton" style={{ height: 230 }} />
           ))}
@@ -47,7 +47,7 @@ export function CollectedPets() {
           <span>No collected pets yet. Open any pet and press “Collect on devnet” to mint it as a live NFT.</span>
         </Card>
       ) : (
-        <div className="grid-auto" style={{ ['--min' as string]: '190px' }}>
+        <div className="grid-auto grid-auto--pair" style={{ ['--min' as string]: '190px' }}>
           {collected.pets!.map((c) => {
             const pet = byMint.get(c.mint);
             return (

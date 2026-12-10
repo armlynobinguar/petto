@@ -88,6 +88,19 @@ input {
   }
 }
 
+/* Landscape phones with a notch: keep content out from under it. */
+.container {
+  padding-left: max(32px, env(safe-area-inset-left));
+  padding-right: max(32px, env(safe-area-inset-right));
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding-left: max(16px, env(safe-area-inset-left));
+    padding-right: max(16px, env(safe-area-inset-right));
+  }
+}
+
 .display {
   font-family: var(--font-display);
 }
@@ -183,4 +196,38 @@ input {
   .skeleton {
     animation: none;
   }
+}
+
+/* Small cards two to a row on phones, instead of one tall card per screen. */
+@media (max-width: 640px) {
+  .grid-auto--pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    --gap: 12px;
+  }
+}
+
+/* Touch: no double-tap zoom delay on controls, no grey flash on tap. */
+a,
+button,
+input,
+label,
+summary {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* iOS zooms into any input under 16px when it's focused. */
+@media (max-width: 640px) {
+  input,
+  select,
+  textarea,
+  .input {
+    font-size: 16px !important;
+  }
+}
+
+/* Long addresses and token names must never push the page sideways. */
+html,
+body {
+  overflow-x: clip;
 }

@@ -5,6 +5,7 @@ import type { Pet } from '../pet/engine';
 import type { PetHistory } from '../pet/history';
 import type { PetEntry } from '../season/board';
 import { Button } from './ui';
+import './chat.css';
 
 interface Msg {
   from: 'you' | 'pet';
@@ -101,7 +102,7 @@ export function PetChat({
           {remembers ? `REMEMBERS ${history.days.length} DAYS` : 'ANSWERS FROM LIVE DATA'}
         </span>
       </div>
-      <div ref={log} className="stack" style={{ gap: 10, maxHeight: 360, overflowY: 'auto' }} aria-live="polite">
+      <div ref={log} className="stack chat-log" style={{ gap: 10, maxHeight: 360, overflowY: 'auto' }} aria-live="polite">
         {state.msgs.map((m, i) => (
           <div key={i} className="stack" style={{ gap: 4, alignSelf: m.from === 'you' ? 'flex-end' : 'flex-start', maxWidth: '82%' }}>
             <div
@@ -128,7 +129,7 @@ export function PetChat({
           </div>
         )}
       </div>
-      <div className="row" style={{ gap: 8 }}>
+      <div className="row chat-suggestions" style={{ gap: 8 }}>
         {state.suggestions.map((s) => (
           <Button key={s} size="sm" onClick={() => ask(s)} disabled={thinking} style={{ fontFamily: 'var(--font-body)', fontWeight: 700 }}>
             {s}
@@ -146,6 +147,7 @@ export function PetChat({
           value={draft}
           onChange={(e) => setDraft(e.target.value)}
           autoComplete="off"
+          enterKeyHint="send"
         />
         <Button type="submit" variant="primary" disabled={thinking}>
           SEND

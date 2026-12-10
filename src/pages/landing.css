@@ -3,6 +3,10 @@
   flex-wrap: wrap;
   gap: 48px;
   align-items: center;
+}
+
+/* Doubled class: page CSS loads before global.css, whose .container would reset this padding. */
+.container.hero {
   padding-top: 64px;
   padding-bottom: 64px;
 }
@@ -77,4 +81,88 @@
   background: var(--paper);
   border-top: var(--border);
   border-bottom: var(--border);
+}
+
+/* Page bands: vertical rhythm only, so .container keeps its phone side padding. */
+.container.band {
+  padding-top: 64px;
+  padding-bottom: 64px;
+}
+
+.container.band--flush-top {
+  padding-top: 0;
+}
+
+.container.band--short {
+  padding-top: 40px;
+  padding-bottom: 40px;
+}
+
+.container.band--tall {
+  padding-top: 80px;
+  padding-bottom: 80px;
+}
+
+.band__title {
+  font-size: clamp(38px, 9vw, 52px);
+}
+
+@media (max-width: 640px) {
+  .container.band {
+    padding-top: 40px;
+    padding-bottom: 40px;
+  }
+
+  .container.band--flush-top {
+    padding-top: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero {
+    gap: 32px;
+  }
+
+  .container.hero {
+    padding-top: 28px;
+    padding-bottom: 40px;
+  }
+
+  .hero__title {
+    letter-spacing: -2px;
+  }
+
+  .hero__lead {
+    font-size: 17px;
+  }
+
+  /* Shorter stage, and a smaller shadow so the art stays inside the screen. */
+  .hero__art {
+    flex-basis: 100%;
+    height: 300px;
+    box-shadow: 6px 6px 0 var(--ink);
+    margin-right: 6px;
+  }
+
+  .hero__art svg {
+    max-height: 240px;
+    width: auto;
+  }
+
+  .hero__tag--tl {
+    left: -6px;
+  }
+
+  .hero__tag--br {
+    right: -6px;
+  }
+
+  /* Both hero buttons full width, one above the other. */
+  .hero__copy > .row {
+    width: 100%;
+  }
+
+  .hero__copy > .row > .btn {
+    flex: 1 1 100%;
+  }
 }

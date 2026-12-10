@@ -82,6 +82,17 @@
   font-weight: 700;
 }
 
+.footer-link {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--paper);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
 .page {
   padding-top: 28px;
   padding-bottom: 28px;
@@ -157,4 +168,99 @@
 .wallet-adapter-modal-list-more {
   color: var(--ink) !important;
   font-weight: 700;
+}
+
+/* Phone navigation: a tab bar along the bottom, clear of the home indicator. */
+.tabbar {
+  display: none;
+}
+
+@media (max-width: 720px) {
+  .site-nav {
+    display: none;
+  }
+
+  .tabbar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 20;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    background: var(--paper);
+    border-top: var(--border);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .tabbar__tab {
+    min-height: 58px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    text-decoration: none;
+    font: 10px var(--font-display);
+    letter-spacing: 0.02em;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .tabbar__tab.is-active {
+    background: var(--ink);
+    color: var(--yellow);
+  }
+
+  .tabbar__tab.is-active:hover {
+    color: var(--yellow);
+  }
+
+  /* Keep the last of the page (and the footer) above the tab bar. */
+  .layout {
+    padding-bottom: calc(58px + env(safe-area-inset-bottom));
+  }
+}
+
+/* A single dismissible suggestion, bottom corner on desktops, above the tab bar on phones. */
+.nudge {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 15;
+  width: min(380px, calc(100vw - 32px));
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  animation: nudge-in 240ms ease-out;
+}
+
+@keyframes nudge-in {
+  from {
+    transform: translateY(16px);
+    opacity: 0;
+  }
+}
+
+@media (max-width: 720px) {
+  .nudge {
+    left: 12px;
+    right: 12px;
+    width: auto;
+    bottom: calc(58px + env(safe-area-inset-bottom) + 12px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nudge {
+    animation: none;
+  }
+}
+
+.offline-bar {
+  background: var(--ink);
+  color: var(--yellow);
+  text-align: center;
+  font-weight: 700;
+  font-size: 13px;
+  padding: 8px 16px;
 }

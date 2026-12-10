@@ -1,0 +1,33 @@
+{
+  "id": "/",
+  "name": "Petto — Your token, alive.",
+  "short_name": "Petto",
+  "description": "Any Solana token becomes a pet that lives off its live CoinGecko market data.",
+  "start_url": "/zoo?source=home",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFE14D",
+  "theme_color": "#FFE14D",
+  "categories": ["finance", "games", "entertainment"],
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "My zoo", "url": "/zoo?source=shortcut", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] },
+    {
+      "name": "Adopt a trending token",
+      "short_name": "Adopt",
+      "url": "/adopt?source=shortcut",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    { "name": "This season", "short_name": "Season", "url": "/season?source=shortcut", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] }
+  ],
+  "share_target": {
+    "action": "/share",
+    "method": "GET",
+    "params": { "title": "title", "text": "text", "url": "url" }
+  }
+}
