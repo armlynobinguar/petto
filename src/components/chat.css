@@ -1,0 +1,26 @@
+@media (max-width: 640px) {
+  /* Suggestions scroll sideways in one row instead of stacking four buttons tall. */
+  .chat-suggestions {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    margin: 0 -16px;
+    padding: 2px 16px 6px;
+    scrollbar-width: none;
+  }
+
+  .chat-suggestions::-webkit-scrollbar {
+    display: none;
+  }
+
+  .chat-suggestions > .btn {
+    flex: none;
+    scroll-snap-align: start;
+  }
+
+  /* Shorter log, so the input stays on screen while the keyboard is open. */
+  .chat-log {
+    max-height: min(360px, 45dvh) !important;
+    overscroll-behavior: contain;
+  }
+}
