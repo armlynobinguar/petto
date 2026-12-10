@@ -95,7 +95,7 @@ export function Chip({ children, bg, dot, style }: { children: ReactNode; bg?: s
 /** A pet's mood as a badge: a dot in the mood's colour, or the whole badge in it when `filled`. */
 export function MoodBadge({ mood, filled, label }: { mood: Mood; filled?: boolean; label?: string }) {
   return (
-    <Chip bg={filled ? MOOD_TONE[mood] : undefined} dot={MOOD_TONE[mood]}>
+    <Chip bg={filled ? MOOD_TONE[mood] : undefined} dot={filled ? undefined : MOOD_TONE[mood]}>
       {label ?? MOOD_NAME[mood]}
     </Chip>
   );
