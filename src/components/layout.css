@@ -23,6 +23,9 @@
 }
 
 .site-header {
+  position: sticky;
+  top: 0;
+  z-index: 18;
   border-bottom: var(--border);
   background: var(--paper);
 }
@@ -32,35 +35,45 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding-top: 12px;
-  padding-bottom: 12px;
+  gap: 16px;
+  padding-top: 10px;
+  padding-bottom: 10px;
 }
 
 .brand {
-  font: 30px var(--font-display);
+  font: 26px var(--font-display);
   letter-spacing: -1px;
   text-decoration: none;
 }
 
+/* The page links sit in one pill, the current page an ink pill inside it. */
 .site-nav {
   display: flex;
   flex-wrap: wrap;
   gap: 4px;
+  padding: 4px;
+  margin: 0 auto;
+  border: var(--border-2);
+  border-radius: var(--r-pill);
+  background: var(--sun);
 }
 
 .site-nav__link {
-  padding: 10px 14px;
+  padding: 8px 15px;
+  border-radius: var(--r-pill);
   text-decoration: none;
-  font: 14px var(--font-display);
+  font: 13px var(--font-display);
+  transition: background 120ms ease;
 }
 
-.site-nav__link.is-active {
-  background: var(--ink);
-  color: var(--yellow);
+.site-nav__link:hover {
+  background: var(--paper);
+  color: var(--ink);
 }
 
+.site-nav__link.is-active,
 .site-nav__link.is-active:hover {
+  background: var(--ink);
   color: var(--yellow);
 }
 

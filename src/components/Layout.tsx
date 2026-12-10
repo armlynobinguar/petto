@@ -9,11 +9,11 @@ import { OfflineBar } from './OfflineBar';
 import './layout.css';
 
 const NAV = [
-  { to: '/zoo', label: 'MY ZOO' },
-  { to: '/adopt', label: 'ADOPT' },
-  { to: '/arena', label: 'ARENA' },
-  { to: '/season', label: 'SEASON' },
-  { to: '/graveyard', label: 'GRAVEYARD' },
+  { to: '/zoo', label: 'My zoo' },
+  { to: '/adopt', label: 'Adopt' },
+  { to: '/arena', label: 'Arena' },
+  { to: '/season', label: 'Season' },
+  { to: '/graveyard', label: 'Graveyard' },
 ];
 
 export function Layout() {
@@ -36,7 +36,7 @@ export function Layout() {
               </NavLink>
             ))}
           </nav>
-          <ConnectButton size="sm" />
+          <ConnectButton size="sm" variant="dark" />
         </div>
       </header>
       <OfflineBar />
