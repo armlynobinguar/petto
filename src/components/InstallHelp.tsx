@@ -31,7 +31,7 @@ export function InstallHelp({ onInstalled }: { onInstalled?: () => void }) {
             else setDeclined(true);
           }}
         >
-          INSTALL PETTO
+          Install Petto
         </Button>
         {declined && <span className="muted">No problem. You can install it later from your browser's menu.</span>}
       </div>

@@ -10,6 +10,7 @@ function Glyph({ b, size = 36 }: { b: BrowserInfo; size?: number }) {
         width: size,
         height: size,
         flex: 'none',
+        borderRadius: 8,
         background: 'var(--ink)',
         color: 'var(--yellow)',
         display: 'inline-flex',
@@ -66,15 +67,15 @@ export function InstallExtension({ compact, linksOnly }: { compact?: boolean; li
   if (!b.supported) {
     return (
       <button type="button" className="btn" disabled>
-        {b.name.toUpperCase()} · COMING SOON
+        {b.name} · coming soon
       </button>
     );
   }
 
   return (
-    <StoreLink b={b} className={`btn ${compact ? '' : 'btn--primary btn--lg'}`} style={{ paddingLeft: 10 }}>
+    <StoreLink b={b} className={`btn ${compact ? '' : 'btn--primary btn--lg'}`} style={{ paddingLeft: 8 }}>
       <Glyph b={b} size={compact ? 32 : 44} />
-      ADD TO {b.name.toUpperCase()}
+      Add to {b.name}
     </StoreLink>
   );
 }
@@ -83,10 +84,10 @@ export function BrowserGrid() {
   return (
     <div className="grid-auto" style={{ ['--min' as string]: '260px' }}>
       {INSTALLABLE.map((b) => (
-        <div key={b.id} id={b.id} className="card stack" style={{ gap: 12 }}>
+        <div key={b.id} id={b.id} className="card card--flat stack" style={{ gap: 12 }}>
           <StoreLink b={b} className="btn btn--primary" style={{ justifyContent: 'flex-start', paddingLeft: 8 }}>
             <Glyph b={b} size={36} />
-            ADD TO {b.name.toUpperCase()}
+            Add to {b.name}
           </StoreLink>
           <span className="muted" style={{ fontWeight: 700 }}>
             {b.store}

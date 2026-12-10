@@ -96,9 +96,9 @@ export function ShareSheet({ pet, sample, onClose }: { pet: Pet; sample: boolean
 
   return (
     <dialog ref={dialog} onClose={onClose} aria-label={`Share ${petTitle(pet)}`} className="sheet">
-      <div className="stack" style={{ gap: 14, padding: 22 }}>
+      <div className="stack" style={{ gap: 14, padding: '26px 22px 22px' }}>
         <div className="row" style={{ justifyContent: 'space-between' }}>
-          <h2 style={{ fontSize: 26 }}>SHARE {pet.name.toUpperCase()}</h2>
+          <h2 className="t-h2">Share {pet.name}</h2>
           <Button size="sm" onClick={() => dialog.current?.close()} aria-label="Close">
             ✕
           </Button>
@@ -108,6 +108,8 @@ export function ShareSheet({ pet, sample, onClose }: { pet: Pet; sample: boolean
           style={{
             margin: 0,
             border: 'var(--border)',
+            borderRadius: 'var(--r-2)',
+            overflow: 'hidden',
             background: MOOD_STAGE[pet.mood],
             position: 'relative',
             aspectRatio: preview === 'fallback' ? '1' : '1200 / 630',
@@ -156,19 +158,27 @@ export function ShareSheet({ pet, sample, onClose }: { pet: Pet; sample: boolean
 
         {/* Opens X's composer, filled in. Nothing is posted until the person presses Post there. */}
         <LinkButton to={xIntentUrl(text.trim(), links.page)} variant="dark" size="lg" block external>
-          POST ON X
+          Post on X
         </LinkButton>
 
         {!sample && (
           <div
             className="row"
-            style={{ gap: 10, flexWrap: 'nowrap', alignItems: 'center', border: 'var(--border)', background: 'var(--sky)', padding: '8px 10px' }}
+            style={{
+              gap: 10,
+              flexWrap: 'nowrap',
+              alignItems: 'center',
+              border: 'var(--border-2)',
+              borderRadius: 12,
+              background: 'var(--sky)',
+              padding: '8px 10px',
+            }}
           >
             <span style={{ flex: 1, minWidth: 0, lineHeight: 1.35 }}>
               <b>This link is a Blink.</b> Blink-aware wallets show cheer, tip and collect buttons right in the post (devnet).
             </span>
             <LinkButton to={blinkUrl(metadataOrigin(), mint)} size="sm" external>
-              TRY IT
+              Try it
             </LinkButton>
           </div>
         )}
@@ -176,23 +186,32 @@ export function ShareSheet({ pet, sample, onClose }: { pet: Pet; sample: boolean
         <div className="row" style={{ gap: 8, flexWrap: 'nowrap', alignItems: 'stretch' }}>
           <code
             ref={linkBox}
-            style={{ flex: 1, minWidth: 0, wordBreak: 'break-all', fontSize: 13, background: 'var(--paper)', border: 'var(--border)', padding: '8px 10px' }}
+            style={{
+              flex: 1,
+              minWidth: 0,
+              wordBreak: 'break-all',
+              fontSize: 13,
+              background: 'var(--sun)',
+              border: '2px dashed var(--ink)',
+              borderRadius: 10,
+              padding: '8px 10px',
+            }}
           >
             {links.page}
           </code>
           <Button size="sm" onClick={copyLink} aria-live="polite">
-            {copied === 'copied' ? 'COPIED!' : copied === 'select' ? 'PRESS CTRL+C' : 'COPY LINK'}
+            {copied === 'copied' ? 'Copied!' : copied === 'select' ? 'Press Ctrl+C' : 'Copy link'}
           </Button>
         </div>
 
         <div className="row" style={{ gap: 8 }}>
           {canNativeShare && (
             <Button variant="mint" size="sm" onClick={nativeShare} style={{ flex: 1 }}>
-              MORE APPS…
+              More apps…
             </Button>
           )}
           <Button size="sm" onClick={download} disabled={saving} style={{ flex: 1 }}>
-            {saving ? 'SAVING…' : 'DOWNLOAD CARD'}
+            {saving ? 'Saving…' : 'Download card'}
           </Button>
         </div>
       </div>

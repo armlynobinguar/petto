@@ -15,9 +15,7 @@ export function LoadingPets({ label = 'Waking your pets up…', count = 6 }: { l
     <div className="stack" style={{ gap: 16 }} role="status" aria-live="polite">
       <div className="row" style={{ gap: 12 }}>
         <EggSvg size={44} className="anim-wobble" />
-        <span className="display" style={{ fontSize: 18 }}>
-          {label}
-        </span>
+        <span className="t-h3">{label}</span>
       </div>
       <div className="grid-auto grid-auto--pair" style={{ ['--min' as string]: '190px' }}>
         {Array.from({ length: count }).map((_, i) => (
@@ -39,12 +37,12 @@ export function EmptyZoo() {
         <path d="M44 70 a4 4 0 1 0 8 0 a4 4 0 1 0 -8 0 M68 70 a4 4 0 1 0 8 0 a4 4 0 1 0 -8 0" fill="#111" />
         <path d="M50 92 Q60 84 70 92" fill="none" stroke="#111" strokeWidth="4" strokeLinecap="round" />
       </svg>
-      <h2 style={{ fontSize: 30 }}>YOUR ZOO IS EMPTY</h2>
+      <h2 className="t-h2">Your zoo is empty</h2>
       <p style={{ maxWidth: 420, lineHeight: 1.5 }}>
         This wallet holds no Solana tokens with a market yet. Adopt one from the trending eggs, no tokens needed.
       </p>
       <LinkButton to="/adopt" variant="primary">
-        BROWSE HOT EGGS
+        Browse hot eggs
       </LinkButton>
     </div>
   );
@@ -58,11 +56,11 @@ export function ErrorBox({ title, body, onRetry }: { title: string; body: string
       role="alert"
     >
       <PetSvg species="froggo" mood="sick" size={110} />
-      <h2 style={{ fontSize: 28 }}>{title}</h2>
+      <h2 className="t-h2">{title}</h2>
       <p style={{ maxWidth: 460, lineHeight: 1.5 }}>{body}</p>
       {onRetry && (
         <Button variant="primary" onClick={onRetry}>
-          TRY AGAIN
+          Try again
         </Button>
       )}
     </div>
@@ -82,12 +80,12 @@ export function NotTracked({ address, onBack }: { address: string; onBack: () =>
         />
         <path d="M50 54 Q50 42 60 42 Q72 42 72 54 Q72 62 62 66 L62 76 M62 88 v2" fill="none" stroke="#111" strokeWidth="6" strokeLinecap="round" />
       </svg>
-      <h2 style={{ fontSize: 28 }}>WE CAN'T SEE THIS TOKEN YET</h2>
+      <h2 className="t-h2">We can't see this token yet</h2>
       <p style={{ maxWidth: 460, lineHeight: 1.5 }}>
         There's no market data for it on CoinGecko yet, usually because it has no pool or is brand new. The egg will wait.
       </p>
       <span className="chip">{address}</span>
-      <Button onClick={onBack}>TRY ANOTHER ADDRESS</Button>
+      <Button onClick={onBack}>Try another address</Button>
     </div>
   );
 }
