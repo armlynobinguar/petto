@@ -15,6 +15,7 @@ const Arena = named(() => import('./pages/Arena'), 'Arena');
 const Season = named(() => import('./pages/Season'), 'Season');
 const Graveyard = named(() => import('./pages/Graveyard'), 'Graveyard');
 const Extension = named(() => import('./pages/Extension'), 'Extension');
+const Share = named(() => import('./pages/Share'), 'Share');
 
 function PageLoading() {
   return (
@@ -53,6 +54,7 @@ export function App() {
             <Route path="season" element={page(<Season />)} />
             <Route path="graveyard" element={page(<Graveyard />)} />
             <Route path="extension" element={page(<Extension />)} />
+            <Route path="share" element={page(<Share />)} />
             <Route path="*" element={<NotFound />} />
           </Route>
         </Routes>

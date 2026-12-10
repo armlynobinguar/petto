@@ -17,7 +17,12 @@
   ],
   "shortcuts": [
     { "name": "My zoo", "url": "/zoo?source=shortcut", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] },
-    { "name": "Adopt a trending token", "short_name": "Adopt", "url": "/adopt?source=shortcut", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] },
+    {
+      "name": "Adopt a trending token",
+      "short_name": "Adopt",
+      "url": "/adopt?source=shortcut",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+    },
     { "name": "This season", "short_name": "Season", "url": "/season?source=shortcut", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] }
   ],
   "share_target": {

@@ -55,7 +55,9 @@ export function Landing() {
 
       <section id="how" className="how">
         <div className="container stack band" style={{ gap: 28 }}>
-          <h2 className="band__title" style={{ color: 'var(--yellow)' }}>HOW IT WORKS</h2>
+          <h2 className="band__title" style={{ color: 'var(--yellow)' }}>
+            HOW IT WORKS
+          </h2>
           <div className="grid-auto" style={{ ['--min' as string]: '260px', ['--gap' as string]: '20px' }}>
             {STEPS.map((s) => (
               <div key={s.n} className="card" style={{ background: s.bg, borderColor: 'var(--paper)' }}>

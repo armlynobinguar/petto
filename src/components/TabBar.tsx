@@ -23,7 +23,17 @@ export function TabBar() {
     <nav aria-label="Main" className="tabbar">
       {TABS.map((t) => (
         <NavLink key={t.to} to={t.to} className={({ isActive }) => `tabbar__tab${isActive ? ' is-active' : ''}`}>
-          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="square">
+          <svg
+            viewBox="0 0 24 24"
+            width="24"
+            height="24"
+            aria-hidden="true"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.5"
+            strokeLinejoin="round"
+            strokeLinecap="square"
+          >
             {ICONS[t.icon]}
           </svg>
           <span>{t.label}</span>
