@@ -3,6 +3,7 @@ import { ErrorBoundary } from './ErrorBoundary';
 import { ConnectButton } from '../wallet/ConnectButton';
 import { useTour } from '../onboard/useTour';
 import { Walkthrough } from './Walkthrough';
+import { TabBar } from './TabBar';
 import './layout.css';
 
 const NAV = [
@@ -55,6 +56,7 @@ export function Layout() {
           </span>
         </div>
       </footer>
+      <TabBar />
       {tour.open && <Walkthrough onClose={tour.close} />}
     </div>
   );
