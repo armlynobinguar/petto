@@ -2,7 +2,8 @@ import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { buildExtension, buildManifest, parseOrigin } from '../scripts/build-extension.mjs';
+import { inflateRawSync } from 'node:zlib';
+import { buildExtension, buildManifest, packExtension, parseOrigin, zipFiles } from '../scripts/build-extension.mjs';
 
 describe('parseOrigin', () => {
   it('defaults to playpetto.xyz and reads --origin or PETTO_ORIGIN', () => {
@@ -73,4 +74,59 @@ describe('pnpm ext:build', () => {
       expect(js).not.toContain('api.coingecko.com');
     }
   });
+});
+
+/** Reads a zip back through its central directory: name → bytes. */
+function unzip(zip: Buffer): Map<string, Buffer> {
+  const end = zip.length - 22;
+  expect(zip.readUInt32LE(end)).toBe(0x06054b50);
+  const count = zip.readUInt16LE(end + 10);
+  let at = zip.readUInt32LE(end + 16);
+  const files = new Map<string, Buffer>();
+  for (let i = 0; i < count; i++) {
+    expect(zip.readUInt32LE(at)).toBe(0x02014b50);
+    const size = zip.readUInt32LE(at + 20);
+    const nameLen = zip.readUInt16LE(at + 28);
+    const local = zip.readUInt32LE(at + 42);
+    const name = zip.toString('utf8', at + 46, at + 46 + nameLen);
+    const dataAt = local + 30 + zip.readUInt16LE(local + 26) + zip.readUInt16LE(local + 28);
+    files.set(name, inflateRawSync(zip.subarray(dataAt, dataAt + size)));
+    at += 46 + nameLen;
+  }
+  return files;
+}
+
+describe('packExtension', () => {
+  it('round-trips files through the zip and always gives the same bytes', () => {
+    const files: [string, Buffer][] = [
+      ['a.txt', Buffer.from('hello pets')],
+      ['icons/16.png', Buffer.alloc(300, 7)],
+    ];
+    const zip = zipFiles(files);
+    expect(unzip(zip)).toEqual(new Map(files));
+    expect(zipFiles(files).equals(zip)).toBe(true);
+  });
+
+  it('packs a whole build under petto/, ready for Load unpacked', async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'petto-zip-'));
+    try {
+      const out = await buildExtension({ origin: 'https://playpetto.xyz', out: join(dir, 'ext'), log: () => {} });
+      const files = unzip(readFileSync(packExtension(out, join(dir, 'petto-extension.zip'))));
+      for (const f of [
+        'manifest.json',
+        'background.js',
+        'content.js',
+        'popup.js',
+        'popup.html',
+        'popup.css',
+        'icons/128.png',
+        'fonts/archivo-black-latin-400.woff',
+      ]) {
+        expect(files.has(`petto/${f}`), f).toBe(true);
+      }
+      expect(files.get('petto/manifest.json')!.equals(readFileSync(join(out, 'manifest.json')))).toBe(true);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  }, 60_000);
 });
