@@ -192,3 +192,29 @@ input {
     --gap: 12px;
   }
 }
+
+/* Touch: no double-tap zoom delay on controls, no grey flash on tap. */
+a,
+button,
+input,
+label,
+summary {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* iOS zooms into any input under 16px when it's focused. */
+@media (max-width: 640px) {
+  input,
+  select,
+  textarea,
+  .input {
+    font-size: 16px !important;
+  }
+}
+
+/* Long addresses and token names must never push the page sideways. */
+html,
+body {
+  overflow-x: clip;
+}
