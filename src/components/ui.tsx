@@ -1,5 +1,8 @@
 import type { ButtonHTMLAttributes, CSSProperties, ReactNode } from 'react';
 import { Link } from 'react-router-dom';
+import { fmtPct } from '../pet/engine';
+import type { Mood } from '../pet/species';
+import { changeTone, MOOD_NAME, MOOD_TONE } from '../pet/tone';
 import './ui.css';
 
 type Variant = 'primary' | 'dark' | 'light' | 'mint' | 'ghost';
@@ -80,11 +83,42 @@ export function Sticker({ children, tilt = -3, bg, color, style }: { children: R
   );
 }
 
-export function Chip({ children, bg }: { children: ReactNode; bg?: string }) {
+export function Chip({ children, bg, dot, style }: { children: ReactNode; bg?: string; dot?: string; style?: CSSProperties }) {
   return (
-    <span className="chip" style={{ background: bg }}>
+    <span className="chip" style={{ background: bg, ...style }}>
+      {dot && <span className="dot" style={{ background: dot }} aria-hidden="true" />}
       {children}
     </span>
+  );
+}
+
+/** A pet's mood as a badge: a dot in the mood's colour, or the whole badge in it when `filled`. */
+export function MoodBadge({ mood, filled, label }: { mood: Mood; filled?: boolean; label?: string }) {
+  return (
+    <Chip bg={filled ? MOOD_TONE[mood] : undefined} dot={MOOD_TONE[mood]}>
+      {label ?? MOOD_NAME[mood]}
+    </Chip>
+  );
+}
+
+/** A % change in green or red, with tabular figures. */
+export function Change({ pct, suffix, className }: { pct: number | null | undefined; suffix?: string; className?: string }) {
+  const tone = changeTone(pct);
+  return (
+    <span className={['num', tone === 'flat' ? '' : tone, className ?? ''].filter(Boolean).join(' ')}>
+      {pct == null ? '—' : fmtPct(pct)}
+      {suffix ? ` ${suffix}` : ''}
+    </span>
+  );
+}
+
+/** A rounded meter, 0 to 100. */
+export function Meter({ label, pct, color }: { label: string; pct: number; color: string }) {
+  const clamped = Math.max(0, Math.min(100, pct));
+  return (
+    <div className="meter" role="meter" aria-label={label} aria-valuenow={Math.round(clamped)} aria-valuemin={0} aria-valuemax={100}>
+      <span className="meter__fill" style={{ width: `${clamped}%`, background: color, borderRightWidth: clamped > 0 && clamped < 100 ? 2 : 0 }} />
+    </div>
   );
 }
 
