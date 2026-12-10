@@ -121,6 +121,8 @@ pnpm ext:build                                  # talks to https://playpetto.xyz
 pnpm ext:build --origin http://localhost:5173   # or to your `pnpm dev`
 ```
 
+`pnpm build` also packs it as `dist/petto-extension.zip`, which the site serves at [/petto-extension.zip](https://playpetto.xyz/petto-extension.zip) so anyone can install it from [/extension](https://playpetto.xyz/extension) without the repo.
+
 Then open `chrome://extensions` (or `edge://extensions`), turn on **Developer mode**, choose **Load unpacked** and pick `extension/dist`. Open a coin on pump.fun or a post with `$BONK` on X to meet its pet. The extension holds no keys: it only calls Petto's public `/api/pet/{mint}` and `/api/cg` endpoints. How it finds tokens and fetches pets is in [docs/DATA.md](docs/DATA.md#the-browser-extension).
 
 ## Credits
