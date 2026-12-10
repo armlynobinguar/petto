@@ -2,7 +2,7 @@ import type { ButtonHTMLAttributes, CSSProperties, ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import './ui.css';
 
-type Variant = 'primary' | 'dark' | 'light' | 'mint';
+type Variant = 'primary' | 'dark' | 'light' | 'mint' | 'ghost';
 type Size = 'sm' | 'md' | 'lg';
 
 function btnClass(variant: Variant, size: Size, block?: boolean) {
