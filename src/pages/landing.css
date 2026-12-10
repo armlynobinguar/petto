@@ -21,15 +21,66 @@
 }
 
 .hero__title {
-  font-size: clamp(52px, 8vw, 104px);
-  letter-spacing: -3px;
-  line-height: 0.92;
+  font: var(--fs-display) / 0.92 var(--font-display);
+  letter-spacing: -0.03em;
 }
 
 .hero__lead {
-  font-size: 20px;
-  line-height: 1.5;
-  max-width: 520px;
+  font-size: 18px;
+  line-height: 1.55;
+  max-width: 46ch;
+}
+
+/* Paste-a-mint: the one primary action on the page. */
+.mint-field-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  max-width: 560px;
+}
+
+.mint-field {
+  display: flex;
+  gap: 8px;
+  padding: 6px;
+  border: var(--border);
+  border-radius: var(--r-2);
+  background: var(--paper);
+  box-shadow: var(--shadow-2);
+}
+
+.mint-field:focus-within {
+  outline: 3px solid var(--orange);
+  outline-offset: 3px;
+}
+
+.mint-field input {
+  flex: 1;
+  min-width: 0;
+  min-height: 46px;
+  padding: 0 10px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: 500 16px var(--font-body);
+}
+
+.mint-field input:focus {
+  outline: none;
+}
+
+.mint-field .btn {
+  box-shadow: none;
+  border-radius: 10px;
+}
+
+.mint-field .btn:hover,
+.mint-field .btn:active {
+  transform: none;
+  box-shadow: none;
+  background: var(--orange-dark);
+  color: var(--paper);
 }
 
 .hero__art {
@@ -128,10 +179,6 @@
     padding-bottom: 40px;
   }
 
-  .hero__title {
-    letter-spacing: -2px;
-  }
-
   .hero__lead {
     font-size: 17px;
   }
@@ -157,12 +204,12 @@
     right: -6px;
   }
 
-  /* Both hero buttons full width, one above the other. */
-  .hero__copy > .row {
+  /* The secondary buttons full width, one above the other. */
+  .hero__more {
     width: 100%;
   }
 
-  .hero__copy > .row > .btn {
+  .hero__more > .btn {
     flex: 1 1 100%;
   }
 }

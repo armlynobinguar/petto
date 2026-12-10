@@ -1,8 +1,62 @@
-import { LinkButton, Sticker } from '../components/ui';
+import { useState, type FormEvent } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { Button, LinkButton, Sticker } from '../components/ui';
 import { PetSvg } from '../components/PetSvg';
 import { SPECIES_LIST } from '../pet/species';
 import { InstallExtension } from '../components/InstallExtension';
+import { mintFromShare } from '../onboard/shared';
 import './landing.css';
+
+/** The landing's main action: paste a mint (or a pump.fun, Solscan or Petto link) and its pet opens. */
+function MintField() {
+  const navigate = useNavigate();
+  const [draft, setDraft] = useState('');
+  const [miss, setMiss] = useState(false);
+
+  const submit = (e: FormEvent) => {
+    e.preventDefault();
+    const mint = mintFromShare({ text: draft, url: draft });
+    if (mint) navigate(`/pet/${mint}`);
+    else setMiss(true);
+  };
+
+  return (
+    <form onSubmit={submit} className="mint-field-wrap" noValidate>
+      <div className="mint-field">
+        <label htmlFor="hero-mint" className="sr-only">
+          Solana token address or link
+        </label>
+        <input
+          id="hero-mint"
+          value={draft}
+          onChange={(e) => {
+            setDraft(e.target.value);
+            setMiss(false);
+          }}
+          placeholder="Paste a token mint or link"
+          autoComplete="off"
+          autoCapitalize="off"
+          spellCheck={false}
+          enterKeyHint="go"
+          aria-invalid={miss}
+          aria-describedby={miss ? 'hero-mint-miss' : 'hero-mint-hint'}
+        />
+        <Button type="submit" variant="primary">
+          Hatch it
+        </Button>
+      </div>
+      {miss ? (
+        <span id="hero-mint-miss" role="alert" className="label">
+          That doesn't look like a Solana token. Paste its mint address, or a pump.fun or Solscan link.
+        </span>
+      ) : (
+        <span id="hero-mint-hint" className="label">
+          Any Solana token: a mint address, or a pump.fun, Solscan or Birdeye link.
+        </span>
+      )}
+    </form>
+  );
+}
 
 const STEPS = [
   { n: '01', title: 'CONNECT OR PASTE', body: 'Link your wallet, or paste any Solana token address.', bg: 'var(--paper)' },
@@ -24,16 +78,15 @@ export function Landing() {
     <div className="landing">
       <section className="container hero">
         <div className="hero__copy">
-          <Sticker tilt={-2}>BUILT ON SOLANA</Sticker>
-          <h1 className="hero__title">YOUR TOKEN, ALIVE.</h1>
+          <Sticker tilt={-2}>Built on Solana</Sticker>
+          <h1 className="hero__title">Your token, alive.</h1>
           <p className="hero__lead">
             Petto turns any Solana token into a pet. Volume feeds it, new holders cheer it up, and if liquidity drains, it gets sick. You see a token's health
             at a glance.
           </p>
-          <div className="row" style={{ gap: 14 }}>
-            <LinkButton to="/zoo" variant="primary" size="lg">
-              HATCH YOUR ZOO
-            </LinkButton>
+          <MintField />
+          <div className="row hero__more" style={{ gap: 12 }}>
+            <LinkButton to="/zoo">Hatch my wallet's zoo</LinkButton>
             <InstallExtension compact />
           </div>
           <InstallExtension linksOnly />
