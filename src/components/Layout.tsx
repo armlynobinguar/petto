@@ -5,6 +5,7 @@ import { useTour } from '../onboard/useTour';
 import { Walkthrough } from './Walkthrough';
 import { TabBar } from './TabBar';
 import { Nudge } from './Nudge';
+import { OfflineBar } from './OfflineBar';
 import './layout.css';
 
 const NAV = [
@@ -38,6 +39,7 @@ export function Layout() {
           <ConnectButton size="sm" />
         </div>
       </header>
+      <OfflineBar />
       <main id="main">
         <ErrorBoundary resetKey={pathname}>
           <Outlet />
