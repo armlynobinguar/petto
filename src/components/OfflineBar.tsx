@@ -16,6 +16,7 @@ export function OfflineBar() {
   if (online) return null;
   return (
     <div role="status" className="offline-bar">
+      <span className="dot" style={{ background: 'var(--alarm)' }} aria-hidden="true" />
       You're offline. Pets will wake up with fresh data when you're back.
     </div>
   );

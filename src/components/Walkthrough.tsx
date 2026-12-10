@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { isPhoneOrTablet, isStandalone, readHints } from '../onboard/device';
 import { markDone } from '../onboard/flags';
 import { tourSteps, type TourAction } from '../onboard/steps';
+import { sentenceCase } from '../pet/tone';
 import { PetSvg } from './PetSvg';
 import { InstallHelp } from './InstallHelp';
 import { Button } from './ui';
@@ -74,10 +75,10 @@ export function Walkthrough({ onClose }: { onClose: () => void }) {
         </Button>
       </div>
       <div className="stack walkthrough__body" aria-live="polite">
-        <span className="label">
+        <span className="chip" style={{ alignSelf: 'flex-start', background: 'var(--sun)' }}>
           Step {i + 1} of {steps.length}
         </span>
-        <h2 className="walkthrough__title">{step.title}</h2>
+        <h2 className="walkthrough__title">{sentenceCase(step.title)}</h2>
         <p style={{ lineHeight: 1.5 }}>{step.body}</p>
 
         {installing && <InstallHelp onInstalled={finish} />}
@@ -86,7 +87,7 @@ export function Walkthrough({ onClose }: { onClose: () => void }) {
           <div className="stack" style={{ gap: 10 }}>
             {step.actions.map((a, n) => (
               <Button key={a.label} variant={n === 0 ? 'primary' : 'light'} block onClick={() => act(a)}>
-                {a.label}
+                {sentenceCase(a.label)}
               </Button>
             ))}
           </div>
@@ -107,14 +108,14 @@ export function Walkthrough({ onClose }: { onClose: () => void }) {
             ))}
           </div>
           <div className="row" style={{ gap: 8, flexWrap: 'nowrap' }}>
-            {i > 0 && <Button onClick={() => go(i - 1)}>BACK</Button>}
+            {i > 0 && <Button onClick={() => go(i - 1)}>Back</Button>}
             {last ? (
               <Button variant="dark" onClick={finish}>
-                DONE
+                Done
               </Button>
             ) : (
               <Button variant="dark" onClick={() => go(i + 1)} autoFocus>
-                NEXT
+                Next
               </Button>
             )}
           </div>

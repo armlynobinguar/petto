@@ -134,9 +134,13 @@
   }
 }
 
-.page {
+/* Doubled class: page CSS loads before global.css, whose .container would reset this padding. */
+.container.page {
   padding-top: 28px;
   padding-bottom: 28px;
+}
+
+.page {
   display: flex;
   flex-direction: column;
   gap: 24px;
@@ -176,9 +180,9 @@
 
 /* Wallet modal, restyled to match */
 .wallet-adapter-modal-wrapper {
-  background: var(--yellow) !important;
+  background: var(--paper) !important;
   border: var(--border) !important;
-  border-radius: 0 !important;
+  border-radius: var(--r-3) !important;
   box-shadow: var(--shadow-lg) !important;
   font-family: var(--font-body) !important;
 }
@@ -191,16 +195,16 @@
 .wallet-adapter-modal-list .wallet-adapter-button {
   background: var(--paper) !important;
   color: var(--ink) !important;
-  border: var(--border) !important;
-  border-radius: 0 !important;
+  border: var(--border-2) !important;
+  border-radius: var(--r-2) !important;
   margin-bottom: 8px;
   font-family: var(--font-display) !important;
 }
 
 .wallet-adapter-modal-button-close {
   background: var(--paper) !important;
-  border: var(--border) !important;
-  border-radius: 0 !important;
+  border: var(--border-2) !important;
+  border-radius: 10px !important;
 }
 
 .wallet-adapter-modal-button-close svg {
@@ -257,8 +261,8 @@
     color: var(--yellow);
   }
 
-  /* Keep the last of the page (and the footer) above the dock. */
-  .layout {
+  /* The footer runs on under the dock, so the last of it stays above the dock. */
+  .site-footer {
     padding-bottom: calc(var(--dock-h) + env(safe-area-inset-bottom));
   }
 }
@@ -304,10 +308,27 @@
 }
 
 .offline-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-bottom: var(--border);
   background: var(--ink);
   color: var(--yellow);
-  text-align: center;
+  font-size: var(--fs-label);
   font-weight: 700;
-  font-size: 13px;
-  padding: 8px 16px;
+  text-align: center;
+}
+
+.nudge__face {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  overflow: hidden;
+  border: var(--border-2);
+  border-radius: 16px;
+  transform: rotate(-3deg);
 }

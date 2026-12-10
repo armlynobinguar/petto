@@ -24,7 +24,7 @@
 }
 
 .walkthrough__title {
-  font-size: clamp(28px, 7vw, 34px);
+  font-size: var(--fs-h2);
 }
 
 .walkthrough__nav {
@@ -54,12 +54,22 @@
 .walkthrough__dot::after {
   content: '';
   position: absolute;
-  inset: 10px;
+  top: 10px;
+  bottom: 10px;
+  left: 10px;
+  right: 10px;
   border: 2px solid var(--ink);
+  border-radius: var(--r-pill);
   background: var(--paper);
+  transition:
+    left 160ms ease,
+    right 160ms ease;
 }
 
+/* The current step's dot stretches into a pill. */
 .walkthrough__dot.is-active::after {
+  left: 4px;
+  right: 4px;
   background: var(--ink);
 }
 
