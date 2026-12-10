@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { CollectedPets } from '../components/CollectedPets';
 import { Habitat } from '../components/Habitat';
 import { PetCard } from '../components/PetCard';
+import { TrainerCard } from '../components/TrainerCard';
 import { DemoBanner, EmptyZoo, ErrorBox, LoadingPets } from '../components/States';
 import { Card, Chip, LinkButton, SectionTitle, Sticker } from '../components/ui';
 import { MOCK_QUESTS } from '../data/mock';
@@ -94,15 +95,7 @@ export function Zoo() {
         </div>
 
         <aside className="split__side">
-          <Card dark style={{ boxShadow: '6px 6px 0 var(--orange)' }}>
-            <div className="display" style={{ color: 'var(--yellow)', fontSize: 18 }}>
-              SEASON 1 · DECEMBER
-            </div>
-            <p style={{ margin: '6px 0 10px' }}>Rank #214 · 1,860 pts · ends 31 Dec</p>
-            <div style={{ height: 12, border: '2px solid var(--paper)' }}>
-              <div style={{ height: '100%', width: '62%', background: 'var(--mint)' }} />
-            </div>
-          </Card>
+          <TrainerCard pets={pets} top={pet} />
           <Card className="stack" style={{ gap: 10 }}>
             <div className="display" style={{ fontSize: 18 }}>
               DAILY QUESTS

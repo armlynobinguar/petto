@@ -341,3 +341,60 @@ select.input {
   border: var(--border-2);
   border-radius: 12px;
 }
+
+/* The trainer ID card on the zoo. */
+.trainer-card__avatar {
+  flex: none;
+  width: 84px;
+  height: 84px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: var(--border);
+  border-radius: 22px;
+  box-shadow: var(--shadow-2);
+  transform: rotate(-4deg);
+}
+
+.trainer-card__keys {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+}
+
+.trainer-card__keys > div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  padding: 8px 10px;
+  border: var(--border-2);
+  border-radius: 12px;
+  background: var(--sun);
+}
+
+.trainer-card__keys dd {
+  margin: 0;
+  font: 20px var(--font-display);
+}
+
+.trainer-feed {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+}
+
+.trainer-feed li {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 6px;
+  border-bottom: 1.5px dashed var(--ink);
+}
+
+.trainer-feed li:last-child {
+  border-bottom: 0;
+}
