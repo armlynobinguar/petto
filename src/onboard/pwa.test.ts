@@ -50,3 +50,16 @@ describe('service worker', () => {
     expect(h.headers).toContainEqual({ key: 'Cache-Control', value: 'no-cache' });
   });
 });
+
+describe('vercel.json', () => {
+  // Vercel rejects the whole deployment when a header rule is malformed, while JSON.parse is happy.
+  it('has only well-formed header rules', () => {
+    const vercel = JSON.parse(read('vercel.json'));
+    for (const rule of vercel.headers) {
+      expect(typeof rule.source).toBe('string');
+      for (const h of rule.headers) expect(Object.keys(h).sort(), `${rule.source}: ${JSON.stringify(h)}`).toEqual(['key', 'value']);
+    }
+    const sources = vercel.headers.map((r: { source: string }) => r.source);
+    expect(new Set(sources).size).toBe(sources.length);
+  });
+});
