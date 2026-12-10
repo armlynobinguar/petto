@@ -35,12 +35,14 @@ export function Nudge({ pathname, touring }: { pathname: string; touring: boolea
   };
 
   return (
-    <aside className="nudge card card--shadow" aria-label={which === 'install' ? 'Add Petto to your home screen' : 'Get the Petto browser extension'}>
+    <aside className="nudge card card--shadow-lg" aria-label={which === 'install' ? 'Add Petto to your home screen' : 'Get the Petto browser extension'}>
       <div className="row" style={{ gap: 12, flexWrap: 'nowrap', alignItems: 'flex-start' }}>
-        <PetSvg species={which === 'install' ? 'bunbun' : 'draggo'} mood="happy" size={54} />
+        <span className="nudge__face" style={{ background: which === 'install' ? 'var(--pink)' : 'var(--gold)' }} aria-hidden="true">
+          <PetSvg species={which === 'install' ? 'bunbun' : 'draggo'} mood="happy" size={54} />
+        </span>
         <div className="stack" style={{ gap: 6, flex: 1 }}>
-          <b className="display" style={{ fontSize: 16 }}>
-            {which === 'install' ? 'KEEP YOUR PETS ONE TAP AWAY' : 'SEE PETS WHERE YOU TRADE'}
+          <b className="t-h3" style={{ fontSize: 16 }}>
+            {which === 'install' ? 'Keep your pets one tap away' : 'See pets where you trade'}
           </b>
           <span style={{ fontSize: 14, lineHeight: 1.4 }}>
             {which === 'install'
@@ -57,12 +59,12 @@ export function Nudge({ pathname, touring }: { pathname: string; touring: boolea
           <InstallHelp onInstalled={close} />
         ) : (
           <Button variant="primary" block onClick={() => setOpen(true)}>
-            ADD TO HOME SCREEN
+            Add to home screen
           </Button>
         )
       ) : (
         <Link to="/extension" className="btn btn--primary btn--block" onClick={close}>
-          GET THE EXTENSION
+          Get the extension
         </Link>
       )}
     </aside>

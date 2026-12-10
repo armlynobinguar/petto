@@ -1,9 +1,12 @@
 import type { FanWall } from '../actions/feed';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { chat, EMPTY_MEMORY, SOURCE_LABEL, SUGGESTIONS, type Memory, type Source } from '../pet/chat';
+import { chat, EMPTY_MEMORY, SUGGESTIONS, type Memory, type Source } from '../pet/chat';
 import type { Pet } from '../pet/engine';
 import type { PetHistory } from '../pet/history';
 import type { PetEntry } from '../season/board';
+import { receipts } from '../pet/vitals';
+import { MOOD_TONE } from '../pet/tone';
+import { PetSvg } from './PetSvg';
 import { Button } from './ui';
 import './chat.css';
 
@@ -95,62 +98,66 @@ export function PetChat({
   const remembers = history && history.days.length > 0 && !history.sample;
 
   return (
-    <section id="chat" className="card card--shadow stack" style={{ gap: 12 }} aria-label={`Talk to ${pet.name}`}>
-      <div className="row" style={{ justifyContent: 'space-between' }}>
-        <h2 style={{ fontSize: 24 }}>TALK TO {pet.name.toUpperCase()}</h2>
-        <span className="chip" style={{ background: 'var(--ink)', color: 'var(--yellow)' }}>
-          {remembers ? `REMEMBERS ${history.days.length} DAYS` : 'ANSWERS FROM LIVE DATA'}
+    <section id="chat" className="card card--flat stack chat" style={{ gap: 12 }} aria-label={`Talk to ${pet.name}`}>
+      <div className="row" style={{ justifyContent: 'space-between', gap: 8 }}>
+        <h2 className="t-h3">Talk to {pet.name}</h2>
+        <span className="chip" style={{ background: 'var(--ink)', color: 'var(--yellow)', borderColor: 'var(--ink)' }}>
+          {remembers ? `Remembers ${history.days.length} days` : 'Answers from live data'}
         </span>
       </div>
-      <div ref={log} className="stack chat-log" style={{ gap: 10, maxHeight: 360, overflowY: 'auto' }} aria-live="polite">
-        {state.msgs.map((m, i) => (
-          <div key={i} className="stack" style={{ gap: 4, alignSelf: m.from === 'you' ? 'flex-end' : 'flex-start', maxWidth: '82%' }}>
-            <div
-              style={{
-                padding: '10px 12px',
-                lineHeight: 1.45,
-                background: m.from === 'you' ? 'var(--ink)' : 'var(--paper)',
-                color: m.from === 'you' ? 'var(--paper)' : 'var(--ink)',
-                border: 'var(--border)',
-              }}
-            >
+      <div ref={log} className="chat-log" aria-live="polite">
+        {state.msgs.map((m, i) =>
+          m.from === 'you' ? (
+            <div key={i} className="bubble bubble--you">
               {m.text}
             </div>
-            {m.sources && m.sources.length > 0 && (
-              <span className="muted" style={{ fontSize: 12 }}>
-                Based on: {m.sources.map((s) => SOURCE_LABEL[s]).join(' · ')}
+          ) : (
+            <div key={i} className="chat-pet">
+              <span className="chat-pet__face" style={{ background: MOOD_TONE[pet.mood] }} aria-hidden="true">
+                <PetSvg species={pet.species} mood={pet.mood} size={40} />
               </span>
-            )}
-          </div>
-        ))}
+              <div className="bubble bubble--pet">
+                {m.text}
+                {m.sources && m.sources.length > 0 && (
+                  <ul className="receipts" aria-label="Where this answer came from">
+                    {receipts(m.sources, pet, solChange24h).map((r) => (
+                      <li key={r.text} title={r.title}>
+                        {r.text}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            </div>
+          ),
+        )}
         {thinking && (
-          <div className="muted" role="status" style={{ alignSelf: 'flex-start', fontWeight: 700 }}>
+          <div className="muted" role="status" style={{ fontWeight: 700 }}>
             {pet.name} is thinking…
           </div>
         )}
       </div>
-      <div className="row chat-suggestions" style={{ gap: 8 }}>
+      <div className="row chat-suggestions" style={{ gap: 6 }}>
         {state.suggestions.map((s) => (
           <Button key={s} size="sm" onClick={() => ask(s)} disabled={thinking} style={{ fontFamily: 'var(--font-body)', fontWeight: 700 }}>
             {s}
           </Button>
         ))}
       </div>
-      <form onSubmit={submit} className="row" style={{ gap: 8, flexWrap: 'nowrap' }}>
+      <form onSubmit={submit} className="chat-field">
         <label htmlFor="chat-input" className="sr-only">
           Message {pet.name}
         </label>
         <input
           id="chat-input"
-          className="input"
-          placeholder={`Ask ${pet.name} anything… e.g. "how was Dec 3?"`}
+          placeholder={`Ask ${pet.name} anything, e.g. "how was Dec 3?"`}
           value={draft}
           onChange={(e) => setDraft(e.target.value)}
           autoComplete="off"
           enterKeyHint="send"
         />
-        <Button type="submit" variant="primary" disabled={thinking}>
-          SEND
+        <Button type="submit" variant="primary" size="sm" disabled={thinking}>
+          Send
         </Button>
       </form>
       <span className="muted">Not financial advice. Data by CoinGecko API.</span>

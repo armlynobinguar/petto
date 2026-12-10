@@ -9,11 +9,11 @@ import { OfflineBar } from './OfflineBar';
 import './layout.css';
 
 const NAV = [
-  { to: '/zoo', label: 'MY ZOO' },
-  { to: '/adopt', label: 'ADOPT' },
-  { to: '/arena', label: 'ARENA' },
-  { to: '/season', label: 'SEASON' },
-  { to: '/graveyard', label: 'GRAVEYARD' },
+  { to: '/zoo', label: 'My zoo' },
+  { to: '/adopt', label: 'Adopt' },
+  { to: '/arena', label: 'Arena' },
+  { to: '/season', label: 'Season' },
+  { to: '/graveyard', label: 'Graveyard' },
 ];
 
 export function Layout() {
@@ -36,7 +36,7 @@ export function Layout() {
               </NavLink>
             ))}
           </nav>
-          <ConnectButton size="sm" />
+          <ConnectButton size="sm" variant="dark" />
         </div>
       </header>
       <OfflineBar />
@@ -47,16 +47,24 @@ export function Layout() {
       </main>
       <footer className="site-footer">
         <div className="container site-footer__inner">
-          <span className="display" style={{ color: 'var(--yellow)', fontSize: 22 }}>
-            PETTO
-          </span>
-          <span>
+          <div className="site-footer__brand">
+            <span className="sticker" style={{ fontSize: 18 }}>
+              Petto
+            </span>
+            <span>Your token, alive.</span>
+          </div>
+          <nav aria-label="Footer" className="site-footer__links">
+            <Link to="/extension">Browser extension</Link>
+            <Link to="/season">Season</Link>
+            <Link to="/graveyard">Graveyard</Link>
+          </nav>
+          <p className="site-footer__fine">
             Data by{' '}
-            <a href="https://www.coingecko.com/en/api" target="_blank" rel="noreferrer" style={{ color: 'var(--paper)' }}>
+            <a href="https://www.coingecko.com/en/api" target="_blank" rel="noreferrer">
               CoinGecko API
             </a>{' '}
             · Built on Solana · Not financial advice. Pets are for fun.
-          </span>
+          </p>
         </div>
       </footer>
       <TabBar />

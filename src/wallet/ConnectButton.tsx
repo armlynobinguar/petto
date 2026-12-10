@@ -17,7 +17,7 @@ export function ConnectButton({ size = 'md', variant = 'light' }: { size?: 'sm' 
   }
   return (
     <Button size={size} variant={variant} onClick={() => setVisible(true)} disabled={connecting}>
-      {connecting ? 'CONNECTING…' : 'CONNECT WALLET'}
+      {connecting ? 'Connecting…' : 'Connect wallet'}
     </Button>
   );
 }

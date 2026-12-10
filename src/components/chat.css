@@ -1,3 +1,108 @@
+.chat-log {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  max-height: 380px;
+  overflow-y: auto;
+  padding: 2px;
+}
+
+.bubble {
+  max-width: 88%;
+  padding: 10px 14px;
+  border: var(--border-2);
+  border-radius: 16px;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.bubble--you {
+  justify-self: end;
+  background: var(--ink);
+  color: var(--paper);
+  border-bottom-right-radius: 4px;
+}
+
+.chat-pet {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.bubble--pet {
+  max-width: calc(88% - 44px);
+  background: var(--paper);
+  border-bottom-left-radius: 4px;
+}
+
+.chat-pet__face {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: var(--border-2);
+  border-radius: 50%;
+}
+
+/* Crop the pet to its face: the art leaves headroom for hats. */
+.chat-pet__face svg {
+  width: 48px;
+  height: auto;
+  transform: translateY(-6px);
+}
+
+/* Dashed receipts: the data each reply was built from. */
+.receipts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.receipts li {
+  padding: 1px 7px;
+  border: 1.5px dashed var(--ink);
+  border-radius: 6px;
+  background: var(--sun);
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  cursor: help;
+}
+
+.chat-field {
+  display: flex;
+  gap: 8px;
+  padding: 5px;
+  border: var(--border-2);
+  border-radius: var(--r-2);
+  background: var(--paper);
+}
+
+.chat-field:focus-within {
+  outline: 3px solid var(--orange);
+  outline-offset: 2px;
+}
+
+.chat-field input {
+  flex: 1;
+  min-width: 0;
+  min-height: 40px;
+  padding: 0 8px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: 500 15px var(--font-body);
+}
+
+.chat-field input:focus {
+  outline: none;
+}
+
 @media (max-width: 640px) {
   /* Suggestions scroll sideways in one row instead of stacking four buttons tall. */
   .chat-suggestions {
@@ -20,7 +125,7 @@
 
   /* Shorter log, so the input stays on screen while the keyboard is open. */
   .chat-log {
-    max-height: min(360px, 45dvh) !important;
+    max-height: min(360px, 45dvh);
     overscroll-behavior: contain;
   }
 }

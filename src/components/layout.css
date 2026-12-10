@@ -23,6 +23,9 @@
 }
 
 .site-header {
+  position: sticky;
+  top: 0;
+  z-index: 18;
   border-bottom: var(--border);
   background: var(--paper);
 }
@@ -32,70 +35,112 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding-top: 12px;
-  padding-bottom: 12px;
+  gap: 16px;
+  padding-top: 10px;
+  padding-bottom: 10px;
 }
 
 .brand {
-  font: 30px var(--font-display);
+  font: 26px var(--font-display);
   letter-spacing: -1px;
   text-decoration: none;
 }
 
+/* The page links sit in one pill, the current page an ink pill inside it. */
 .site-nav {
   display: flex;
   flex-wrap: wrap;
   gap: 4px;
+  padding: 4px;
+  margin: 0 auto;
+  border: var(--border-2);
+  border-radius: var(--r-pill);
+  background: var(--sun);
 }
 
 .site-nav__link {
-  padding: 10px 14px;
+  padding: 8px 15px;
+  border-radius: var(--r-pill);
   text-decoration: none;
-  font: 14px var(--font-display);
+  font: 13px var(--font-display);
+  transition: background 120ms ease;
 }
 
-.site-nav__link.is-active {
-  background: var(--ink);
-  color: var(--yellow);
+.site-nav__link:hover {
+  background: var(--paper);
+  color: var(--ink);
 }
 
+.site-nav__link.is-active,
 .site-nav__link.is-active:hover {
+  background: var(--ink);
   color: var(--yellow);
 }
 
 .site-footer {
   background: var(--ink);
   color: var(--paper);
-  margin-top: 48px;
+  margin-top: 56px;
 }
 
 .site-footer__inner {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
-  gap: 12px;
-  padding-top: 24px;
-  padding-bottom: 24px;
+  gap: 14px 28px;
+  padding-top: 28px;
+  padding-bottom: 28px;
   font-size: 14px;
+}
+
+.site-footer__brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
   font-weight: 700;
 }
 
-.footer-link {
-  min-height: 44px;
-  padding: 0;
-  border: 0;
-  background: none;
+.site-footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 4px 18px;
+}
+
+.site-footer a {
   color: var(--paper);
-  font: inherit;
-  text-decoration: underline;
-  cursor: pointer;
+  font-weight: 700;
+  text-underline-offset: 3px;
+}
+
+.site-footer a:hover {
+  color: var(--yellow);
+}
+
+.site-footer__fine {
+  grid-column: 1 / -1;
+  padding-top: 14px;
+  border-top: 1.5px dashed rgb(255 255 255 / 35%);
+  opacity: 0.85;
+}
+
+@media (max-width: 640px) {
+  .site-footer__inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .site-footer__links {
+    justify-content: flex-start;
+  }
+}
+
+/* Doubled class: page CSS loads before global.css, whose .container would reset this padding. */
+.container.page {
+  padding-top: 28px;
+  padding-bottom: 28px;
 }
 
 .page {
-  padding-top: 28px;
-  padding-bottom: 28px;
   display: flex;
   flex-direction: column;
   gap: 24px;
@@ -125,7 +170,8 @@
 }
 
 .demo-banner {
-  border: 3px dashed var(--ink);
+  border: 2px dashed var(--ink);
+  border-radius: var(--r-2);
   padding: 10px 14px;
   font-size: 14px;
   font-weight: 700;
@@ -134,9 +180,9 @@
 
 /* Wallet modal, restyled to match */
 .wallet-adapter-modal-wrapper {
-  background: var(--yellow) !important;
+  background: var(--paper) !important;
   border: var(--border) !important;
-  border-radius: 0 !important;
+  border-radius: var(--r-3) !important;
   box-shadow: var(--shadow-lg) !important;
   font-family: var(--font-body) !important;
 }
@@ -149,16 +195,16 @@
 .wallet-adapter-modal-list .wallet-adapter-button {
   background: var(--paper) !important;
   color: var(--ink) !important;
-  border: var(--border) !important;
-  border-radius: 0 !important;
+  border: var(--border-2) !important;
+  border-radius: var(--r-2) !important;
   margin-bottom: 8px;
   font-family: var(--font-display) !important;
 }
 
 .wallet-adapter-modal-button-close {
   background: var(--paper) !important;
-  border: var(--border) !important;
-  border-radius: 0 !important;
+  border: var(--border-2) !important;
+  border-radius: 10px !important;
 }
 
 .wallet-adapter-modal-button-close svg {
@@ -170,7 +216,7 @@
   font-weight: 700;
 }
 
-/* Phone navigation: a tab bar along the bottom, clear of the home indicator. */
+/* Phone navigation: a floating pill dock along the bottom, clear of the home indicator. */
 .tabbar {
   display: none;
 }
@@ -182,43 +228,48 @@
 
   .tabbar {
     position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
+    left: max(12px, env(safe-area-inset-left));
+    right: max(12px, env(safe-area-inset-right));
+    bottom: calc(12px + env(safe-area-inset-bottom));
     z-index: 20;
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 2px;
+    padding: 6px;
     background: var(--paper);
-    border-top: var(--border);
-    padding-bottom: env(safe-area-inset-bottom);
+    border: var(--border);
+    border-radius: var(--r-pill);
+    box-shadow: var(--shadow-2);
   }
 
   .tabbar__tab {
-    min-height: 58px;
+    min-height: 50px;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 3px;
+    gap: 2px;
+    border-radius: var(--r-pill);
     text-decoration: none;
     font: 10px var(--font-display);
-    letter-spacing: 0.02em;
     -webkit-tap-highlight-color: transparent;
   }
 
-  .tabbar__tab.is-active {
+  .tabbar__tab.is-active,
+  .tabbar__tab.is-active:hover {
     background: var(--ink);
     color: var(--yellow);
   }
 
-  .tabbar__tab.is-active:hover {
-    color: var(--yellow);
+  /* The footer runs on under the dock, so the last of it stays above the dock. */
+  .site-footer {
+    padding-bottom: calc(var(--dock-h) + env(safe-area-inset-bottom));
   }
+}
 
-  /* Keep the last of the page (and the footer) above the tab bar. */
-  .layout {
-    padding-bottom: calc(58px + env(safe-area-inset-bottom));
-  }
+:root {
+  /* The dock's height plus the gap under it, for anything that must clear it. */
+  --dock-h: 88px;
 }
 
 /* A single dismissible suggestion, bottom corner on desktops, above the tab bar on phones. */
@@ -246,7 +297,7 @@
     left: 12px;
     right: 12px;
     width: auto;
-    bottom: calc(58px + env(safe-area-inset-bottom) + 12px);
+    bottom: calc(var(--dock-h) + env(safe-area-inset-bottom));
   }
 }
 
@@ -257,10 +308,27 @@
 }
 
 .offline-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-bottom: var(--border);
   background: var(--ink);
   color: var(--yellow);
-  text-align: center;
+  font-size: var(--fs-label);
   font-weight: 700;
-  font-size: 13px;
-  padding: 8px 16px;
+  text-align: center;
+}
+
+.nudge__face {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  overflow: hidden;
+  border: var(--border-2);
+  border-radius: 16px;
+  transform: rotate(-3deg);
 }

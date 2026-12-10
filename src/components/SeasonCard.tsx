@@ -4,6 +4,7 @@ import type { PetHistory } from '../pet/history';
 import { medal, type PetEntry } from '../season/board';
 import { daysLeft, seasonAt } from '../season/calendar';
 import { NO_FANS, scoreSeason } from '../season/score';
+import { sentenceCase } from '../pet/tone';
 import { Card, Chip } from './ui';
 
 /**
@@ -16,15 +17,13 @@ export function SeasonCard({ history, fans, entry, sample }: { history: PetHisto
   const local = scoreSeason(history, season, fans?.season ?? NO_FANS);
   const score = entry ? { total: entry.points, parts: entry.parts } : local;
   return (
-    <Card className="stack" style={{ gap: 10 }}>
+    <Card flat className="stack" style={{ gap: 10 }}>
       <div className="row" style={{ justifyContent: 'space-between' }}>
-        <span className="display" style={{ fontSize: 18 }}>
-          {season.label}
-        </span>
-        <Chip bg={entry ? 'var(--yellow)' : 'var(--paper)'}>{entry ? `RANK ${medal(entry.rank)}` : 'NOT RANKED YET'}</Chip>
+        <h2 className="t-h3">{sentenceCase(season.label)}</h2>
+        <Chip bg={entry ? 'var(--yellow)' : 'var(--paper)'}>{entry ? `Rank ${medal(entry.rank)}` : 'Not ranked yet'}</Chip>
       </div>
       <div className="row" style={{ alignItems: 'baseline', gap: 8 }}>
-        <span className="display" style={{ fontSize: 40 }}>
+        <span className="t-h1 num" style={{ fontSize: 40 }}>
           {score.total.toLocaleString()}
         </span>
         <span className="muted" style={{ fontWeight: 700 }}>
@@ -37,7 +36,7 @@ export function SeasonCard({ history, fans, entry, sample }: { history: PetHisto
             <dt>
               <b>{p.label}</b> <span className="muted">· {p.detail}</span>
             </dt>
-            <dd className="display" style={{ margin: 0 }}>
+            <dd className="num" style={{ margin: 0 }}>
               {p.points > 0 ? '+' : p.points < 0 ? '−' : ''}
               {Math.abs(p.points).toLocaleString()}
             </dd>

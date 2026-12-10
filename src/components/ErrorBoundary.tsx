@@ -27,14 +27,14 @@ export class ErrorBoundary extends Component<{ children: ReactNode; resetKey?: s
     return (
       <div className="container page" role="alert" style={{ alignItems: 'center', textAlign: 'center' }}>
         <PetSvg species="blobby" mood="critical" size={140} />
-        <h1 style={{ fontSize: 44 }}>SOMETHING BROKE</h1>
+        <h1 className="t-h1">Something broke</h1>
         <p style={{ maxWidth: 480, lineHeight: 1.5 }}>This page hit an unexpected error. Your pets are fine. Try again, or head back to the zoo.</p>
         <div className="row" style={{ gap: 10, justifyContent: 'center' }}>
           <button type="button" className="btn btn--primary" onClick={() => this.setState({ error: null })}>
-            TRY AGAIN
+            Try again
           </button>
           <a className="btn" href="/zoo">
-            MY ZOO
+            My zoo
           </a>
         </div>
       </div>

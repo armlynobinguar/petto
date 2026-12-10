@@ -28,15 +28,15 @@ No charts to learn. Just check on your pet.
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/images/landing.png" alt="Petto's home page with a thriving pet" /><p align="center"><b>Meet your pet</b></p></td>
-    <td width="50%"><img src="docs/images/pet.png" alt="A pet's profile with its mood, stats, diary and chat" /><p align="center"><b>Check on it</b></p></td>
+    <td width="50%"><img src="docs/images/landing.png" alt="Petto's home page: a field to paste any token mint, and a shelf of three pets in three moods" /><p align="center"><b>Meet your pet</b></p></td>
+    <td width="50%"><img src="docs/images/pet.png" alt="A pet's page: its habitat in its mood colour, vital tiles with real numbers, the last 24 hours and its month" /><p align="center"><b>Check on it</b></p></td>
   </tr>
   <tr>
     <td width="50%"><img src="docs/images/zoo.png" alt="A wallet's tokens shown as a zoo of pets" /><p align="center"><b>Your whole bag as a zoo</b></p></td>
     <td width="50%"><img src="docs/images/adopt.png" alt="Trending tokens shown as eggs ready to hatch" /><p align="center"><b>Adopt a trending token</b></p></td>
   </tr>
   <tr>
-    <td colspan="2"><img src="docs/images/chat.png" alt="A pet's diary of its real month, a 30-day mood strip and a chat answering about yesterday with the data it used" /><p align="center"><b>It remembers its month, and talks about it</b></p></td>
+    <td colspan="2"><img src="docs/images/chat.png" alt="A pet's diary of its real month, a 30-day mood strip and a chat answering about yesterday, each reply with dashed receipts of the data it used" /><p align="center"><b>It remembers its month, and talks about it</b></p></td>
   </tr>
   <tr>
     <td colspan="2"><img src="docs/images/share-card.png" alt="A Petto share card: Ember the BONK Puppo, happy, with its five vital stats" /><p align="center"><b>Share it on X</b></p></td>
@@ -46,7 +46,7 @@ No charts to learn. Just check on your pet.
     <td width="50%"><img src="docs/images/fan-wall.png" alt="A pet's fan wall with cheers, SOL tipped and fans, and a button to cheer or tip" /><p align="center"><b>Cheer it, tip it, meet its fans</b></p></td>
   </tr>
   <tr>
-    <td colspan="2"><img src="docs/images/season.png" alt="The Season 1 leaderboards: trending Solana pets ranked by season points, with where each pet's points came from, the leading pet and how points work" /><p align="center"><b>Climb the season leaderboards</b></p></td>
+    <td colspan="2"><img src="docs/images/season.png" alt="The Season 1 leaderboards: trending Solana pets ranked by season points, with a top-3 podium, compact rows with each pet's points mix and how points work" /><p align="center"><b>Climb the season leaderboards</b></p></td>
   </tr>
   <tr>
     <td width="60%"><img src="docs/images/extension.png" alt="The Petto browser extension on an X timeline: a small pet badge after $BONK, the BONK mint, $JUP and $WIF, and Ember the BONK Puppo's card with its mood, today's numbers and five stats" /><p align="center"><b>Meet pets where you already scroll</b></p></td>

@@ -31,8 +31,10 @@ export function Share() {
   return (
     <div className="container page" style={{ maxWidth: 560 }}>
       <Card shadow="lg" className="stack" style={{ gap: 14, alignItems: 'flex-start' }}>
-        <PetSvg species="blobby" mood="hungry" size={110} />
-        <h1 style={{ fontSize: 34 }}>NO TOKEN IN THAT ONE</h1>
+        <span className="stage" style={{ width: 120, height: 120, background: 'var(--gold)', transform: 'rotate(-3deg)' }}>
+          <PetSvg species="blobby" mood="hungry" size={96} />
+        </span>
+        <h1 className="t-h2">No token in that one</h1>
         <p style={{ lineHeight: 1.5 }}>
           Petto couldn't find a Solana token in what you shared. Share a token page (pump.fun, Solscan, Birdeye), a Petto pet link, or paste the token's address
           below.
@@ -68,10 +70,12 @@ export function Share() {
             )}
           </div>
           <Button type="submit" variant="primary" block>
-            HATCH IT
+            Hatch it
           </Button>
         </form>
-        <LinkButton to="/adopt">OR ADOPT A TRENDING ONE</LinkButton>
+        <LinkButton to="/adopt" variant="ghost">
+          Or adopt a trending one
+        </LinkButton>
       </Card>
     </div>
   );

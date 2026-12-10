@@ -2,13 +2,15 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { CollectedPets } from '../components/CollectedPets';
 import { Habitat } from '../components/Habitat';
+import './zoo.css';
 import { PetCard } from '../components/PetCard';
+import { TrainerCard } from '../components/TrainerCard';
 import { DemoBanner, EmptyZoo, ErrorBox, LoadingPets } from '../components/States';
-import { Card, Chip, LinkButton, SectionTitle, Sticker } from '../components/ui';
+import { Card, Chip, LinkButton, MoodBadge, Sticker } from '../components/ui';
 import { MOCK_QUESTS } from '../data/mock';
 import { useSolChange, useZoo } from '../lib/data';
 import { fmtPct, petSays, weatherFor, type Pet } from '../pet/engine';
-import { MOOD_CHIP, MOOD_LABEL } from '../pet/species';
+import { MOOD_ORDER, moodCountLabel, moodCounts } from '../pet/tone';
 import { useWalletMints } from '../wallet/useWalletMints';
 
 /** Show whoever needs attention first. */
@@ -27,6 +29,7 @@ export function Zoo() {
   const pets = zoo.data ?? [];
   const pet = pets.length ? featured(pets) : null;
   const needCare = pets.filter((p) => ['sick', 'critical', 'hungry'].includes(p.mood)).length;
+  const best = pets.length ? [...pets].sort((a, b) => MOOD_ORDER.indexOf(a.mood) - MOOD_ORDER.indexOf(b.mood))[0] : null;
   const raid = pets.find((p) => p.mood === 'critical' || p.mood === 'sick');
 
   return (
@@ -38,7 +41,7 @@ export function Zoo() {
             <LoadingPets label="Reading your wallet…" />
           ) : wallet.error ? (
             <ErrorBox
-              title="COULDN'T READ YOUR WALLET"
+              title="Couldn't read your wallet"
               body="The Solana RPC didn't answer. Public RPCs are often busy, so try again in a moment."
               onRetry={wallet.reload}
             />
@@ -46,7 +49,7 @@ export function Zoo() {
             <LoadingPets />
           ) : zoo.error ? (
             <ErrorBox
-              title="COULDN'T READ YOUR ZOO"
+              title="Couldn't read your zoo"
               body="We couldn't load market data for your tokens right now. Check your connection and try again."
               onRetry={zoo.reload}
             />
@@ -54,36 +57,41 @@ export function Zoo() {
             <EmptyZoo />
           ) : (
             <>
-              <div className="card card--shadow-lg" style={{ padding: 0, display: 'flex', flexWrap: 'wrap', overflow: 'hidden' }}>
-                <div style={{ flex: '1 1 320px', borderRight: 'var(--border)' }}>
+              <div className="zoo-hero">
+                <div className="zoo-hero__habitat">
                   <Habitat pet={pet} weather={weather} onClean={() => setCleaned((c) => c + 5)} />
                 </div>
-                <div className="stack" style={{ flex: '1 1 320px', padding: 22, gap: 12 }}>
+                <div className="stack zoo-hero__copy">
                   <div className="row" style={{ gap: 8 }}>
-                    <Sticker tilt={0}>
-                      {weather.toUpperCase()} · SOL {fmtPct(sol.data ?? 0)}
+                    <Sticker tilt={-2}>
+                      {weather} · SOL {fmtPct(sol.data ?? 0)}
                     </Sticker>
-                    <Chip bg={MOOD_CHIP[pet.mood]}>{MOOD_LABEL[pet.mood]}</Chip>
-                    {cleaned > 0 && <Chip bg="var(--sky)">+{cleaned} PTS</Chip>}
+                    <MoodBadge mood={pet.mood} filled />
+                    {cleaned > 0 && <Chip bg="var(--sky)">+{cleaned} pts</Chip>}
                   </div>
-                  <h1 style={{ fontSize: 44 }}>{pet.name.toUpperCase()}</h1>
-                  <span className="muted" style={{ fontSize: 15 }}>
+                  <h1 className="t-h1">{pet.name}</h1>
+                  <span className="label" style={{ color: 'var(--ink-2)' }}>
                     ${pet.token.symbol} · {pet.stage} · {pet.ageDays} days
                   </span>
-                  <div className="card card--dark" style={{ lineHeight: 1.45 }}>
-                    “{petSays(pet)}”
-                  </div>
+                  <div className="zoo-hero__says">“{petSays(pet)}”</div>
                   <div className="row" style={{ gap: 10 }}>
                     <LinkButton to={`/pet/${pet.token.address}`} variant="primary">
-                      VISIT {pet.name.toUpperCase()}
+                      Visit {pet.name}
                     </LinkButton>
-                    <LinkButton to={`/pet/${pet.token.address}#chat`}>ASK WHY</LinkButton>
+                    <LinkButton to={`/pet/${pet.token.address}#chat`}>Ask why</LinkButton>
                   </div>
                 </div>
               </div>
 
-              <SectionTitle title={`MY BAG ZOO · ${pets.length} PETS`} aside={needCare ? `${needCare} need care` : 'Everyone is doing fine'} />
-              <div className="grid-auto grid-auto--pair" style={{ ['--min' as string]: '190px' }}>
+              <div className="row" style={{ justifyContent: 'space-between', gap: 10 }}>
+                <h2 className="t-h2">My zoo · {pets.length} pets</h2>
+                <span className="row" style={{ gap: 6 }} aria-label={needCare ? `${needCare} need care` : 'Everyone is doing fine'}>
+                  {moodCounts(pets.map((p) => p.mood)).map((c) => (
+                    <MoodBadge key={c.mood} mood={c.mood} filled label={moodCountLabel(c)} />
+                  ))}
+                </span>
+              </div>
+              <div className="grid-auto grid-auto--pair" style={{ ['--min' as string]: '170px', ['--gap' as string]: '14px' }}>
                 {pets.map((p) => (
                   <PetCard key={p.id} pet={p} />
                 ))}
@@ -94,41 +102,27 @@ export function Zoo() {
         </div>
 
         <aside className="split__side">
-          <Card dark style={{ boxShadow: '6px 6px 0 var(--orange)' }}>
-            <div className="display" style={{ color: 'var(--yellow)', fontSize: 18 }}>
-              SEASON 1 · DECEMBER
-            </div>
-            <p style={{ margin: '6px 0 10px' }}>Rank #214 · 1,860 pts · ends 31 Dec</p>
-            <div style={{ height: 12, border: '2px solid var(--paper)' }}>
-              <div style={{ height: '100%', width: '62%', background: 'var(--mint)' }} />
-            </div>
-          </Card>
-          <Card className="stack" style={{ gap: 10 }}>
-            <div className="display" style={{ fontSize: 18 }}>
-              DAILY QUESTS
-            </div>
+          <TrainerCard pets={pets} top={best} />
+          <Card flat className="stack" style={{ gap: 10 }}>
+            <h2 className="t-h3">Daily quests</h2>
             {MOCK_QUESTS.map((q) => (
               <label key={q.name} className="row" style={{ gap: 10, justifyContent: 'space-between', flexWrap: 'nowrap' }}>
                 <span className="row" style={{ gap: 10, flexWrap: 'nowrap' }}>
                   <input type="checkbox" defaultChecked={q.done} style={{ width: 18, height: 18, accentColor: '#111' }} />
                   {q.name}
                 </span>
-                <span className="display" style={{ fontSize: 13 }}>
-                  {q.reward}
-                </span>
+                <span className="num">{q.reward}</span>
               </label>
             ))}
           </Card>
           {raid && (
-            <Card style={{ background: 'var(--alarm)' }} className="stack">
-              <div className="display" style={{ fontSize: 18 }}>
-                RAID: ${raid.token.symbol}
-              </div>
+            <Card flat style={{ background: 'var(--alarm)' }} className="stack">
+              <h2 className="t-h3">Raid: ${raid.token.symbol}</h2>
               <p style={{ margin: '6px 0 12px' }}>
                 {raid.name} is {raid.mood}. Rally holders to give it a shield.
               </p>
               <Link to={`/pet/${raid.token.address}`} className="btn btn--dark">
-                JOIN RAID
+                Join raid
               </Link>
             </Card>
           )}

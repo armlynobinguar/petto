@@ -1,0 +1,48 @@
+/* The featured pet: its habitat beside what it says, in one card. */
+.zoo-hero {
+  display: flex;
+  flex-wrap: wrap;
+  overflow: hidden;
+  border: var(--border);
+  border-radius: var(--r-3);
+  background: var(--paper);
+  box-shadow: var(--shadow-3);
+}
+
+.zoo-hero__habitat {
+  flex: 1 1 320px;
+  border-right: var(--border);
+}
+
+/* The habitat sits flush inside the card, so it drops its own frame. */
+.zoo-hero__habitat .stage {
+  border: 0;
+  border-radius: 0;
+}
+
+.zoo-hero__copy {
+  flex: 1 1 320px;
+  gap: 12px;
+  padding: 22px;
+}
+
+.zoo-hero__says {
+  padding: 12px 14px;
+  border-radius: var(--r-2);
+  border-bottom-left-radius: 4px;
+  background: var(--ink);
+  color: var(--paper);
+  line-height: 1.45;
+}
+
+@media (max-width: 700px) {
+  .zoo-hero__habitat {
+    flex-basis: 100%;
+    border-right: 0;
+    border-bottom: var(--border);
+  }
+
+  .zoo-hero {
+    box-shadow: var(--shadow-2);
+  }
+}

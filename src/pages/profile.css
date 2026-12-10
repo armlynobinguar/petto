@@ -1,49 +1,212 @@
-/*
- * Pet profile on phones: one column in the order people read it. Name and
- * share first, then the pet, its stats, its fans and diary, then the chat;
- * season and collecting come last.
- */
-@media (max-width: 720px) {
-  .profile__side,
-  .profile__main {
+/* The pet page: name and actions, then the habitat and chat beside the numbers. */
+.pet-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+}
+
+.pet-head__acts {
+  margin-left: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.pet-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+
+.pet-col {
+  display: grid;
+  gap: 18px;
+  align-content: start;
+  min-width: 0;
+}
+
+/* The habitat hero, in the mood's colour, with the pet, its age and its move. */
+.pet-hero {
+  height: 340px;
+  align-items: flex-end;
+  box-shadow: var(--shadow-3);
+}
+
+.pet-hero__tag {
+  position: absolute;
+  z-index: 2;
+  top: 14px;
+  left: 14px;
+}
+
+.pet-hero__ground {
+  position: absolute;
+  left: -10%;
+  right: -10%;
+  bottom: -46px;
+  height: 120px;
+  border-top: var(--border);
+  border-radius: 50%;
+  background: var(--frog);
+}
+
+.pet-hero__pet {
+  position: relative;
+  z-index: 1;
+  margin-bottom: 40px;
+}
+
+.pet-hero__move {
+  position: absolute;
+  z-index: 2;
+  right: 14px;
+  bottom: 14px;
+  max-width: calc(100% - 28px);
+  padding: 4px 12px;
+  border: var(--border-2);
+  border-radius: var(--r-pill);
+  background: var(--paper);
+  font-size: var(--fs-label);
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Vital tiles: label and real number first, the meter under them. */
+.pet-vitals {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.vital {
+  display: grid;
+  gap: 7px;
+  padding: 10px 12px;
+  border: var(--border-2);
+  border-radius: 12px;
+  background: var(--paper);
+}
+
+.vital__row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.vital__row .label {
+  color: var(--ink-2);
+}
+
+.vital--wide {
+  grid-column: 1 / -1;
+}
+
+.passport {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+}
+
+.passport dt {
+  color: var(--ink-2);
+}
+
+.passport dd {
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.diary {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.diary__row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.diary__when {
+  padding: 3px 8px;
+  border: var(--border-2);
+  border-radius: var(--r-1);
+  font: 12px var(--font-display);
+  white-space: nowrap;
+}
+
+/* Phones: one column in the order people read it. */
+@media (max-width: 860px) {
+  .pet-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .pet-col {
     display: contents;
   }
 
-  .profile__head {
+  .pet-hero {
     order: 1;
+    height: 260px;
+    box-shadow: var(--shadow-2);
   }
-  .profile__passport {
+  .pet-vitals {
     order: 2;
   }
-  .profile__stats {
+  .pet-chat {
     order: 3;
   }
-  .profile__chat {
+  .pet-price {
     order: 4;
   }
-  .profile__price {
+  .pet-fans {
     order: 5;
   }
-  .profile__fans {
+  .pet-month {
     order: 6;
   }
-  .profile__diary {
+  .pet-traits {
     order: 7;
   }
-  .profile__traits {
+  .pet-season {
     order: 8;
   }
-  .profile__season {
+  .pet-collect {
     order: 9;
   }
-  .profile__collect {
-    order: 10;
+}
+
+@media (max-width: 640px) {
+  .pet-head__acts {
+    margin-left: 0;
+    width: 100%;
   }
 
-  .split:has(> .profile__side) {
-    flex-direction: column;
-    flex-wrap: nowrap;
-    align-items: stretch;
-    gap: 22px;
+  .pet-head__acts > .btn {
+    flex: 1;
+  }
+
+  .pet-hero__pet svg {
+    width: 150px;
+    height: auto;
+  }
+
+  .passport {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

@@ -1,29 +1,31 @@
 import { Link } from 'react-router-dom';
-import { fmtUsd, type Pet } from '../pet/engine';
-import { MOOD_CHIP, MOOD_LABEL, MOOD_STAGE, SPECIES } from '../pet/species';
+import type { Pet } from '../pet/engine';
+import { SPECIES } from '../pet/species';
+import { MOOD_TONE } from '../pet/tone';
 import { PetSvg } from './PetSvg';
 import { TokenLogo } from './TokenLogo';
-import { Chip } from './ui';
+import { Change, MoodBadge } from './ui';
 
+/** A zoo card, its stage in the pet's mood colour. */
 export function PetCard({ pet }: { pet: Pet }) {
   return (
-    <Link to={`/pet/${pet.token.address}`} className="card card--shadow stack" style={{ gap: 8, textDecoration: 'none', padding: 10 }}>
-      <div className="stage" style={{ height: 140, background: MOOD_STAGE[pet.mood] }}>
-        <PetSvg species={pet.species} mood={pet.mood} accessory={pet.accessory} size={100} />
-        <span style={{ position: 'absolute', top: 6, right: 6 }}>
+    <Link to={`/pet/${pet.token.address}`} className="pet-card" aria-label={`${pet.name}, $${pet.token.symbol}, ${pet.mood}`}>
+      <div className="pet-card__stage" style={{ background: MOOD_TONE[pet.mood] }}>
+        <PetSvg species={pet.species} mood={pet.mood} accessory={pet.accessory} size={92} />
+        <span className="pet-card__logo">
           <TokenLogo src={pet.token.imageUrl} symbol={pet.token.symbol} />
         </span>
       </div>
-      <div className="row" style={{ justifyContent: 'space-between', gap: 6 }}>
-        <span className="display" style={{ fontSize: 16 }}>
-          {pet.name.toUpperCase()}
+      <div className="pet-card__info">
+        <div className="row" style={{ justifyContent: 'space-between', gap: 6 }}>
+          <b className="pet-card__name">{pet.name}</b>
+          <MoodBadge mood={pet.mood} />
+        </div>
+        <span className="label" style={{ color: 'var(--ink-2)' }}>
+          ${pet.token.symbol} · {SPECIES[pet.species].name} · {pet.stage}
         </span>
-        <Chip bg={MOOD_CHIP[pet.mood]}>{MOOD_LABEL[pet.mood]}</Chip>
+        <Change pct={pet.token.change24h} suffix="24h" />
       </div>
-      <span className="muted">
-        ${pet.token.symbol} · {SPECIES[pet.species].name} · {pet.stage}
-      </span>
-      <span className="muted">Liq {fmtUsd(pet.token.liquidityUsd)}</span>
     </Link>
   );
 }

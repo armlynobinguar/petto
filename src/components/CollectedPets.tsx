@@ -22,10 +22,10 @@ export function CollectedPets() {
     <section className="stack" style={{ gap: 12 }} aria-label="Collected pet NFTs on Solana devnet">
       <div className="row" style={{ gap: 10, alignItems: 'center' }}>
         <div style={{ flex: 1 }}>
-          <SectionTitle title={`COLLECTED · ${count} NFT${count === 1 ? '' : 'S'}`} aside="Live state · Data by CoinGecko API" />
+          <SectionTitle title={`Collected · ${count} NFT${count === 1 ? '' : 's'}`} aside="Live state · Data by CoinGecko API" />
         </div>
         <Sticker tilt={2} bg="var(--lilac)" color="var(--ink)">
-          DEVNET
+          Devnet
         </Sticker>
       </div>
 
@@ -39,7 +39,7 @@ export function CollectedPets() {
         <Card className="stack" style={{ gap: 10 }}>
           <span>Couldn’t read your NFTs from devnet. The public RPC is often busy.</span>
           <Button size="sm" onClick={collected.reload}>
-            TRY AGAIN
+            Try again
           </Button>
         </Card>
       ) : count === 0 ? (

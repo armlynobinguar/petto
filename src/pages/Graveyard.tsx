@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { PetSvg } from '../components/PetSvg';
 import { Button } from '../components/ui';
 import { MOCK_GRAVES, type Grave } from '../data/mock';
+import { sentenceCase } from '../pet/tone';
+import './graveyard.css';
 
 const CAUSES = ['ALL', 'RUGGED', 'SLOW BLEED', 'ABANDONED'] as const;
 const CAUSE_BG: Record<Grave['cause'], string> = { RUGGED: 'var(--alarm)', 'SLOW BLEED': 'var(--pink)', ABANDONED: 'var(--sky)' };
@@ -12,34 +14,27 @@ export function Graveyard() {
   const graves = MOCK_GRAVES.filter((g) => filter === 'ALL' || g.cause === filter);
 
   return (
-    <div className="graveyard" style={{ background: 'var(--ink)', color: 'var(--paper)', marginBottom: -48, paddingBottom: 48 }}>
+    <div className="graveyard">
       <div className="container page">
         <div className="stack" style={{ gap: 8 }}>
-          <h1 style={{ fontSize: 'clamp(40px, 6vw, 64px)', color: 'var(--yellow)' }}>THE GRAVEYARD</h1>
+          <h1 className="t-h1" style={{ color: 'var(--yellow)' }}>
+            The graveyard
+          </h1>
           <p>Every pet whose token died. Pay your respects, and learn the warning signs.</p>
         </div>
-        <div className="row" role="group" aria-label="Filter by cause" style={{ gap: 8 }}>
+        <div className="grave-filter" role="group" aria-label="Filter by cause">
           {CAUSES.map((c) => (
-            <Button key={c} size="sm" variant={filter === c ? 'primary' : 'light'} aria-pressed={filter === c} onClick={() => setFilter(c)}>
-              {c}
-            </Button>
+            <button key={c} type="button" className={filter === c ? 'is-on' : undefined} aria-pressed={filter === c} onClick={() => setFilter(c)}>
+              {sentenceCase(c)}
+            </button>
           ))}
         </div>
         <div className="grid-auto grid-auto--pair" style={{ ['--min' as string]: '220px' }}>
           {graves.map((g) => {
             const n = g.respects + (respects[g.pet] ?? 0);
             return (
-              <article key={g.pet} style={{ border: '3px solid var(--paper)', background: '#1E1E2A' }}>
-                <div
-                  style={{
-                    position: 'relative',
-                    height: 230,
-                    display: 'flex',
-                    alignItems: 'flex-end',
-                    justifyContent: 'center',
-                    borderBottom: '3px solid var(--paper)',
-                  }}
-                >
+              <article key={g.pet} className="grave">
+                <div className="grave__plot">
                   <svg viewBox="0 0 120 140" width="120" height="140" aria-hidden style={{ position: 'absolute', bottom: 0 }}>
                     <path d="M24 140 L24 60 Q24 22 60 22 Q96 22 96 60 L96 140 Z" fill="#55556A" stroke="#fff" strokeWidth="3" />
                     <path d="M44 62 h32 M60 48 v40" stroke="#fff" strokeWidth="4" strokeLinecap="round" />
@@ -49,16 +44,16 @@ export function Graveyard() {
                   </div>
                 </div>
                 <div className="stack" style={{ padding: 12, gap: 6 }}>
-                  <h2 style={{ fontSize: 20 }}>{g.pet.toUpperCase()}</h2>
-                  <span className="muted" style={{ fontWeight: 700 }}>
+                  <h2 className="t-h3">{g.pet}</h2>
+                  <span className="muted" style={{ fontWeight: 700, fontVariantNumeric: 'tabular-nums' }}>
                     {g.ticker} · lived {g.lived} · peak {g.peak}
                   </span>
                   <span className="chip" style={{ background: CAUSE_BG[g.cause], alignSelf: 'flex-start', color: 'var(--ink)' }}>
-                    {g.cause}
+                    {sentenceCase(g.cause)}
                   </span>
                   <em style={{ fontSize: 13 }}>“{g.epitaph}”</em>
                   <Button size="sm" onClick={() => setRespects((r) => ({ ...r, [g.pet]: (r[g.pet] ?? 0) + 1 }))} style={{ background: 'var(--yellow)' }}>
-                    PAY RESPECTS · {n}
+                    Pay respects · {n}
                   </Button>
                 </div>
               </article>

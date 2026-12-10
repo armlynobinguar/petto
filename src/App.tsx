@@ -30,9 +30,9 @@ function NotFound() {
   return (
     <div className="container page" style={{ alignItems: 'center', textAlign: 'center' }}>
       <PetSvg species="blobby" mood="hungry" size={140} />
-      <h1 style={{ fontSize: 48 }}>THIS PAGE WANDERED OFF</h1>
+      <h1 className="t-h1">This page wandered off</h1>
       <LinkButton to="/" variant="primary">
-        GO HOME
+        Go home
       </LinkButton>
     </div>
   );
