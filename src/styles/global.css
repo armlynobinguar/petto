@@ -63,6 +63,11 @@
   box-sizing: border-box;
 }
 
+html {
+  /* Hash links (#chat, #fans, #install) land below the sticky header. */
+  scroll-padding-top: 84px;
+}
+
 html,
 body {
   margin: 0;
