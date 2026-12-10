@@ -54,8 +54,8 @@ export function Landing() {
       </section>
 
       <section id="how" className="how">
-        <div className="container stack" style={{ gap: 28, padding: '64px 32px' }}>
-          <h2 style={{ fontSize: 52, color: 'var(--yellow)' }}>HOW IT WORKS</h2>
+        <div className="container stack band" style={{ gap: 28 }}>
+          <h2 className="band__title" style={{ color: 'var(--yellow)' }}>HOW IT WORKS</h2>
           <div className="grid-auto" style={{ ['--min' as string]: '260px', ['--gap' as string]: '20px' }}>
             {STEPS.map((s) => (
               <div key={s.n} className="card" style={{ background: s.bg, borderColor: 'var(--paper)' }}>
@@ -70,8 +70,8 @@ export function Landing() {
         </div>
       </section>
 
-      <section id="species" className="container stack" style={{ gap: 28, padding: '64px 32px' }}>
-        <h2 style={{ fontSize: 52 }}>MEET THE PETTOS</h2>
+      <section id="species" className="container stack band" style={{ gap: 28 }}>
+        <h2 className="band__title">MEET THE PETTOS</h2>
         <div className="grid-auto" style={{ ['--min' as string]: '180px' }}>
           {SPECIES_LIST.map((s) => (
             <div key={s.id} className="card card--shadow stack" style={{ gap: 8 }}>
@@ -87,8 +87,8 @@ export function Landing() {
         </div>
       </section>
 
-      <section className="container stack" style={{ gap: 28, padding: '0 32px 64px' }}>
-        <h2 style={{ fontSize: 52 }}>MORE THAN A PET</h2>
+      <section className="container stack band band--flush-top" style={{ gap: 28 }}>
+        <h2 className="band__title">MORE THAN A PET</h2>
         <div className="grid-auto" style={{ ['--min' as string]: '260px' }}>
           {FEATURES.map((f) => (
             <div key={f.title} className="card" style={{ background: f.bg }}>
@@ -100,7 +100,7 @@ export function Landing() {
       </section>
 
       <section className="powered">
-        <div className="container row" style={{ justifyContent: 'space-between', gap: 24, padding: '40px 32px' }}>
+        <div className="container row band band--short" style={{ justifyContent: 'space-between', gap: 24 }}>
           <h2 style={{ fontSize: 34 }}>POWERED BY</h2>
           <div className="row" style={{ gap: 14 }}>
             <span className="card display">SOLANA</span>
@@ -110,7 +110,7 @@ export function Landing() {
         </div>
       </section>
 
-      <section className="container stack" style={{ alignItems: 'center', gap: 24, padding: '80px 32px', textAlign: 'center' }}>
+      <section className="container stack band band--tall" style={{ alignItems: 'center', gap: 24, textAlign: 'center' }}>
         <h2 style={{ fontSize: 'clamp(44px, 6vw, 80px)' }}>YOUR BAGS ARE LONELY.</h2>
         <LinkButton to="/zoo" variant="primary" size="lg">
           HATCH YOUR ZOO

@@ -78,3 +78,38 @@
   border-top: var(--border);
   border-bottom: var(--border);
 }
+
+/* Page bands: vertical rhythm only, so .container keeps its phone side padding. */
+.container.band {
+  padding-top: 64px;
+  padding-bottom: 64px;
+}
+
+.container.band--flush-top {
+  padding-top: 0;
+}
+
+.container.band--short {
+  padding-top: 40px;
+  padding-bottom: 40px;
+}
+
+.container.band--tall {
+  padding-top: 80px;
+  padding-bottom: 80px;
+}
+
+.band__title {
+  font-size: clamp(38px, 9vw, 52px);
+}
+
+@media (max-width: 640px) {
+  .container.band {
+    padding-top: 40px;
+    padding-bottom: 40px;
+  }
+
+  .container.band--flush-top {
+    padding-top: 0;
+  }
+}
