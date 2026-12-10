@@ -9,12 +9,14 @@ import { PetSvg } from '../components/PetSvg';
 import { SeasonCard } from '../components/SeasonCard';
 import { ShareSheet } from '../components/ShareSheet';
 import { DemoBanner, ErrorBox } from '../components/States';
-import { Button, Card, Chip, StatBar, Sticker } from '../components/ui';
+import { Button, Card, Change, Chip, Meter, MoodBadge, Sticker } from '../components/ui';
 import { useCandles, usePet, usePetHistory, useSolChange } from '../lib/data';
 import { Sparkline } from '../components/Sparkline';
 import { diaryEntries } from '../pet/diary';
 import { fmtNum, fmtPct, fmtUsd, shortAddr, type TokenMarket } from '../pet/engine';
-import { ACCESSORIES, MOOD_LABEL, MOOD_STAGE, SPECIES } from '../pet/species';
+import { ACCESSORIES, SPECIES } from '../pet/species';
+import { MOOD_TONE } from '../pet/tone';
+import { vitals } from '../pet/vitals';
 import { findPet } from '../season/board';
 import { useSeason } from '../season/useSeason';
 import './profile.css';
@@ -24,11 +26,9 @@ function PriceCard({ token, sample }: { token: TokenMarket; sample: boolean }) {
   const closes = (candles.data ?? []).map((c) => c.close);
   const change = closes.length > 1 ? ((closes[closes.length - 1] - closes[0]) / closes[0]) * 100 : token.change24h;
   return (
-    <Card className="stack" style={{ gap: 8 }}>
+    <Card flat className="stack" style={{ gap: 8 }}>
       <div className="row" style={{ justifyContent: 'space-between' }}>
-        <span className="display" style={{ fontSize: 18 }}>
-          LAST 24 HOURS
-        </span>
+        <h2 className="t-h3">Last 24 hours</h2>
         <Chip bg={change >= 0 ? 'var(--mint)' : 'var(--alarm)'}>{fmtPct(change)}</Chip>
       </div>
       {candles.loading ? (
@@ -79,7 +79,7 @@ export function PetProfile() {
   if (!pet.data) {
     return (
       <div className="container page">
-        <ErrorBox title="WE COULDN'T FIND THIS PET" body="This token has no market data on CoinGecko yet, or the address is wrong." onRetry={pet.reload} />
+        <ErrorBox title="We couldn't find this pet" body="This token has no market data on CoinGecko yet, or the address is wrong." onRetry={pet.reload} />
       </div>
     );
   }
@@ -88,137 +88,134 @@ export function PetProfile() {
   const t = p.token;
   const sp = SPECIES[p.species];
   const facts = [
-    ['SPECIES', sp.name],
-    ['STAGE', p.stage],
-    ['AGE', `${p.ageDays} days`],
-    ['HOLDERS', t.holders ? fmtNum(t.holders) : '—'],
-    ['MCAP', fmtUsd(t.marketCapUsd)],
-    ['TOKEN', shortAddr(t.address)],
+    ['Species', sp.name],
+    ['Stage', p.stage],
+    ['Age', `${p.ageDays} days`],
+    ['Holders', t.holders ? fmtNum(t.holders) : '—'],
+    ['Market cap', fmtUsd(t.marketCapUsd)],
+    ['Token', shortAddr(t.address)],
   ];
-  const stats = [
-    { label: 'HEALTH', pct: p.stats.health, value: `Liq ${fmtUsd(t.liquidityUsd)}`, color: 'var(--mint)' },
-    { label: 'HUNGER', pct: p.stats.hunger, value: `Vol ${fmtUsd(t.volume24h)}`, color: 'var(--pink)' },
-    { label: 'MOOD', pct: p.stats.mood, value: `${fmtPct(t.change24h)} 24h`, color: 'var(--sky)' },
-    { label: 'FAMILY', pct: p.stats.family, value: t.holdersChange24h != null ? `${fmtPct(t.holdersChange24h)}` : '—', color: 'var(--lilac)' },
-    { label: 'ENERGY', pct: p.stats.energy, value: `${Math.round(p.stats.energy)}% buys`, color: 'var(--alarm)' },
-  ];
+  const seasonEntry = season.demo ? null : findPet(season.data, t.address);
 
   return (
-    <div className="container page">
+    <div className="container page pet-page">
       {pet.demo && <DemoBanner>Showing a sample pet. Add a CoinGecko key to load this token live.</DemoBanner>}
-      <div className="split">
-        <section className="split__side profile__side" style={{ flexBasis: 380 }}>
-          <Card dark style={{ boxShadow: '8px 8px 0 var(--orange)' }} className="stack profile__passport">
-            <div className="row" style={{ justifyContent: 'space-between' }}>
-              <span className="display" style={{ color: 'var(--yellow)', fontSize: 20 }}>
-                PET PASSPORT
-              </span>
-              <span className="muted">{shortAddr(t.address)}</span>
-            </div>
-            <div className="stage" style={{ height: 240, background: MOOD_STAGE[p.mood], borderColor: 'var(--paper)', margin: '14px 0' }}>
-              <PetSvg species={p.species} mood={p.mood} accessory={p.accessory} size={180} title={`${p.name} the ${sp.name}`} />
-            </div>
-            <dl style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 10, margin: 0 }}>
-              {facts.map(([k, v]) => (
-                <div key={k}>
-                  <dt style={{ color: 'var(--yellow)', fontSize: 11, fontWeight: 700 }}>{k}</dt>
-                  <dd style={{ margin: 0, fontWeight: 700 }}>{v}</dd>
-                </div>
-              ))}
-            </dl>
-          </Card>
-          <Card className="stack profile__stats" style={{ gap: 10 }}>
-            <span className="display" style={{ fontSize: 18 }}>
-              VITAL STATS
+
+      <header className="pet-head">
+        <h1 className="t-h1">{p.name}</h1>
+        <div className="row" style={{ gap: 6 }}>
+          <Chip bg="var(--yellow)">${t.symbol}</Chip>
+          <Chip>
+            {sp.name} · {p.stage}
+          </Chip>
+          <Chip bg={sp.rarity === 'Common' ? undefined : 'var(--lilac)'}>{sp.rarity}</Chip>
+          <MoodBadge mood={p.mood} filled />
+        </div>
+        <div className="pet-head__acts">
+          <Button size="sm" onClick={() => setSharing(true)}>
+            Share
+          </Button>
+          <a className="btn btn--sm btn--primary" href="#fans">
+            {p.mood === 'ghost' ? 'Leave a flower' : `Cheer ${p.name}`}
+          </a>
+        </div>
+      </header>
+
+      <div className="pet-grid">
+        <div className="pet-col">
+          <div className="pet-hero stage" style={{ background: MOOD_TONE[p.mood] }}>
+            <span className="pet-hero__tag">
+              <Sticker tilt={-3}>Day {fmtNum(p.ageDays)}</Sticker>
             </span>
-            {stats.map((s) => (
-              <StatBar key={s.label} label={s.label} pct={s.pct} value={s.value} color={s.color} />
+            <div className="pet-hero__ground" aria-hidden="true" />
+            <div className={p.mood === 'thriving' || p.mood === 'happy' ? 'pet-hero__pet anim-bob' : 'pet-hero__pet'}>
+              <PetSvg species={p.species} mood={p.mood} accessory={p.accessory} size={190} title={`${p.name} the ${sp.name}, ${p.mood}`} />
+            </div>
+            <span className="pet-hero__move">
+              {sp.personality.split('.')[0]} · {sp.move}
+            </span>
+          </div>
+
+          <div className="pet-chat">
+            <PetChat key={t.address} pet={p} history={history.data ?? null} solChange24h={sol.data ?? null} fans={fans.wall} seasonEntry={seasonEntry} />
+          </div>
+        </div>
+
+        <div className="pet-col">
+          <section className="pet-vitals" aria-label="Vital stats">
+            {vitals(p).map((v) => (
+              <div key={v.id} className={`vital${v.id === 'energy' ? ' vital--wide' : ''}`}>
+                <div className="vital__row">
+                  <span className="label">{v.label}</span>
+                  {v.change === null ? <span className="num">{v.value}</span> : <Change pct={v.change} suffix="24h" />}
+                </div>
+                <Meter label={`${v.label}: ${v.value}`} pct={v.pct} color={v.color} />
+              </div>
             ))}
-            <span className="muted">Data by CoinGecko API</span>
-          </Card>
-          <div className="profile__price">
+            <span className="muted vital--wide">Data by CoinGecko API</span>
+          </section>
+
+          <div className="pet-price">
             <PriceCard token={t} sample={pet.demo} />
           </div>
-          <div className="profile__season">
-            <SeasonCard history={history.data ?? null} fans={fans.wall} entry={season.demo ? null : findPet(season.data, t.address)} sample={pet.demo} />
-          </div>
-          <div className="profile__collect">
-            <CollectPet pet={p} sample={pet.demo} />
-          </div>
-        </section>
 
-        <section className="split__main profile__main">
-          <div className="stack profile__head" style={{ gap: 10 }}>
-            <div className="row" style={{ gap: 10 }}>
-              <Sticker tilt={-2}>{sp.rarity.toUpperCase()}</Sticker>
-              <Chip bg={MOOD_STAGE[p.mood]}>{MOOD_LABEL[p.mood]}</Chip>
-              <Button size="sm" variant="primary" onClick={() => setSharing(true)} style={{ marginLeft: 'auto' }}>
-                SHARE ON X
-              </Button>
-            </div>
-            <h1 style={{ fontSize: 'clamp(44px, 6vw, 72px)' }}>{p.name.toUpperCase()}</h1>
-            <p style={{ fontSize: 17 }}>
-              ${t.symbol} · {t.name} · {sp.personality} <b>Move:</b> {sp.move}
-            </p>
+          <div className="stack pet-month">
+            <Card flat className="stack" style={{ gap: 10 }}>
+              <h2 className="t-h3">{p.name}'s month</h2>
+              {history.data && <MoodStrip history={history.data} />}
+              <ol className="diary">
+                {diaryEntries(p, history.data ?? null).map((d, i) => (
+                  <li key={i} className="diary__row">
+                    <span className="diary__when" style={{ background: d.bg }}>
+                      {d.when}
+                    </span>
+                    <span>
+                      <b>{d.tag}</b> “{d.text}”
+                    </span>
+                  </li>
+                ))}
+              </ol>
+            </Card>
           </div>
 
-          <div id="fans" className="profile__fans">
+          <div id="fans" className="pet-fans">
             <FanWall pet={p} sample={pet.demo} fans={fans} />
           </div>
 
-          <div className="stack profile__diary" style={{ gap: 10 }}>
-            <h2 style={{ fontSize: 24 }}>DIARY</h2>
-            {history.data && <MoodStrip history={history.data} />}
-            {diaryEntries(p, history.data ?? null).map((d, i) => (
-              <div
-                key={i}
-                className="card card--shadow"
-                style={{ display: 'grid', gridTemplateColumns: '84px minmax(0, 1fr)', gap: 12, alignItems: 'center', padding: 10 }}
-              >
-                <span className="display" style={{ border: 'var(--border)', background: d.bg, textAlign: 'center', padding: 6, fontSize: 13 }}>
-                  {d.when}
-                </span>
-                <span>
-                  <b className="display" style={{ fontSize: 13 }}>
-                    {d.tag}
-                  </b>
-                  <br />“{d.text}”
-                </span>
-              </div>
-            ))}
-          </div>
-
-          <div className="stack profile__traits" style={{ gap: 10 }}>
-            <h2 style={{ fontSize: 24 }}>TRAITS & ACCESSORIES</h2>
-            <div className="row" style={{ gap: 8 }}>
-              {p.traits.length ? (
-                p.traits.map((tr) => (
+          <div className="pet-traits">
+            <Card flat className="stack" style={{ gap: 10 }}>
+              <h2 className="t-h3">Passport</h2>
+              <dl className="passport">
+                {facts.map(([k, v]) => (
+                  <div key={k}>
+                    <dt className="label">{k}</dt>
+                    <dd className="num">{v}</dd>
+                  </div>
+                ))}
+              </dl>
+              <div className="row" style={{ gap: 6 }}>
+                {p.traits.map((tr) => (
                   <Chip key={tr} bg="var(--mint)">
                     {tr}
                   </Chip>
-                ))
-              ) : (
-                <span className="muted">No traits earned yet.</span>
-              )}
-              {p.accessory && (
-                <Chip bg={ACCESSORIES[p.accessory].fill === '#111111' ? 'var(--pink)' : ACCESSORIES[p.accessory].fill}>
-                  Wearing: {ACCESSORIES[p.accessory].name}
-                </Chip>
-              )}
-            </div>
+                ))}
+                {p.accessory && (
+                  <Chip bg={ACCESSORIES[p.accessory].fill === '#111111' ? 'var(--pink)' : ACCESSORIES[p.accessory].fill}>
+                    Wearing: {ACCESSORIES[p.accessory].name}
+                  </Chip>
+                )}
+                {!p.traits.length && !p.accessory && <span className="muted">No traits earned yet.</span>}
+              </div>
+            </Card>
           </div>
 
-          <div className="profile__chat">
-            <PetChat
-              key={t.address}
-              pet={p}
-              history={history.data ?? null}
-              solChange24h={sol.data ?? null}
-              fans={fans.wall}
-              seasonEntry={season.demo ? null : findPet(season.data, t.address)}
-            />
+          <div className="pet-season">
+            <SeasonCard history={history.data ?? null} fans={fans.wall} entry={seasonEntry} sample={pet.demo} />
           </div>
-        </section>
+          <div className="pet-collect">
+            <CollectPet pet={p} sample={pet.demo} />
+          </div>
+        </div>
       </div>
       {sharing && <ShareSheet pet={p} sample={pet.demo} onClose={closeShare} />}
     </div>
