@@ -83,7 +83,7 @@ export function Zoo() {
               </div>
 
               <SectionTitle title={`MY BAG ZOO · ${pets.length} PETS`} aside={needCare ? `${needCare} need care` : 'Everyone is doing fine'} />
-              <div className="grid-auto" style={{ ['--min' as string]: '190px' }}>
+              <div className="grid-auto grid-auto--pair" style={{ ['--min' as string]: '190px' }}>
                 {pets.map((p) => (
                   <PetCard key={p.id} pet={p} />
                 ))}

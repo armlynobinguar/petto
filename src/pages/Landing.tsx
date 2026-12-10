@@ -72,7 +72,7 @@ export function Landing() {
 
       <section id="species" className="container stack band" style={{ gap: 28 }}>
         <h2 className="band__title">MEET THE PETTOS</h2>
-        <div className="grid-auto" style={{ ['--min' as string]: '180px' }}>
+        <div className="grid-auto grid-auto--pair" style={{ ['--min' as string]: '180px' }}>
           {SPECIES_LIST.map((s) => (
             <div key={s.id} className="card card--shadow stack" style={{ gap: 8 }}>
               <div className="stage" style={{ height: 170, background: s.stage }}>

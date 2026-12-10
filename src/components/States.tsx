@@ -19,7 +19,7 @@ export function LoadingPets({ label = 'Waking your pets up…', count = 6 }: { l
           {label}
         </span>
       </div>
-      <div className="grid-auto" style={{ ['--min' as string]: '190px' }}>
+      <div className="grid-auto grid-auto--pair" style={{ ['--min' as string]: '190px' }}>
         {Array.from({ length: count }).map((_, i) => (
           <div key={i} className="skeleton" style={{ height: 230 }} />
         ))}

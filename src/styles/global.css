@@ -184,3 +184,11 @@ input {
     animation: none;
   }
 }
+
+/* Small cards two to a row on phones, instead of one tall card per screen. */
+@media (max-width: 640px) {
+  .grid-auto--pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    --gap: 12px;
+  }
+}
