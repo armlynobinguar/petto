@@ -24,7 +24,7 @@ function Glyph({ b, size = 36 }: { b: BrowserInfo; size?: number }) {
   );
 }
 
-/** Link to the store listing, or the extension page while it isn't published yet. */
+/** Link to the store listing, or the download steps on the extension page while it isn't published yet. */
 function StoreLink({ b, className, style, children }: { b: BrowserInfo; className?: string; style?: React.CSSProperties; children: React.ReactNode }) {
   if (b.url) {
     return (
@@ -34,7 +34,7 @@ function StoreLink({ b, className, style, children }: { b: BrowserInfo; classNam
     );
   }
   return (
-    <Link to={`/extension#${b.id}`} className={className} style={style}>
+    <Link to="/extension#install" className={className} style={style}>
       {children}
     </Link>
   );
