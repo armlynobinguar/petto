@@ -1,11 +1,18 @@
 import { useState, type FormEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Button, LinkButton, Sticker } from '../components/ui';
+import { Button, LinkButton, MoodBadge, Sticker } from '../components/ui';
 import { PetSvg } from '../components/PetSvg';
-import { SPECIES_LIST } from '../pet/species';
+import { SPECIES_LIST, type AccessoryId, type Mood, type SpeciesId } from '../pet/species';
 import { InstallExtension } from '../components/InstallExtension';
 import { mintFromShare } from '../onboard/shared';
 import './landing.css';
+
+/** Three pets in three moods on one shelf, so the idea reads in a glance. */
+const SHELF: { species: SpeciesId; mood: Mood; accessory?: AccessoryId; size: number }[] = [
+  { species: 'kitto', mood: 'hungry', accessory: 'shades', size: 132 },
+  { species: 'puppo', mood: 'thriving', accessory: 'crown', size: 168 },
+  { species: 'froggo', mood: 'happy', accessory: 'cap', size: 132 },
+];
 
 /** The landing's main action: paste a mint (or a pump.fun, Solscan or Petto link) and its pet opens. */
 function MintField() {
@@ -76,7 +83,8 @@ const FEATURES = [
 export function Landing() {
   return (
     <div className="landing">
-      <section className="container hero">
+      <section className="hero-band">
+        <div className="container hero">
         <div className="hero__copy">
           <Sticker tilt={-2}>Built on Solana</Sticker>
           <h1 className="hero__title">Your token, alive.</h1>
@@ -91,18 +99,20 @@ export function Landing() {
           </div>
           <InstallExtension linksOnly />
         </div>
-        <div className="hero__art">
-          <PetSvg species="kitto" mood="thriving" size={320} color="#FF6B35" className="anim-bob" title="A thriving Petto" />
-          <span className="hero__tag hero__tag--tl" aria-hidden="true">
-            <Sticker bg="var(--paper)" color="var(--ink)" tilt={-4}>
-              THRIVING
-            </Sticker>
+        <div className="hero__art stage" role="img" aria-label="Three Petto pets on a shelf: a hungry Kitto, a thriving Puppo and a happy Froggo">
+          <span className="hero__tag">
+            <Sticker tilt={-3}>Three tokens, three moods</Sticker>
           </span>
-          <span className="hero__tag hero__tag--br" aria-hidden="true">
-            <Sticker tilt={3} color="var(--paper)">
-              Vol $1.2M · +412 holders
-            </Sticker>
-          </span>
+          <div className="hero__ground" aria-hidden="true" />
+          <div className="hero__shelf" aria-hidden="true">
+            {SHELF.map((p) => (
+              <figure key={p.species} className={p.mood === 'thriving' ? 'hero__pet hero__pet--mid' : 'hero__pet'}>
+                <PetSvg species={p.species} mood={p.mood} accessory={p.accessory} size={p.size} className={p.mood === 'thriving' ? 'anim-bob' : undefined} />
+                <MoodBadge mood={p.mood} filled />
+              </figure>
+            ))}
+          </div>
+        </div>
         </div>
       </section>
 
