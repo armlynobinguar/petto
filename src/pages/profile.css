@@ -1,0 +1,49 @@
+/*
+ * Pet profile on phones: one column in the order people read it. Name and
+ * share first, then the pet, its stats, its fans and diary, then the chat;
+ * season and collecting come last.
+ */
+@media (max-width: 720px) {
+  .profile__side,
+  .profile__main {
+    display: contents;
+  }
+
+  .profile__head {
+    order: 1;
+  }
+  .profile__passport {
+    order: 2;
+  }
+  .profile__stats {
+    order: 3;
+  }
+  .profile__chat {
+    order: 4;
+  }
+  .profile__price {
+    order: 5;
+  }
+  .profile__fans {
+    order: 6;
+  }
+  .profile__diary {
+    order: 7;
+  }
+  .profile__traits {
+    order: 8;
+  }
+  .profile__season {
+    order: 9;
+  }
+  .profile__collect {
+    order: 10;
+  }
+
+  .split:has(> .profile__side) {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: 22px;
+  }
+}
