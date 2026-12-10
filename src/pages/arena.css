@@ -1,0 +1,94 @@
+.fight {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+}
+
+.fighter {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: 14px 10px;
+  border: var(--border);
+  border-radius: var(--r-3);
+  text-align: center;
+}
+
+.fighter svg {
+  max-width: 100%;
+  height: auto;
+}
+
+.fight__vs {
+  font: 34px var(--font-display);
+  transform: rotate(-6deg);
+}
+
+/* Mirrored bars: you grow left from the stat's name, the opponent grows right. */
+.mirror {
+  display: grid;
+  grid-template-columns: 4.8em minmax(0, 1fr) 7em minmax(0, 1fr) 4.8em;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--fs-label);
+}
+
+.mirror .num {
+  font-size: var(--fs-label);
+}
+
+.mirror__lead {
+  text-decoration: underline 2px;
+  text-underline-offset: 3px;
+}
+
+.mirror em {
+  font-style: normal;
+  font-weight: 700;
+  text-align: center;
+  color: var(--ink-2);
+}
+
+.mirror__bar {
+  display: flex;
+}
+
+.mirror__bar--a {
+  justify-content: flex-end;
+}
+
+.mirror__bar > span {
+  display: block;
+  height: 12px;
+  border: var(--border-2);
+  border-radius: var(--r-pill);
+  transition: width 400ms ease;
+}
+
+.mirror__bar > span[style*='width: 0%'] {
+  border: 0;
+}
+
+.arena-lead {
+  margin-left: auto;
+}
+
+@media (max-width: 640px) {
+  .fight {
+    gap: 6px;
+  }
+
+  .fight__vs {
+    font-size: 24px;
+  }
+
+  .mirror {
+    grid-template-columns: 4em minmax(0, 1fr) 4.6em minmax(0, 1fr) 4em;
+    gap: 5px;
+  }
+
+  .arena-lead {
+    margin-left: 0;
+  }
+}

@@ -4,22 +4,41 @@ import { DemoBanner, LoadingPets } from '../components/States';
 import { PetBoard } from '../components/SeasonBoard';
 import { Button, Card, LinkButton, Sticker } from '../components/ui';
 import { useZoo } from '../lib/data';
-import { battle } from '../pet/battle';
+import { battle, leadLine, matchup, type MatchupRow } from '../pet/battle';
 import type { Pet } from '../pet/engine';
-import { MOOD_STAGE } from '../pet/species';
+import { MOOD_TONE, sentenceCase } from '../pet/tone';
 import { daysLeft, endsLabel } from '../season/calendar';
 import { useSeason } from '../season/useSeason';
 import { useWalletMints } from '../wallet/useWalletMints';
+import './arena.css';
 
 function Fighter({ pet, label }: { pet: Pet; label: string }) {
   return (
-    <div className="stage stack" style={{ background: MOOD_STAGE[pet.mood], height: 260, gap: 6, padding: 10 }}>
-      <PetSvg species={pet.species} mood={pet.mood} accessory={pet.accessory} size={150} />
-      <span className="display" style={{ fontSize: 18 }}>
-        {pet.name.toUpperCase()}
-      </span>
-      <span className="muted" style={{ fontWeight: 700 }}>
+    <div className="fighter" style={{ background: MOOD_TONE[pet.mood] }}>
+      <PetSvg species={pet.species} mood={pet.mood} accessory={pet.accessory} size={130} />
+      <b className="t-h3">{pet.name}</b>
+      <span className="label">
         ${pet.token.symbol} · {label}
+      </span>
+    </div>
+  );
+}
+
+/** One stat, mirrored: your pet's bar grows left from the label, the opponent's grows right. */
+function MirrorRow({ row }: { row: MatchupRow }) {
+  const fill = (down: boolean, side: 'a' | 'b') => (down ? 'var(--alarm)' : side === 'a' ? 'var(--mint)' : 'var(--sky)');
+  return (
+    <div className="mirror" role="group" aria-label={`${row.name}: you ${row.a}, opponent ${row.b}`}>
+      <span className={`num${row.winner === 'a' ? ' mirror__lead' : ''}`}>{row.a}</span>
+      <span className="mirror__bar mirror__bar--a">
+        <span style={{ width: `${row.aPct}%`, background: fill(row.aDown, 'a') }} />
+      </span>
+      <em>{row.name}</em>
+      <span className="mirror__bar">
+        <span style={{ width: `${row.bPct}%`, background: fill(row.bDown, 'b') }} />
+      </span>
+      <span className={`num${row.winner === 'b' ? ' mirror__lead' : ''}`} style={{ textAlign: 'right' }}>
+        {row.b}
       </span>
     </div>
   );
@@ -37,6 +56,7 @@ export function Arena() {
   const a = pets[ai % Math.max(1, pets.length)];
   const b = pets[bi % Math.max(1, pets.length)];
   const result = useMemo(() => (a && b ? battle(a, b) : null), [a, b]);
+  const rows = useMemo(() => (a && b ? matchup(a, b) : []), [a, b]);
 
   const newOpponent = () => {
     setFought(false);
@@ -53,7 +73,7 @@ export function Arena() {
       <div className="split">
         <section className="split__main">
           <div className="section-title">
-            <h1 style={{ fontSize: 'clamp(40px, 6vw, 64px)' }}>PET BATTLE</h1>
+            <h1 className="t-h1">Pet battle</h1>
             <span className="muted" style={{ fontWeight: 700 }}>
               The token that did better in the last 24h wins
             </span>
@@ -61,10 +81,10 @@ export function Arena() {
 
           {zoo.loading ? (
             <LoadingPets count={2} />
-          ) : pets.length < 2 ? (
+          ) : pets.length < 2 || !a || !b ? (
             <Card shadow>You need at least two living pets to battle. Adopt another egg first.</Card>
           ) : (
-            <Card shadow="lg" className="stack" style={{ gap: 18, padding: 22 }}>
+            <Card shadow className="stack arena-card" style={{ gap: 18 }}>
               <div className="field" style={{ maxWidth: 320 }}>
                 <label htmlFor="fighter">Your fighter</label>
                 <select
@@ -83,59 +103,50 @@ export function Arena() {
                   ))}
                 </select>
               </div>
-              <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) 70px minmax(0, 1fr)', alignItems: 'center', gap: 10 }}>
+              <div className="fight">
                 <Fighter pet={a} label="you" />
-                <span className="display" style={{ fontSize: 38, textAlign: 'center', transform: 'rotate(-8deg)' }}>
+                <span className="fight__vs" aria-hidden="true">
                   VS
                 </span>
                 <Fighter pet={b} label="opponent" />
               </div>
 
+              <div className="stack" style={{ gap: 10 }}>
+                {rows.map((r) => (
+                  <MirrorRow key={r.name} row={r} />
+                ))}
+              </div>
+
               {fought && result && (
-                <>
-                  <div className="stack" style={{ gap: 8 }}>
-                    {result.rounds.map((r) => (
-                      <div
-                        key={r.name}
-                        style={{ border: 'var(--border)', display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) 150px minmax(0, 1fr)', textAlign: 'center' }}
-                      >
-                        <span className="display" style={{ padding: 10, background: r.winner === 'a' ? 'var(--mint)' : 'var(--paper)' }}>
-                          {r.a}
-                        </span>
-                        <span style={{ padding: 10, fontWeight: 700, fontSize: 13, borderLeft: 'var(--border)', borderRight: 'var(--border)' }}>{r.name}</span>
-                        <span className="display" style={{ padding: 10, background: r.winner === 'b' ? 'var(--mint)' : 'var(--paper)' }}>
-                          {r.b}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-                  <Sticker tilt={-1} style={{ fontSize: 24, padding: '12px 18px', alignSelf: 'flex-start' }}>
-                    {result.winner ? `${result.winner.name.toUpperCase()} WINS!` : "IT'S A DRAW"}
-                  </Sticker>
-                </>
+                <Sticker tilt={-2} bg="var(--orange)" color="var(--ink)" style={{ fontSize: 22, padding: '10px 16px', alignSelf: 'flex-start' }}>
+                  {result.winner ? `${result.winner.name} wins!` : "It's a draw"}
+                </Sticker>
               )}
 
               <div className="row" style={{ gap: 10 }}>
-                <Button variant="primary" onClick={() => setFought(true)} disabled={fought}>
-                  {fought ? 'BATTLE DONE' : 'FIGHT!'}
+                <Button variant="primary" size="lg" onClick={() => setFought(true)} disabled={fought}>
+                  {fought ? 'Battle done' : 'Fight!'}
                 </Button>
-                <Button onClick={newOpponent}>NEW OPPONENT</Button>
+                <Button onClick={newOpponent}>New opponent</Button>
+                {!fought && (
+                  <span className="sticker arena-lead" style={{ background: 'var(--ink)' }}>
+                    {leadLine(a, b, rows)}
+                  </span>
+                )}
               </div>
-              <span className="muted">Data by CoinGecko API</span>
+              <span className="muted">Better last 24h wins, best of three · Data by CoinGecko API</span>
             </Card>
           )}
         </section>
 
         <aside className="split__side">
-          <Card dark style={{ boxShadow: '6px 6px 0 var(--orange)' }}>
-            <div className="display" style={{ color: 'var(--yellow)', fontSize: 20 }}>
-              {season.data?.season.label ?? 'SEASON'} LEADERBOARD
-            </div>
-            <p style={{ marginTop: 6 }}>
+          <Card flat className="stack" style={{ gap: 4 }}>
+            <h2 className="t-h3">{season.data ? sentenceCase(season.data.season.label) : 'Season'} leaderboard</h2>
+            <span className="muted">
               {season.data
                 ? `${season.data.season.month} · ${daysLeft(season.data.season)} days left · ${endsLabel(season.data.season)}`
                 : 'A new season every month'}
-            </p>
+            </span>
           </Card>
           {season.loading ? (
             <div className="skeleton" style={{ height: 240 }} role="status" aria-label="Loading the season leaderboard" />
@@ -146,7 +157,7 @@ export function Arena() {
             {season.demo ? 'Sample season: add a CoinGecko key to rank live pets. ' : ''}Battles are for fun; season points come from a whole month of data.
           </span>
           <LinkButton to="/season" size="sm">
-            FULL LEADERBOARDS
+            Full leaderboards
           </LinkButton>
         </aside>
       </div>
