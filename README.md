@@ -82,6 +82,8 @@ No charts to learn. Just check on your pet.
 - **Cheer and tip it from the post.** Every shared pet is a Blink: in wallets that support Blinks, the post itself gets buttons to cheer the pet, tip it SOL or collect it, on devnet for now.
 - **Meet pets where you already are.** With the browser extension, every Solana mint and $TICKER on X, DEX Screener, Birdeye, Solscan, pump.fun, CoinGecko and GeckoTerminal gets a tiny live pet. Hover it for its mood and stats, open a token's page and its pet waits in the corner, and keep a watchlist in the toolbar.
 - **Meet its fans.** Each pet's fan wall shows every cheer, tip and collect, checked on chain, and the pet can tell you who its biggest fan is.
+- **Keep it in your pocket.** Petto is built for phones: a tab bar within thumb reach, a short walkthrough on your first visit, and dialogs that slide up from the bottom. Add it to your home screen and it opens like an app, even with a weak signal.
+- **Share a token to it.** Once Petto is on your phone, share a pump.fun page, a Solscan link or a post with a contract address to Petto from any app, and that token's pet opens.
 
 ## Who it's for
 
@@ -98,7 +100,7 @@ No charts to learn. Just check on your pet.
 - [x] Tips and actions straight from social posts (every pet is a Blink on devnet: cheer it, tip it or collect it right from a post, and see your fans on its fan wall)
 - [x] Season leaderboards (a new season every month: pets ranked by good days, glow-up, milestones and fans; trainers ranked by what they gave; on the Season page, in the Arena, on every pet's profile and in its chat)
 - [x] Browser extension that shows the pet on the sites you already use (Chrome and Edge: a live pet next to every mint and $TICKER on X, DEX Screener, Birdeye, Solscan, pump.fun, CoinGecko and GeckoTerminal, a pet in the corner of token pages, and your watchlist in the toolbar)
-- [ ] Mobile polish and onboarding
+- [x] Mobile polish and onboarding (a first-visit walkthrough, a thumb-reach tab bar and bottom sheets on phones, add to home screen, share any token link to Petto from other apps, and a one-time nudge to the extension on desktops)
 
 ## For developers
 
@@ -107,6 +109,10 @@ pnpm install
 cp .env.example .env   # add a CoinGecko API key
 pnpm dev
 ```
+
+### On phones
+
+Petto is a progressive web app: `public/manifest.webmanifest` makes it installable, and `public/sw.js` keeps the app shell (never market data) for instant launches and an offline screen. The service worker only registers in production builds, so `pnpm dev` is unaffected. Its share target sends shared links to `/share`, which finds the token in them and opens its pet. Regenerate the home-screen icons from `public/favicon.svg` with `node scripts/pwa-icons.mjs` (needs Chrome). The walkthrough and nudges remember what you've seen under the `petto.onboard:` keys in localStorage; clear them to see them again, or use **Take the tour** in the footer.
 
 ### Browser extension
 
