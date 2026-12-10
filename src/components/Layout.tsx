@@ -1,6 +1,8 @@
 import { NavLink, Outlet, Link, useLocation } from 'react-router-dom';
 import { ErrorBoundary } from './ErrorBoundary';
 import { ConnectButton } from '../wallet/ConnectButton';
+import { useTour } from '../onboard/useTour';
+import { Walkthrough } from './Walkthrough';
 import './layout.css';
 
 const NAV = [
@@ -13,6 +15,7 @@ const NAV = [
 
 export function Layout() {
   const { pathname } = useLocation();
+  const tour = useTour(pathname);
   return (
     <div className="layout">
       <a href="#main" className="skip-link">
@@ -52,6 +55,7 @@ export function Layout() {
           </span>
         </div>
       </footer>
+      {tour.open && <Walkthrough onClose={tour.close} />}
     </div>
   );
 }
