@@ -4,6 +4,7 @@ import { ConnectButton } from '../wallet/ConnectButton';
 import { useTour } from '../onboard/useTour';
 import { Walkthrough } from './Walkthrough';
 import { TabBar } from './TabBar';
+import { Nudge } from './Nudge';
 import './layout.css';
 
 const NAV = [
@@ -57,6 +58,7 @@ export function Layout() {
         </div>
       </footer>
       <TabBar />
+      <Nudge pathname={pathname} touring={tour.open} />
       {tour.open && <Walkthrough onClose={tour.close} />}
     </div>
   );

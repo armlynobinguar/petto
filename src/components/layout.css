@@ -220,3 +220,38 @@
     padding-bottom: calc(58px + env(safe-area-inset-bottom));
   }
 }
+
+/* A single dismissible suggestion, bottom corner on desktops, above the tab bar on phones. */
+.nudge {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 15;
+  width: min(380px, calc(100vw - 32px));
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  animation: nudge-in 240ms ease-out;
+}
+
+@keyframes nudge-in {
+  from {
+    transform: translateY(16px);
+    opacity: 0;
+  }
+}
+
+@media (max-width: 720px) {
+  .nudge {
+    left: 12px;
+    right: 12px;
+    width: auto;
+    bottom: calc(58px + env(safe-area-inset-bottom) + 12px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nudge {
+    animation: none;
+  }
+}
