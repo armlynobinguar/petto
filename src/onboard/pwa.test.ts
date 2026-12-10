@@ -63,3 +63,17 @@ describe('vercel.json', () => {
     expect(new Set(sources).size).toBe(sources.length);
   });
 });
+
+describe('.vercelignore', () => {
+  // Vercel builds from the uploaded files only: an ignored folder the app imports breaks the deploy while CI stays green.
+  it('uploads the extension source the share page imports', () => {
+    expect(read('src/onboard/shared.ts')).toContain('extension/src/');
+    const rules = read('.vercelignore')
+      .split('\n')
+      .map((l) => l.trim())
+      .filter((l) => l && !l.startsWith('#'));
+    expect(rules).not.toContain('extension');
+    expect(rules).not.toContain('extension/');
+    expect(rules.some((r) => r.startsWith('extension/') && !r.startsWith('extension/dist'))).toBe(false);
+  });
+});
