@@ -1,0 +1,72 @@
+.egg-row {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  padding: 10px;
+}
+
+.egg-row__stage {
+  height: 70px;
+  border-width: 2px;
+  border-radius: 12px;
+}
+
+/* The address search: one field with its button inside, like the landing's. */
+.egg-search {
+  display: flex;
+  gap: 8px;
+  padding: 5px;
+  border: var(--border);
+  border-radius: var(--r-2);
+  background: var(--paper);
+  box-shadow: var(--shadow-2);
+}
+
+.egg-search:focus-within {
+  outline: 3px solid var(--orange);
+  outline-offset: 3px;
+}
+
+.egg-search input {
+  flex: 1;
+  min-width: 0;
+  min-height: 42px;
+  padding: 0 10px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: 500 16px var(--font-body);
+}
+
+.egg-search input:focus {
+  outline: none;
+}
+
+.egg-search .btn {
+  box-shadow: none;
+}
+
+/* Trending and brand new as a segmented pill. */
+.egg-tabs {
+  display: inline-flex;
+  align-self: flex-start;
+  gap: 4px;
+  padding: 4px;
+  border: var(--border-2);
+  border-radius: var(--r-pill);
+  background: var(--paper);
+}
+
+.egg-tabs .btn {
+  border-color: transparent;
+  border-radius: var(--r-pill);
+  box-shadow: none;
+  transform: none;
+  background: transparent;
+}
+
+.egg-tabs .btn[aria-selected='true'] {
+  background: var(--ink);
+  color: var(--yellow);
+}

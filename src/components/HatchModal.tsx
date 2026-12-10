@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { defaultName, makePet, type TokenMarket } from '../pet/engine';
-import { MOOD_STAGE, SPECIES } from '../pet/species';
+import { SPECIES } from '../pet/species';
+import { MOOD_TONE } from '../pet/tone';
 import { saveAdoption } from '../lib/adoptions';
 import { EggSvg, PetSvg } from './PetSvg';
 import { Button, Sticker } from './ui';
@@ -44,13 +45,13 @@ export function HatchModal({ token, onClose }: { token: TokenMarket; onClose: ()
       aria-label={`Hatch the $${token.symbol} egg`}
       className="sheet sheet--narrow"
       style={{
-        background: step === 'reveal' ? 'var(--ink)' : 'var(--yellow)',
+        background: step === 'reveal' ? 'var(--ink)' : 'var(--sun)',
         color: step === 'reveal' ? 'var(--paper)' : 'var(--ink)',
       }}
     >
       <div className="stack" style={{ alignItems: 'center', gap: 18, padding: 28, textAlign: 'center' }}>
         <div className="row" style={{ justifyContent: 'space-between', width: '100%' }}>
-          <span className="muted" style={{ fontWeight: 700 }}>
+          <span className="chip" style={{ background: 'var(--yellow)', color: 'var(--ink)' }}>
             ${token.symbol} egg
           </span>
           <Button size="sm" onClick={() => dialog.current?.close()} aria-label="Close">
@@ -61,7 +62,7 @@ export function HatchModal({ token, onClose }: { token: TokenMarket; onClose: ()
         {step === 'wobble' && (
           <>
             <EggSvg color={sp.body} size={200} className="anim-wobble" />
-            <h2 style={{ fontSize: 32 }}>SOMETHING'S MOVING…</h2>
+            <h2 className="t-h2">Something's moving…</h2>
           </>
         )}
 
@@ -69,7 +70,7 @@ export function HatchModal({ token, onClose }: { token: TokenMarket; onClose: ()
           <>
             <EggSvg color={sp.body} size={200} cracked={taps > 0} className={taps > 1 ? 'anim-wobble' : undefined} />
             <Button variant="primary" size="lg" onClick={tap}>
-              TAP TO HATCH!
+              Tap to hatch!
             </Button>
             <span className="muted" style={{ fontWeight: 700 }}>
               {TAPS - taps} more {TAPS - taps === 1 ? 'tap' : 'taps'}
@@ -79,38 +80,40 @@ export function HatchModal({ token, onClose }: { token: TokenMarket; onClose: ()
 
         {step === 'reveal' && (
           <>
-            <div className="stage" style={{ width: 230, height: 230, background: MOOD_STAGE[pet.mood], borderColor: 'var(--paper)' }}>
+            <div className="stage" style={{ width: 230, height: 230, background: MOOD_TONE[pet.mood], borderColor: 'var(--paper)' }}>
               <PetSvg species={pet.species} mood={pet.mood} size={180} />
               <span style={{ position: 'absolute', top: 8, right: 8 }}>
                 <Sticker bg="var(--sky)" color="var(--ink)" tilt={6}>
-                  {sp.rarity.toUpperCase()}
+                  {sp.rarity}
                 </Sticker>
               </span>
             </div>
-            <h2 style={{ fontSize: 36, color: 'var(--yellow)' }}>IT'S A {sp.name.toUpperCase()}!</h2>
+            <h2 className="t-h1" style={{ color: 'var(--yellow)' }}>
+              It's a {sp.name}!
+            </h2>
             <p style={{ lineHeight: 1.5 }}>
               {sp.personality}
               <br />
               <b>{sp.move}</b>
             </p>
             <Button variant="primary" onClick={() => setStep('name')}>
-              NAME IT
+              Name it
             </Button>
           </>
         )}
 
         {step === 'name' && (
           <>
-            <div className="stage" style={{ width: 160, height: 160, background: MOOD_STAGE[pet.mood] }}>
+            <div className="stage" style={{ width: 160, height: 160, background: MOOD_TONE[pet.mood] }}>
               <PetSvg species={pet.species} mood={pet.mood} size={120} />
             </div>
-            <h2 style={{ fontSize: 30 }}>NAME YOUR {sp.name.toUpperCase()}</h2>
+            <h2 className="t-h2">Name your {sp.name}</h2>
             <div className="field" style={{ width: '100%', textAlign: 'left' }}>
               <label htmlFor="pet-name">Pet name</label>
               <input id="pet-name" className="input" maxLength={20} value={name} onChange={(e) => setName(e.target.value)} />
             </div>
             <Button variant="primary" size="lg" block onClick={adopt}>
-              ADOPT {name.trim().toUpperCase() || 'IT'}
+              Adopt {name.trim() || 'it'}
             </Button>
             <span className="muted">Saved on this device for now. Minting as a Solana NFT is coming next.</span>
           </>

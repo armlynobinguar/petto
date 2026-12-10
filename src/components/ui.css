@@ -155,6 +155,9 @@
   text-transform: uppercase;
   transform: rotate(-3deg);
   white-space: nowrap;
+  /* Never stretch across a column, whatever the parent's alignment. */
+  width: fit-content;
+  max-width: 100%;
 }
 
 /* Badges: a pill, sentence case, with an optional mood dot. */
