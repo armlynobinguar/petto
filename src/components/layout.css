@@ -125,7 +125,8 @@
 }
 
 .demo-banner {
-  border: 3px dashed var(--ink);
+  border: 2px dashed var(--ink);
+  border-radius: var(--r-2);
   padding: 10px 14px;
   font-size: 14px;
   font-weight: 700;

@@ -48,6 +48,7 @@ export function Card({
   children,
   shadow,
   dark,
+  flat,
   style,
   className,
   id,
@@ -56,10 +57,14 @@ export function Card({
   id?: string;
   shadow?: 'sm' | 'lg' | boolean;
   dark?: boolean;
+  /** A tile: 2px line and no shadow. */
+  flat?: boolean;
   style?: CSSProperties;
   className?: string;
 }) {
-  const cls = ['card', shadow === 'lg' ? 'card--shadow-lg' : shadow ? 'card--shadow' : '', dark ? 'card--dark' : '', className ?? ''].filter(Boolean).join(' ');
+  const cls = ['card', shadow === 'lg' ? 'card--shadow-lg' : shadow ? 'card--shadow' : '', dark ? 'card--dark' : '', flat ? 'card--flat' : '', className ?? '']
+    .filter(Boolean)
+    .join(' ');
   return (
     <div id={id} className={cls} style={style}>
       {children}
