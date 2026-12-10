@@ -213,3 +213,12 @@
     animation: none;
   }
 }
+
+.install-steps {
+  margin: 0;
+  padding: 12px 12px 12px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  line-height: 1.45;
+}
