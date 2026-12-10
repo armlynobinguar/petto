@@ -333,3 +333,11 @@ select.input {
   gap: 6px;
   line-height: 1.45;
 }
+
+/* A status box inside a card: thanks, errors, "you own this". */
+.notice {
+  gap: 6px;
+  padding: 10px 12px;
+  border: var(--border-2);
+  border-radius: 12px;
+}

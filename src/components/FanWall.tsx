@@ -62,17 +62,15 @@ export function FanWall({ pet, sample, fans }: { pet: Pet; sample: boolean; fans
 
   const busy = status.step === 'sending';
   const buttons: { label: string; query: Record<string, string> }[] = ghost
-    ? [{ label: 'LEAVE A FLOWER', query: { do: 'cheer' } }]
-    : [{ label: 'CHEER (FREE)', query: { do: 'cheer' } }, ...TIP_PRESETS.map((sol) => ({ label: `TIP ${sol} SOL`, query: { do: 'tip', amount: sol } }))];
+    ? [{ label: 'Leave a flower', query: { do: 'cheer' } }]
+    : [{ label: 'Cheer (free)', query: { do: 'cheer' } }, ...TIP_PRESETS.map((sol) => ({ label: `Tip ${sol} SOL`, query: { do: 'tip', amount: sol } }))];
 
   return (
-    <Card className="stack" style={{ gap: 12 }}>
+    <Card flat className="stack" style={{ gap: 12 }}>
       <div className="row" style={{ justifyContent: 'space-between' }}>
-        <span className="display" style={{ fontSize: 18 }}>
-          FAN WALL
-        </span>
+        <h2 className="t-h3">Fan wall</h2>
         <Sticker tilt={-3} bg="var(--sky)" color="var(--ink)">
-          BLINK
+          Blink
         </Sticker>
       </div>
 
@@ -83,38 +81,38 @@ export function FanWall({ pet, sample, fans }: { pet: Pet; sample: boolean; fans
           {wall && (
             <div className="row" style={{ gap: 8, flexWrap: 'wrap' }} aria-label="Fan totals">
               <Chip bg="var(--yellow)">
-                {wall.cheers} {ghost ? (wall.cheers === 1 ? 'FLOWER' : 'FLOWERS') : wall.cheers === 1 ? 'CHEER' : 'CHEERS'}
+                {wall.cheers} {ghost ? (wall.cheers === 1 ? 'flower' : 'flowers') : wall.cheers === 1 ? 'cheer' : 'cheers'}
               </Chip>
-              <Chip bg="var(--mint)">{fmtSol(wall.tippedLamports)} TIPPED</Chip>
+              <Chip bg="var(--mint)">{fmtSol(wall.tippedLamports)} tipped</Chip>
               <Chip bg="var(--lilac)">
-                {wall.fans} {wall.fans === 1 ? 'FAN' : 'FANS'}
+                {wall.fans} {wall.fans === 1 ? 'fan' : 'fans'}
               </Chip>
-              {wall.today > 0 && <Chip bg="var(--pink)">{wall.today} TODAY</Chip>}
+              {wall.today > 0 && <Chip bg="var(--pink)">{wall.today} today</Chip>}
             </div>
           )}
 
           {!wallet.publicKey ? (
             <Button variant="dark" onClick={() => setVisible(true)} disabled={wallet.connecting}>
-              {wallet.connecting ? 'CONNECTING…' : `CONNECT WALLET TO ${ghost ? 'LEAVE A FLOWER' : 'CHEER OR TIP'}`}
+              {wallet.connecting ? 'Connecting…' : `Connect wallet to ${ghost ? 'leave a flower' : 'cheer or tip'}`}
             </Button>
           ) : (
             <div className="row" style={{ gap: 8, flexWrap: 'wrap' }}>
               {buttons.map((b, i) => (
                 <Button key={b.label} size="sm" variant={i === 0 ? 'primary' : 'light'} onClick={() => act(b.label, b.query)} disabled={busy}>
-                  {busy && status.label === b.label ? 'CHECK YOUR WALLET…' : b.label}
+                  {busy && status.label === b.label ? 'Check your wallet…' : b.label}
                 </Button>
               ))}
             </div>
           )}
 
           {status.step === 'done' && (
-            <div className="stack" style={{ gap: 6, border: 'var(--border)', padding: 10, background: 'var(--mint)' }} role="status">
+            <div className="stack notice" style={{ background: 'var(--mint)' }} role="status">
               <b>“{status.line}”</b>
               <ExtLink href={explorerTx(status.result.signature)}>View transaction ↗</ExtLink>
             </div>
           )}
           {status.step === 'failed' && (
-            <div className="stack" style={{ gap: 6, border: 'var(--border)', padding: 10, background: 'var(--alarm)' }} role="alert">
+            <div className="stack notice" style={{ background: 'var(--alarm)' }} role="alert">
               <span>{status.message}</span>
               {status.kind === 'insufficient-sol' && wallet.publicKey && (
                 <span>
