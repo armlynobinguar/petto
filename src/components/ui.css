@@ -181,12 +181,17 @@
   color: var(--ink);
 }
 
+.sheet--narrow {
+  width: min(440px, 92vw);
+}
+
 .sheet::backdrop {
   background: rgb(17 17 17 / 55%);
 }
 
 @media (max-width: 640px) {
-  .sheet {
+  .sheet,
+  .sheet--narrow {
     width: 100vw;
     max-width: 100vw;
     margin: auto 0 0;

@@ -42,11 +42,8 @@ export function HatchModal({ token, onClose }: { token: TokenMarket; onClose: ()
       ref={dialog}
       onClose={onClose}
       aria-label={`Hatch the $${token.symbol} egg`}
+      className="sheet sheet--narrow"
       style={{
-        border: 'var(--border)',
-        boxShadow: 'var(--shadow-lg)',
-        padding: 0,
-        width: 'min(440px, 92vw)',
         background: step === 'reveal' ? 'var(--ink)' : 'var(--yellow)',
         color: step === 'reveal' ? 'var(--paper)' : 'var(--ink)',
       }}
