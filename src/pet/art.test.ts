@@ -33,4 +33,15 @@ describe('petArt', () => {
     expect(head('happy').fill).toBe('#123456');
     expect(head('sick').fill).not.toBe('#123456');
   });
+
+  it('tags the eyes and the mouth in every mood, and nothing else', () => {
+    for (const s of SPECIES_LIST) {
+      for (const mood of MOODS) {
+        const art = petArt(s.id, { mood });
+        expect(art.body.some((l) => l.part === 'eyes')).toBe(true);
+        expect(art.body.filter((l) => l.part === 'mouth')).toHaveLength(1);
+        expect(art.body.find((l) => l.d === s.head)?.part).toBeUndefined();
+      }
+    }
+  });
 });
