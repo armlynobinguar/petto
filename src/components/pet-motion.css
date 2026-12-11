@@ -313,3 +313,14 @@
   transform-origin: 50% 50%;
   animation: pm-boo 0.9s ease-in-out;
 }
+
+/* Reduced motion: the pose and the effect stay, nothing loops or jumps. */
+@media (prefers-reduced-motion: reduce) {
+  .pm .pm__react,
+  .pm .pm__idle,
+  .pm .pm__eyes,
+  .pm .pm__mouth,
+  .pm .pm__fx {
+    animation: none !important;
+  }
+}
