@@ -56,6 +56,51 @@
   position: relative;
   z-index: 1;
   margin-bottom: 40px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.pet-hero__pet:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 6px;
+  border-radius: 24px;
+}
+
+/* What the pet says when tapped, in a bubble above its head. */
+.pet-hero__said {
+  position: absolute;
+  z-index: 3;
+  top: 18%;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.pet-hero__bubble {
+  display: inline-block;
+  padding: 6px 14px;
+  border: var(--border-2);
+  border-radius: var(--r-pill);
+  background: var(--paper);
+  font: 15px var(--font-display);
+  white-space: nowrap;
+  animation: bubble-pop 0.25s ease-out;
+}
+
+@keyframes bubble-pop {
+  from {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pet-hero__bubble {
+    animation: none;
+  }
 }
 
 .pet-hero__move {

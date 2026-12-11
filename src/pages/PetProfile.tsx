@@ -19,6 +19,7 @@ import { MOOD_TONE, sentenceCase } from '../pet/tone';
 import { vitals } from '../pet/vitals';
 import { findPet } from '../season/board';
 import { useSeason } from '../season/useSeason';
+import { usePetPoke } from '../components/usePetPoke';
 import './profile.css';
 
 function PriceCard({ token, sample }: { token: TokenMarket; sample: boolean }) {
@@ -51,6 +52,7 @@ export function PetProfile() {
   const season = useSeason();
   const [sharing, setSharing] = useState(false);
   const navigate = useNavigate();
+  const poke = usePetPoke(pet.data?.mood ?? 'happy');
 
   useEffect(() => {
     // /pet/{mint}#chat and #fans (where a Blink's thank-you points) jump to that section.
@@ -128,9 +130,21 @@ export function PetProfile() {
               <Sticker tilt={-3}>Day {fmtNum(p.ageDays)}</Sticker>
             </span>
             <div className="pet-hero__ground" aria-hidden="true" />
-            <div className={p.mood === 'thriving' || p.mood === 'happy' ? 'pet-hero__pet anim-bob' : 'pet-hero__pet'}>
-              <PetSvg species={p.species} mood={p.mood} accessory={p.accessory} size={190} title={`${p.name} the ${sp.name}, ${p.mood}`} />
-            </div>
+            <button type="button" className="pet-hero__pet" onClick={poke.poke} aria-label={`Pet ${p.name}`}>
+              <PetSvg
+                species={p.species}
+                mood={p.mood}
+                accessory={p.accessory}
+                size={190}
+                title={`${p.name} the ${sp.name}, ${p.mood}`}
+                animated
+                reacting={poke.reacting}
+                reactionKey={poke.key}
+              />
+            </button>
+            <span className="pet-hero__said" aria-live="polite">
+              {poke.line && <span className="pet-hero__bubble">{poke.line}</span>}
+            </span>
             <span className="pet-hero__move">
               {sp.personality.split('.')[0]} · {sp.move}
             </span>
