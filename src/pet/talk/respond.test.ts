@@ -127,6 +127,40 @@ describe('respond', () => {
   });
 });
 
+describe('mood questions', () => {
+  it('says what it would take to thrive', () => {
+    const r = respond(ctx(), 'What would make you thrive?', EMPTY_MEMORY, NOW);
+    expect(r.intent).toBe('moods');
+    expect(r.text).toMatch(/price up more than \+13\.3% on the day \(now \+5\.0%\)/);
+    expect(r.sources).toContain('rules');
+  });
+
+  it('names the other ways to get sick', () => {
+    const r = respond(ctx(), 'what would make you sick?', EMPTY_MEMORY, NOW);
+    expect(r.text).toMatch(/price down more than 30% on the day/);
+    expect(r.text).toMatch(/or fewer than 30% of trades being buys/);
+  });
+
+  it('answers a mood question even when it names a stat', () => {
+    expect(respond(ctx(), 'what would make you hungry?', EMPTY_MEMORY, NOW).intent).toBe('moods');
+  });
+
+  it('knows when it is already in that mood', () => {
+    expect(respond(ctx({ liquidityUsd: 100 }), 'are you a ghost?', EMPTY_MEMORY, NOW).text).toMatch(/a ghost right now/);
+  });
+
+  it('gives the nearest moods either side when none is named', () => {
+    const r = respond(ctx(), 'how far are your other moods?', EMPTY_MEMORY, NOW);
+    expect(r.text).toMatch(/happy right now/);
+    expect(r.text).toMatch(/To thrive/);
+    expect(r.text).toMatch(/get hungry with/);
+  });
+
+  it('still sends "what would make you happy?" to cheering up', () => {
+    expect(respond(ctx(), 'what would make you happy?', EMPTY_MEMORY, NOW).intent).toBe('cheer');
+  });
+});
+
 describe('suggestionsFor', () => {
   it('suggests follow-ups for the topic', () => {
     expect(suggestionsFor('price', ctx())).toEqual(['And last week?', 'What was your best day?', 'What is your market cap?']);
