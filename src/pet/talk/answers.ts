@@ -502,7 +502,7 @@ export const bye = ({ pet }: TalkContext): Answer =>
 
 export function help({ pet }: TalkContext): Answer {
   return say(
-    `Ask me how I feel and why, what would cheer me up, who my fans are, how my season is going, my price, volume, liquidity or holders, any day this month ("how was Dec 3?"), my best and worst days, when I evolve, or what my traits mean. I only know what ${pet.token.symbol}'s data says.`,
+    `Ask me how I feel and why, what would cheer me up, what would make me thrive (or sick), who my fans are, how my season is going, my price, volume, liquidity or holders, any day this month ("how was Dec 3?"), my best and worst days, when I evolve, or what my traits mean. I only know what ${pet.token.symbol}'s data says.`,
   );
 }
 
