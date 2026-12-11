@@ -1,0 +1,46 @@
+/*
+ * Animated pets. PetSvg nests three groups so loops never fight over `transform`:
+ *   .pm (mood classes)  >  .pm__react (tap reaction)  >  .pm__idle (idle loop)  >  .pm__eyes / .pm__mouth / .pm__fx
+ * The loop lengths come from src/pet/motion.ts through --pm-period.
+ */
+.pm .pm__react,
+.pm .pm__idle,
+.pm .pm__eyes,
+.pm .pm__mouth,
+.pm .pm__fx {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+/* Thriving: a springy hop with a squash on landing. */
+@keyframes pm-bounce {
+  0%,
+  100% {
+    transform: translateY(0) scale(1.04, 0.95);
+  }
+  35% {
+    transform: translateY(-10px) scale(0.97, 1.04);
+  }
+  60% {
+    transform: translateY(-4px) scale(1, 1);
+  }
+}
+
+.pm--bounce .pm__idle {
+  animation: pm-bounce var(--pm-period, 900ms) cubic-bezier(0.3, 0.7, 0.4, 1) infinite;
+}
+
+/* Happy: an easy side-to-side sway. */
+@keyframes pm-sway {
+  0%,
+  100% {
+    transform: rotate(-3deg);
+  }
+  50% {
+    transform: rotate(3deg) translateY(-2px);
+  }
+}
+
+.pm--sway .pm__idle {
+  animation: pm-sway var(--pm-period, 3s) ease-in-out infinite;
+}
