@@ -1,4 +1,4 @@
-import { useRef, type CSSProperties } from 'react';
+import { useRef, type CSSProperties, type KeyboardEvent } from 'react';
 import type { Pet } from '../pet/engine';
 import { distanceLabel, type MoodOption } from '../pet/preview';
 import type { Mood } from '../pet/species';
@@ -22,6 +22,17 @@ export function MoodPreview({ pet, plan, selected, onSelect }: Props) {
   const list = useRef<HTMLDivElement>(null);
   const picked = plan.find((o) => o.mood === selected) ?? plan.find((o) => o.current)!;
 
+  // A radio group: arrows move the choice and the focus together, Home and End jump to the ends.
+  function onKey(e: KeyboardEvent<HTMLDivElement>) {
+    const i = plan.findIndex((o) => o.mood === selected);
+    const step: Record<string, number> = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1, Home: -i, End: plan.length - 1 - i };
+    if (!(e.key in step)) return;
+    e.preventDefault();
+    const next = (i + step[e.key] + plan.length) % plan.length;
+    onSelect(plan[next].mood);
+    list.current?.querySelectorAll<HTMLButtonElement>('[role="radio"]')[next]?.focus();
+  }
+
   return (
     <section className="mood-preview" aria-labelledby="mood-preview-title">
       <div className="mood-preview__head">
@@ -31,7 +42,7 @@ export function MoodPreview({ pet, plan, selected, onSelect }: Props) {
         <span className="muted">Tap one to see {pet.name} in it</span>
       </div>
 
-      <div ref={list} role="radiogroup" aria-labelledby="mood-preview-title" className="mood-preview__list">
+      <div ref={list} role="radiogroup" aria-labelledby="mood-preview-title" className="mood-preview__list" onKeyDown={onKey}>
         {plan.map((o) => (
           <button
             key={o.mood}
