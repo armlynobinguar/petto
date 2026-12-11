@@ -12,6 +12,8 @@ export interface ArtLayer {
   strokeWidth: number;
   linejoin?: 'round';
   linecap?: 'round';
+  /** Face parts that move on their own when the pet is animated: eyes blink, mouths chomp. */
+  part?: 'eyes' | 'mouth';
 }
 
 export interface PetArt {
@@ -43,8 +45,8 @@ export function petArt(species: SpeciesId, { mood = 'happy', accessory, color }:
   const p = pose(shape, mood, accessory);
 
   const body: ArtLayer[] = [];
-  const add = (d: string, fill: string, stroke: string, strokeWidth: number, linejoin?: 'round', linecap?: 'round') => {
-    if (d) body.push({ d, fill, stroke, strokeWidth, linejoin, linecap });
+  const add = (d: string, fill: string, stroke: string, strokeWidth: number, linejoin?: 'round', linecap?: 'round', part?: ArtLayer['part']) => {
+    if (d) body.push({ d, fill, stroke, strokeWidth, linejoin, linecap, ...(part ? { part } : {}) });
   };
   add(shape.back, shape.backFill, STROKE, 3, 'round');
   add(shape.ears, p.earsFill, STROKE, 3, 'round');
@@ -52,9 +54,9 @@ export function petArt(species: SpeciesId, { mood = 'happy', accessory, color }:
   add(shape.extra, shape.extraFill, shape.extraStroke, 3, 'round', 'round');
   add(shape.muzzle, shape.muzzleFill, STROKE, 3);
   add(shape.nose, shape.noseFill, STROKE, 2, 'round');
-  add(p.eyesFill, STROKE, 'none', 0);
-  add(p.eyesStroke, 'none', STROKE, 3, undefined, 'round');
-  add(p.mouth, p.mouthFill, STROKE, 3, 'round', 'round');
+  add(p.eyesFill, STROKE, 'none', 0, undefined, undefined, 'eyes');
+  add(p.eyesStroke, 'none', STROKE, 3, undefined, 'round', 'eyes');
+  add(p.mouth, p.mouthFill, STROKE, 3, 'round', 'round', 'mouth');
 
   return {
     viewBox: ART_VIEWBOX,
