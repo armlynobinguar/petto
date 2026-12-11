@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { makePet, type TokenMarket } from './engine';
-import { distanceLabel, LINES, moodPlan } from './preview';
+import { distanceLabel, fmtLine, LINES, moodPlan } from './preview';
 import { MOOD_ORDER } from './tone';
 
 const tok = (over: Partial<TokenMarket> = {}): TokenMarket => ({
@@ -70,5 +70,44 @@ describe('moodPlan', () => {
         expect(Object.values(moved).filter(Boolean).length).toBe(o.needs.length);
       }
     }
+  });
+});
+
+describe('mood plan wording', () => {
+  const plan = (t: TokenMarket) => Object.fromEntries(moodPlan(makePet(t)).map((o) => [o.mood, o]));
+
+  it('says where each number is today', () => {
+    const p = plan(tok());
+    expect(p.thriving.needs.map((n) => n.text)).toEqual(['price up more than +13.3% on the day (now +5.0%)']);
+    expect(p.ghost.needs.map((n) => n.text)).toEqual(['liquidity under $500 (now $300K)']);
+  });
+
+  it('gives sick its other ways in', () => {
+    const p = plan(tok());
+    expect(p.sick.needs.map((n) => n.field)).toEqual(['price']);
+    expect(p.sick.orElse).toHaveLength(2);
+    expect(p.sick.orElse[0]).toContain('fewer than 30% of trades');
+  });
+
+  it('brings a ghost back with liquidity first', () => {
+    const p = plan(tok({ liquidityUsd: 120 }));
+    expect(p.happy.needs[0].field).toBe('liquidity');
+    expect(p.critical.needs[0].text).toMatch(/^liquidity between \$500 and \$2\.8K/);
+  });
+
+  it('writes lines precisely enough to be true', () => {
+    expect(fmtLine(LINES.ghostLiquidity)).toBe('$500');
+    expect(fmtLine(LINES.criticalLiquidity)).toBe('$2.8K');
+    expect(fmtLine(LINES.sickLiquidity)).toBe('$11.2K');
+    expect(fmtLine(LINES.thriveLiquidity)).toBe('$63.1K');
+    expect(fmtLine(LINES.hungryVolume)).toBe('$1.8K');
+    expect(fmtLine(250_000)).toBe('$250K');
+  });
+
+  it('counts the changes', () => {
+    expect(distanceLabel({ current: true, needs: [] })).toBe('Right now');
+    const p = plan(tok({ liquidityUsd: 120 }));
+    expect(distanceLabel(p.critical)).toBe('One change away');
+    expect(distanceLabel(p.thriving)).toBe('Two changes away');
   });
 });
