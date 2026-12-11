@@ -32,6 +32,16 @@ export const LINES = {
   thriveBuys: 55,
 } as const;
 
+/**
+ * A line in dollars, precise enough to be true: $2.8K, not fmtUsd's $3K, since a pet at $2.9K is
+ * on the other side of it.
+ */
+export function fmtLine(n: number): string {
+  if (n < 1_000) return `$${Math.round(n)}`;
+  if (n < 1_000_000) return `$${(n / 1_000).toFixed(n < 100_000 ? 1 : 0)}K`;
+  return fmtUsd(n);
+}
+
 export type NeedField = 'liquidity' | 'price' | 'buys' | 'volume';
 
 export interface Need {
@@ -83,9 +93,9 @@ class Plan {
     if (l >= lo && l < hi) return this;
     const range = hi < Infinity && lo > 0;
     this.token.liquidityUsd = l < lo ? (range ? Math.sqrt(lo * hi) : lo * 1.05) : range ? Math.sqrt(lo * hi) : hi * 0.95;
-    if (range) this.need('liquidity', `liquidity between ${fmtUsd(lo)} and ${fmtUsd(hi)}`);
-    else if (l < lo) this.need('liquidity', `liquidity above ${fmtUsd(lo)}`);
-    else this.need('liquidity', `liquidity under ${fmtUsd(hi)}`);
+    if (range) this.need('liquidity', `liquidity between ${fmtLine(lo)} and ${fmtLine(hi)}`);
+    else if (l < lo) this.need('liquidity', `liquidity above ${fmtLine(lo)}`);
+    else this.need('liquidity', `liquidity under ${fmtLine(hi)}`);
     return this;
   }
 
@@ -117,7 +127,7 @@ class Plan {
     const v = this.token.volume24h;
     if (v >= min && v < max) return this;
     this.token.volume24h = v < min ? min * 1.05 : max * 0.95;
-    this.need('volume', v < min ? `more than ${fmtUsd(min)} traded a day` : `under ${fmtUsd(max)} traded a day`);
+    this.need('volume', v < min ? `more than ${fmtLine(min)} traded a day` : `under ${fmtLine(max)} traded a day`);
     return this;
   }
 }
@@ -141,7 +151,10 @@ function planFor(t: TokenMarket, pet: Pet, mood: Mood): Pick<MoodOption, 'needs'
       const already = s.health < 35 || p.token.change24h < LINES.sickDrop || s.energy < LINES.sickBuys;
       if (!already) {
         p.price(-Infinity, LINES.sickDrop);
-        orElse = [`fewer than ${LINES.sickBuys}% of trades being buys (now ${now(t, 'buys')})`, `liquidity under ${fmtUsd(LINES.sickLiquidity)} (now ${now(t, 'liquidity')})`];
+        orElse = [
+          `fewer than ${LINES.sickBuys}% of trades being buys (now ${now(t, 'buys')})`,
+          `liquidity under ${fmtLine(LINES.sickLiquidity)} (now ${now(t, 'liquidity')})`,
+        ];
       }
       break;
     }
@@ -154,7 +167,10 @@ function planFor(t: TokenMarket, pet: Pet, mood: Mood): Pick<MoodOption, 'needs'
       break;
     }
     case 'thriving':
-      p.liquidity(LINES.thriveLiquidity * 1.0001).price(LINES.thriveRise).buys(LINES.thriveBuys).volume(LINES.hungryVolume);
+      p.liquidity(LINES.thriveLiquidity * 1.0001)
+        .price(LINES.thriveRise)
+        .buys(LINES.thriveBuys)
+        .volume(LINES.hungryVolume);
       break;
   }
   if (mood === pet.mood) return { needs: [], orElse: [], token: t };
