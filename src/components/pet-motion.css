@@ -44,3 +44,73 @@
 .pm--sway .pm__idle {
   animation: pm-sway var(--pm-period, 3s) ease-in-out infinite;
 }
+
+/* Hungry: slow, heavy breathing with a little slump. */
+@keyframes pm-droop {
+  0%,
+  100% {
+    transform: scale(1, 1);
+  }
+  50% {
+    transform: scale(1.03, 0.95) translateY(2px);
+  }
+}
+
+.pm--droop .pm__idle {
+  animation: pm-droop var(--pm-period, 3.2s) ease-in-out infinite;
+}
+
+/* Sick: still most of the time, then a quick shiver. */
+@keyframes pm-shiver {
+  0%,
+  70%,
+  100% {
+    transform: translateX(0);
+  }
+  74%,
+  82%,
+  90% {
+    transform: translateX(-2px) rotate(-1deg);
+  }
+  78%,
+  86%,
+  94% {
+    transform: translateX(2px) rotate(1deg);
+  }
+}
+
+.pm--shiver .pm__idle {
+  animation: pm-shiver var(--pm-period, 2.6s) linear infinite;
+}
+
+/* Critical: sinks and fades a little, then pulls itself back up. */
+@keyframes pm-faint {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0);
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(5px) rotate(-4deg);
+    opacity: 0.72;
+  }
+}
+
+.pm--faint .pm__idle {
+  animation: pm-faint var(--pm-period, 4s) ease-in-out infinite;
+}
+
+/* Ghost: drifts up and down, never touching the ground. */
+@keyframes pm-float {
+  0%,
+  100% {
+    transform: translateY(-4px);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+}
+
+.pm--float .pm__idle {
+  animation: pm-float var(--pm-period, 3s) ease-in-out infinite;
+}
