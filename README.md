@@ -65,6 +65,7 @@ No charts to learn. Just check on your pet.
 | has more buyers than sellers | is full of energy               |
 | loses its liquidity          | gets sick, then becomes a ghost |
 
+
 ## What you can do
 
 - **Turn your wallet into a zoo.** Connect a Solana wallet and every token you hold hatches into its own pet.
@@ -101,6 +102,7 @@ No charts to learn. Just check on your pet.
 - [x] Season leaderboards (a new season every month: pets ranked by good days, glow-up, milestones and fans; trainers ranked by what they gave; on the Season page, in the Arena, on every pet's profile and in its chat)
 - [x] Browser extension that shows the pet on the sites you already use (Chrome and Edge: a live pet next to every mint and $TICKER on X, DEX Screener, Birdeye, Solscan, pump.fun, CoinGecko and GeckoTerminal, a pet in the corner of token pages, and your watchlist in the toolbar)
 - [x] Mobile polish and onboarding (a first-visit walkthrough, a thumb-reach tab bar and bottom sheets on phones, add to home screen, share any token link to Petto from other apps, and a one-time nudge to the extension on desktops)
+- [x] Animated mood poses and a mood preview (every mood moves its own way, pets react when tapped, and every pet page shows all six moods with what the token would have to do to reach each one)
 
 ## For developers
 
