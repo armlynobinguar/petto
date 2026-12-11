@@ -134,3 +134,79 @@
 .pm--blink .pm__eyes {
   animation: pm-blink 4.6s ease-in-out infinite;
 }
+
+/* Effects: the sparkle twinkles, drool and sweat drip and fall, the halo glows. */
+@keyframes pm-twinkle {
+  0%,
+  100% {
+    transform: scale(0.7) rotate(0);
+    opacity: 0.6;
+  }
+  50% {
+    transform: scale(1.15) rotate(45deg);
+    opacity: 1;
+  }
+}
+
+@keyframes pm-drip {
+  0%,
+  40% {
+    transform: translateY(0) scaleY(1);
+    opacity: 1;
+  }
+  80% {
+    transform: translateY(6px) scaleY(1.3);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(12px) scaleY(1);
+    opacity: 0;
+  }
+}
+
+@keyframes pm-sweat {
+  0% {
+    transform: translateY(-2px);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(16px);
+    opacity: 0;
+  }
+}
+
+@keyframes pm-halo {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(-3px);
+    opacity: 0.55;
+  }
+}
+
+.pm .pm__fx {
+  transform-origin: 50% 50%;
+}
+
+.pm[data-fx='twinkle'] .pm__fx {
+  animation: pm-twinkle 1.2s ease-in-out infinite;
+}
+
+.pm[data-fx='drip'] .pm__fx {
+  transform-origin: 50% 0;
+  animation: pm-drip 2.4s ease-in infinite;
+}
+
+.pm[data-fx='sweat'] .pm__fx {
+  animation: pm-sweat 1.8s ease-in infinite;
+}
+
+.pm[data-fx='halo'] .pm__fx {
+  animation: pm-halo 2.2s ease-in-out infinite;
+}
