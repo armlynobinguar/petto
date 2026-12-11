@@ -210,3 +210,106 @@
 .pm[data-fx='halo'] .pm__fx {
   animation: pm-halo 2.2s ease-in-out infinite;
 }
+
+/* Tap reactions, one per mood, played once on top of the idle loop. */
+@keyframes pm-spin {
+  0% {
+    transform: translateY(0) rotate(0);
+  }
+  50% {
+    transform: translateY(-22px) rotate(180deg);
+  }
+  100% {
+    transform: translateY(0) rotate(360deg);
+  }
+}
+
+@keyframes pm-hop {
+  0%,
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
+  15% {
+    transform: translateY(0) scale(1.08, 0.9);
+  }
+  45% {
+    transform: translateY(-18px) scale(0.95, 1.06);
+  }
+}
+
+@keyframes pm-chomp {
+  0%,
+  50%,
+  100% {
+    transform: scale(1);
+  }
+  25%,
+  75% {
+    transform: scale(1.4, 0.4);
+  }
+}
+
+@keyframes pm-sneeze {
+  0%,
+  100% {
+    transform: rotate(0) translateX(0);
+  }
+  40% {
+    transform: rotate(-6deg) translateX(-3px);
+  }
+  55% {
+    transform: rotate(8deg) translateX(5px) scale(1.04);
+  }
+}
+
+@keyframes pm-flinch {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  30% {
+    transform: scale(0.92, 0.96) translateY(3px);
+  }
+}
+
+@keyframes pm-boo {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  40% {
+    transform: scale(1.25) translateY(-6px);
+    opacity: 0.95;
+  }
+  70% {
+    opacity: 0.35;
+  }
+}
+
+.pm--spin .pm__react {
+  transform-origin: 50% 50%;
+  animation: pm-spin 0.7s cubic-bezier(0.3, 0.7, 0.4, 1);
+}
+
+.pm--hop .pm__react {
+  animation: pm-hop 0.6s ease-out;
+}
+
+.pm--chomp .pm__mouth {
+  transform-origin: 50% 50%;
+  animation: pm-chomp 0.7s ease-in-out;
+}
+
+.pm--sneeze .pm__react {
+  animation: pm-sneeze 0.8s ease-out;
+}
+
+.pm--flinch .pm__react {
+  animation: pm-flinch 0.6s ease-out;
+}
+
+.pm--boo .pm__react {
+  transform-origin: 50% 50%;
+  animation: pm-boo 0.9s ease-in-out;
+}
