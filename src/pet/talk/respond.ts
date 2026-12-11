@@ -50,6 +50,8 @@ function answerFor(id: IntentId, ctx: TalkContext, question: string, period: Per
       return A.advice(ctx);
     case 'season':
       return A.season(ctx);
+    case 'moods':
+      return A.moods(ctx, question);
     case 'stat':
       return A.stat(ctx, statIn(question));
     case 'whales':
@@ -139,6 +141,7 @@ function more(last: IntentId, ctx: TalkContext): { id: IntentId; answer: Answer 
 const SUGGEST: Partial<Record<IntentId | 'unknown', string[]>> = {
   feeling: ['Why?', 'What would cheer you up?', 'How was your week?'],
   why: ['What would cheer you up?', 'What does health mean?', 'Who is selling?'],
+  moods: ['Why do you feel like this?', 'What would make you thrive?', 'What would make you sick?'],
   season: ['Who are your fans?', 'What was your best day?', 'When do you evolve?'],
   fans: ['What would cheer you up?', 'How are you feeling?', 'How was your week?'],
   cheer: ['How was your week?', 'When do you evolve?', 'Who is selling?'],
@@ -189,8 +192,9 @@ export function respond(ctx: TalkContext, question: string, memory: Memory = EMP
     return done(id, answerFor(id, ctx, q, period));
   }
 
-  // A named stat ("why is your health low", "are you hungry") is a stat question.
-  if (statIn(q) && top !== 'advice') return done('stat', A.stat(ctx, statIn(q)));
+  // A named stat ("why is your health low", "are you hungry") is a stat question, unless it asks
+  // what would bring a mood on ("what would make you hungry?").
+  if (statIn(q) && top !== 'advice' && top !== 'moods') return done('stat', A.stat(ctx, statIn(q)));
   if (!top) return period ? done('history', A.period(ctx, period)) : done('unknown', A.unknown(ctx));
 
   const second = ranked[1];

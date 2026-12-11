@@ -27,6 +27,7 @@ export type IntentId =
   | 'volume'
   | 'fans'
   | 'cheer'
+  | 'moods'
   | 'feeling'
   | 'age'
   | 'traits'
@@ -106,6 +107,27 @@ export const INTENTS: { id: IntentId; keywords: string[] }[] = [
   {
     id: 'cheer',
     keywords: ['cheer', 'better', 'need', 'heal', 'save', 'make you happy', 'what do you need', 'how can i help', 'help you', 'what would help', 'happier'],
+  },
+  {
+    id: 'moods',
+    keywords: [
+      'would make you',
+      'what if',
+      'turn into',
+      'become',
+      'thrive',
+      'thriving',
+      'ghost',
+      'critical',
+      'moods',
+      'every mood',
+      'all moods',
+      'other moods',
+      'pose',
+      'poses',
+      'how close',
+      'how far',
+    ],
   },
   {
     id: 'feeling',
