@@ -11,7 +11,7 @@ export function PetCard({ pet }: { pet: Pet }) {
   return (
     <Link to={`/pet/${pet.token.address}`} className="pet-card" aria-label={`${pet.name}, $${pet.token.symbol}, ${pet.mood}`}>
       <div className="pet-card__stage" style={{ background: MOOD_TONE[pet.mood] }}>
-        <PetSvg species={pet.species} mood={pet.mood} accessory={pet.accessory} size={92} />
+        <PetSvg species={pet.species} mood={pet.mood} accessory={pet.accessory} size={92} animated className="pm-on-hover" />
         <span className="pet-card__logo">
           <TokenLogo src={pet.token.imageUrl} symbol={pet.token.symbol} />
         </span>

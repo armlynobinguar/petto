@@ -314,6 +314,16 @@
   animation: pm-boo 0.9s ease-in-out;
 }
 
+/* Cards in a grid hold their pose and only come alive under the pointer or keyboard focus, so a
+   zoo of twenty pets isn't twenty loops at once. */
+.pm-on-hover .pm * {
+  animation-play-state: paused !important;
+}
+
+:is(a, button):is(:hover, :focus-visible) .pm-on-hover .pm * {
+  animation-play-state: running !important;
+}
+
 /* Reduced motion: the pose and the effect stay, nothing loops or jumps. */
 @media (prefers-reduced-motion: reduce) {
   .pm .pm__react,
