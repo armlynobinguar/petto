@@ -114,3 +114,23 @@
 .pm--float .pm__idle {
   animation: pm-float var(--pm-period, 3s) ease-in-out infinite;
 }
+
+/* Open eyes blink every few seconds. */
+@keyframes pm-blink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+  95% {
+    transform: scaleY(0.1);
+  }
+}
+
+.pm .pm__eyes {
+  transform-origin: 50% 50%;
+}
+
+.pm--blink .pm__eyes {
+  animation: pm-blink 4.6s ease-in-out infinite;
+}
