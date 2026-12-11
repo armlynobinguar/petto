@@ -1,5 +1,8 @@
+import type { CSSProperties } from 'react';
 import { petArt, STROKE, type ArtLayer } from '../pet/art';
+import { MOTION, motionClass } from '../pet/motion';
 import type { AccessoryId, Mood, SpeciesId } from '../pet/species';
+import './pet-motion.css';
 
 interface Props {
   species: SpeciesId;
@@ -10,30 +13,72 @@ interface Props {
   color?: string;
   title?: string;
   className?: string;
+  /** Play the mood's idle loop, blinking and effect motion (off under reduced motion). */
+  animated?: boolean;
+  /** Play the mood's tap reaction once; change `reactionKey` to play it again. */
+  reacting?: boolean;
+  reactionKey?: number;
 }
 
 const Layer = ({ l }: { l: ArtLayer }) => (
   <path d={l.d} fill={l.fill} stroke={l.stroke} strokeWidth={l.strokeWidth || undefined} strokeLinejoin={l.linejoin} strokeLinecap={l.linecap} />
 );
 
-export function PetSvg({ species, mood = 'happy', size = 120, accessory, color, title, className }: Props) {
+export function PetSvg({ species, mood = 'happy', size = 120, accessory, color, title, className, animated, reacting, reactionKey }: Props) {
   const art = petArt(species, { mood, accessory, color });
   const { x, y, w, h } = art.viewBox;
   const a11y = title ? { role: 'img', 'aria-label': title } : { 'aria-hidden': true };
+  const still = art.body.filter((l) => !l.part);
+  const eyes = art.body.filter((l) => l.part === 'eyes');
+  const mouth = art.body.filter((l) => l.part === 'mouth');
 
-  return (
-    <svg viewBox={`${x} ${y} ${w} ${h}`} width={size} height={size * (h / w)} className={className} {...a11y}>
+  const drawing = (
+    <>
       <g opacity={art.opacity}>
-        {art.body.map((l, i) => (
+        {still.map((l, i) => (
           <Layer key={i} l={l} />
         ))}
+        <g className="pm__eyes">
+          {eyes.map((l, i) => (
+            <Layer key={i} l={l} />
+          ))}
+        </g>
+        <g className="pm__mouth">
+          {mouth.map((l, i) => (
+            <Layer key={i} l={l} />
+          ))}
+        </g>
       </g>
       {art.accessory && (
         <g transform={`translate(0 ${art.accY})`}>
           <Layer l={art.accessory} />
         </g>
       )}
-      {art.fx && <Layer l={art.fx} />}
+      {art.fx && (
+        <g className="pm__fx">
+          <Layer l={art.fx} />
+        </g>
+      )}
+    </>
+  );
+
+  if (!animated && !reacting) {
+    return (
+      <svg viewBox={`${x} ${y} ${w} ${h}`} width={size} height={size * (h / w)} className={className} {...a11y}>
+        {drawing}
+      </svg>
+    );
+  }
+
+  const m = MOTION[mood];
+  const style = { '--pm-period': `${m.period}ms` } as CSSProperties;
+  return (
+    <svg viewBox={`${x} ${y} ${w} ${h}`} width={size} height={size * (h / w)} className={className} {...a11y}>
+      <g className={animated ? motionClass(mood, reacting) : `pm pm--${m.reaction}`} data-fx={animated ? (m.fx ?? undefined) : undefined} style={style}>
+        <g className="pm__react" key={reactionKey}>
+          <g className="pm__idle">{drawing}</g>
+        </g>
+      </g>
     </svg>
   );
 }

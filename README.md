@@ -65,6 +65,8 @@ No charts to learn. Just check on your pet.
 | has more buyers than sellers | is full of energy               |
 | loses its liquidity          | gets sick, then becomes a ghost |
 
+Every mood has its own pose and its own way of moving: a thriving pet hops, a happy one sways, a hungry one slumps and drools, a sick one shivers and sweats, a critical one sinks and fades and a ghost floats. Tap a pet on its page and it reacts. Under each pet, **Every mood** shows all six poses and, for each one, exactly what this token's numbers would have to do to get there ("price up more than +13.3% on the day (now +5.0%)"), worked out from the same rules as the live pet. You can ask the pet too: "what would make you thrive?"
+
 ## What you can do
 
 - **Turn your wallet into a zoo.** Connect a Solana wallet and every token you hold hatches into its own pet.
@@ -101,6 +103,7 @@ No charts to learn. Just check on your pet.
 - [x] Season leaderboards (a new season every month: pets ranked by good days, glow-up, milestones and fans; trainers ranked by what they gave; on the Season page, in the Arena, on every pet's profile and in its chat)
 - [x] Browser extension that shows the pet on the sites you already use (Chrome and Edge: a live pet next to every mint and $TICKER on X, DEX Screener, Birdeye, Solscan, pump.fun, CoinGecko and GeckoTerminal, a pet in the corner of token pages, and your watchlist in the toolbar)
 - [x] Mobile polish and onboarding (a first-visit walkthrough, a thumb-reach tab bar and bottom sheets on phones, add to home screen, share any token link to Petto from other apps, and a one-time nudge to the extension on desktops)
+- [x] Animated mood poses and a mood preview (every mood moves its own way, pets react when tapped, and every pet page shows all six moods with what the token would have to do to reach each one)
 
 ## For developers
 

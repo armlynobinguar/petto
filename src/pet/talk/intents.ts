@@ -7,6 +7,7 @@
  * question is coming, not what it is about.
  */
 import type { PetStats } from '../engine';
+import type { Mood } from '../species';
 import { matches, score, words } from './words';
 
 export type IntentId =
@@ -26,6 +27,7 @@ export type IntentId =
   | 'volume'
   | 'fans'
   | 'cheer'
+  | 'moods'
   | 'feeling'
   | 'age'
   | 'traits'
@@ -107,6 +109,27 @@ export const INTENTS: { id: IntentId; keywords: string[] }[] = [
     keywords: ['cheer', 'better', 'need', 'heal', 'save', 'make you happy', 'what do you need', 'how can i help', 'help you', 'what would help', 'happier'],
   },
   {
+    id: 'moods',
+    keywords: [
+      'would make you',
+      'what if',
+      'turn into',
+      'become',
+      'thrive',
+      'thriving',
+      'ghost',
+      'critical',
+      'moods',
+      'every mood',
+      'all moods',
+      'other moods',
+      'pose',
+      'poses',
+      'how close',
+      'how far',
+    ],
+  },
+  {
     id: 'feeling',
     keywords: [
       'feel',
@@ -179,6 +202,18 @@ export function statIn(question: string): keyof PetStats | null {
   if (ws.some((w) => w === 'energy' || w === 'energetic')) return 'energy';
   if (ws.includes('family') && (ws.includes('stat') || ws.includes('score') || ws.includes('bar'))) return 'family';
   if (ws.includes('mood') && (ws.includes('stat') || ws.includes('score') || ws.includes('bar'))) return 'mood';
+  return null;
+}
+
+/** Which mood a question names ("what would make you thrive?"), if any. */
+export function moodIn(question: string): Mood | null {
+  const ws = words(question);
+  if (ws.some((w) => w.startsWith('thriv'))) return 'thriving';
+  if (ws.some((w) => w === 'ghost' || w === 'dead' || w === 'die')) return 'ghost';
+  if (ws.some((w) => w === 'critical' || w === 'dying')) return 'critical';
+  if (ws.some((w) => w === 'sick' || w === 'ill' || w === 'unwell')) return 'sick';
+  if (ws.some((w) => w === 'hungry' || w === 'starving')) return 'hungry';
+  if (ws.includes('happy')) return 'happy';
   return null;
 }
 

@@ -1,8 +1,9 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { CollectPet } from '../components/CollectPet';
 import { FanWall } from '../components/FanWall';
 import { useFanWall } from '../actions/useFanWall';
+import { MoodPreview } from '../components/MoodPreview';
 import { MoodStrip } from '../components/MoodStrip';
 import { PetChat } from '../components/PetChat';
 import { PetSvg } from '../components/PetSvg';
@@ -14,11 +15,13 @@ import { useCandles, usePet, usePetHistory, useSolChange } from '../lib/data';
 import { Sparkline } from '../components/Sparkline';
 import { diaryEntries } from '../pet/diary';
 import { fmtNum, fmtPct, fmtUsd, shortAddr, type TokenMarket } from '../pet/engine';
-import { ACCESSORIES, SPECIES } from '../pet/species';
-import { MOOD_TONE, sentenceCase } from '../pet/tone';
+import { moodPlan } from '../pet/preview';
+import { ACCESSORIES, SPECIES, type Mood } from '../pet/species';
+import { MOOD_NAME, MOOD_TONE, sentenceCase } from '../pet/tone';
 import { vitals } from '../pet/vitals';
 import { findPet } from '../season/board';
 import { useSeason } from '../season/useSeason';
+import { usePetPoke } from '../components/usePetPoke';
 import './profile.css';
 
 function PriceCard({ token, sample }: { token: TokenMarket; sample: boolean }) {
@@ -51,6 +54,12 @@ export function PetProfile() {
   const season = useSeason();
   const [sharing, setSharing] = useState(false);
   const navigate = useNavigate();
+  // A mood picked in the preview strip, shown on the big pet instead of today's.
+  const [preview, setPreview] = useState<{ address: string; mood: Mood } | null>(null);
+  const previewing = preview && preview.address === pet.data?.token.address && preview.mood !== pet.data.mood ? preview.mood : null;
+  const shown = previewing ?? pet.data?.mood ?? 'happy';
+  const poke = usePetPoke(shown);
+  const plan = useMemo(() => (pet.data ? moodPlan(pet.data) : []), [pet.data]);
 
   useEffect(() => {
     // /pet/{mint}#chat and #fans (where a Blink's thank-you points) jump to that section.
@@ -123,17 +132,39 @@ export function PetProfile() {
 
       <div className="pet-grid">
         <div className="pet-col">
-          <div className="pet-hero stage" style={{ background: MOOD_TONE[p.mood] }}>
+          <div className="pet-hero stage" style={{ background: MOOD_TONE[shown] }}>
             <span className="pet-hero__tag">
-              <Sticker tilt={-3}>Day {fmtNum(p.ageDays)}</Sticker>
+              {previewing ? (
+                <Button size="sm" onClick={() => setPreview(null)}>
+                  ← Back to today
+                </Button>
+              ) : (
+                <Sticker tilt={-3}>Day {fmtNum(p.ageDays)}</Sticker>
+              )}
             </span>
             <div className="pet-hero__ground" aria-hidden="true" />
-            <div className={p.mood === 'thriving' || p.mood === 'happy' ? 'pet-hero__pet anim-bob' : 'pet-hero__pet'}>
-              <PetSvg species={p.species} mood={p.mood} accessory={p.accessory} size={190} title={`${p.name} the ${sp.name}, ${p.mood}`} />
-            </div>
-            <span className="pet-hero__move">
-              {sp.personality.split('.')[0]} · {sp.move}
+            <button type="button" className="pet-hero__pet" onClick={poke.poke} aria-label={`Pet ${p.name}`}>
+              <PetSvg
+                species={p.species}
+                mood={shown}
+                accessory={p.accessory}
+                size={190}
+                title={`${p.name} the ${sp.name}, ${previewing ? `previewing ${shown}` : p.mood}`}
+                animated
+                reacting={poke.reacting}
+                reactionKey={poke.key}
+              />
+            </button>
+            <span className="pet-hero__said" aria-live="polite">
+              {poke.line && <span className="pet-hero__bubble">{poke.line}</span>}
             </span>
+            <span className="pet-hero__move">
+              {previewing ? `Preview: ${MOOD_NAME[shown].toLowerCase()}, not today's mood` : `${sp.personality.split('.')[0]} · ${sp.move}`}
+            </span>
+          </div>
+
+          <div className="pet-moods">
+            <MoodPreview pet={p} plan={plan} selected={shown} onSelect={(mood) => setPreview({ address: t.address, mood })} />
           </div>
 
           <div className="pet-chat">

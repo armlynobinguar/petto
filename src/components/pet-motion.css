@@ -1,0 +1,336 @@
+/*
+ * Animated pets. PetSvg nests three groups so loops never fight over `transform`:
+ *   .pm (mood classes)  >  .pm__react (tap reaction)  >  .pm__idle (idle loop)  >  .pm__eyes / .pm__mouth / .pm__fx
+ * The loop lengths come from src/pet/motion.ts through --pm-period.
+ */
+.pm .pm__react,
+.pm .pm__idle,
+.pm .pm__eyes,
+.pm .pm__mouth,
+.pm .pm__fx {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+/* Thriving: a springy hop with a squash on landing. */
+@keyframes pm-bounce {
+  0%,
+  100% {
+    transform: translateY(0) scale(1.04, 0.95);
+  }
+  35% {
+    transform: translateY(-10px) scale(0.97, 1.04);
+  }
+  60% {
+    transform: translateY(-4px) scale(1, 1);
+  }
+}
+
+.pm--bounce .pm__idle {
+  animation: pm-bounce var(--pm-period, 900ms) cubic-bezier(0.3, 0.7, 0.4, 1) infinite;
+}
+
+/* Happy: an easy side-to-side sway. */
+@keyframes pm-sway {
+  0%,
+  100% {
+    transform: rotate(-3deg);
+  }
+  50% {
+    transform: rotate(3deg) translateY(-2px);
+  }
+}
+
+.pm--sway .pm__idle {
+  animation: pm-sway var(--pm-period, 3s) ease-in-out infinite;
+}
+
+/* Hungry: slow, heavy breathing with a little slump. */
+@keyframes pm-droop {
+  0%,
+  100% {
+    transform: scale(1, 1);
+  }
+  50% {
+    transform: scale(1.03, 0.95) translateY(2px);
+  }
+}
+
+.pm--droop .pm__idle {
+  animation: pm-droop var(--pm-period, 3.2s) ease-in-out infinite;
+}
+
+/* Sick: still most of the time, then a quick shiver. */
+@keyframes pm-shiver {
+  0%,
+  70%,
+  100% {
+    transform: translateX(0);
+  }
+  74%,
+  82%,
+  90% {
+    transform: translateX(-2px) rotate(-1deg);
+  }
+  78%,
+  86%,
+  94% {
+    transform: translateX(2px) rotate(1deg);
+  }
+}
+
+.pm--shiver .pm__idle {
+  animation: pm-shiver var(--pm-period, 2.6s) linear infinite;
+}
+
+/* Critical: sinks and fades a little, then pulls itself back up. */
+@keyframes pm-faint {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0);
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(5px) rotate(-4deg);
+    opacity: 0.72;
+  }
+}
+
+.pm--faint .pm__idle {
+  animation: pm-faint var(--pm-period, 4s) ease-in-out infinite;
+}
+
+/* Ghost: drifts up and down, never touching the ground. */
+@keyframes pm-float {
+  0%,
+  100% {
+    transform: translateY(-4px);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+}
+
+.pm--float .pm__idle {
+  animation: pm-float var(--pm-period, 3s) ease-in-out infinite;
+}
+
+/* Open eyes blink every few seconds. */
+@keyframes pm-blink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+  95% {
+    transform: scaleY(0.1);
+  }
+}
+
+.pm .pm__eyes {
+  transform-origin: 50% 50%;
+}
+
+.pm--blink .pm__eyes {
+  animation: pm-blink 4.6s ease-in-out infinite;
+}
+
+/* Effects: the sparkle twinkles, drool and sweat drip and fall, the halo glows. */
+@keyframes pm-twinkle {
+  0%,
+  100% {
+    transform: scale(0.7) rotate(0);
+    opacity: 0.6;
+  }
+  50% {
+    transform: scale(1.15) rotate(45deg);
+    opacity: 1;
+  }
+}
+
+@keyframes pm-drip {
+  0%,
+  40% {
+    transform: translateY(0) scaleY(1);
+    opacity: 1;
+  }
+  80% {
+    transform: translateY(6px) scaleY(1.3);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(12px) scaleY(1);
+    opacity: 0;
+  }
+}
+
+@keyframes pm-sweat {
+  0% {
+    transform: translateY(-2px);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(16px);
+    opacity: 0;
+  }
+}
+
+@keyframes pm-halo {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(-3px);
+    opacity: 0.55;
+  }
+}
+
+.pm .pm__fx {
+  transform-origin: 50% 50%;
+}
+
+.pm[data-fx='twinkle'] .pm__fx {
+  animation: pm-twinkle 1.2s ease-in-out infinite;
+}
+
+.pm[data-fx='drip'] .pm__fx {
+  transform-origin: 50% 0;
+  animation: pm-drip 2.4s ease-in infinite;
+}
+
+.pm[data-fx='sweat'] .pm__fx {
+  animation: pm-sweat 1.8s ease-in infinite;
+}
+
+.pm[data-fx='halo'] .pm__fx {
+  animation: pm-halo 2.2s ease-in-out infinite;
+}
+
+/* Tap reactions, one per mood, played once on top of the idle loop. */
+@keyframes pm-spin {
+  0% {
+    transform: translateY(0) rotate(0);
+  }
+  50% {
+    transform: translateY(-22px) rotate(180deg);
+  }
+  100% {
+    transform: translateY(0) rotate(360deg);
+  }
+}
+
+@keyframes pm-hop {
+  0%,
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
+  15% {
+    transform: translateY(0) scale(1.08, 0.9);
+  }
+  45% {
+    transform: translateY(-18px) scale(0.95, 1.06);
+  }
+}
+
+@keyframes pm-chomp {
+  0%,
+  50%,
+  100% {
+    transform: scale(1);
+  }
+  25%,
+  75% {
+    transform: scale(1.4, 0.4);
+  }
+}
+
+@keyframes pm-sneeze {
+  0%,
+  100% {
+    transform: rotate(0) translateX(0);
+  }
+  40% {
+    transform: rotate(-6deg) translateX(-3px);
+  }
+  55% {
+    transform: rotate(8deg) translateX(5px) scale(1.04);
+  }
+}
+
+@keyframes pm-flinch {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  30% {
+    transform: scale(0.92, 0.96) translateY(3px);
+  }
+}
+
+@keyframes pm-boo {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  40% {
+    transform: scale(1.25) translateY(-6px);
+    opacity: 0.95;
+  }
+  70% {
+    opacity: 0.35;
+  }
+}
+
+.pm--spin .pm__react {
+  transform-origin: 50% 50%;
+  animation: pm-spin 0.7s cubic-bezier(0.3, 0.7, 0.4, 1);
+}
+
+.pm--hop .pm__react {
+  animation: pm-hop 0.6s ease-out;
+}
+
+.pm--chomp .pm__mouth {
+  transform-origin: 50% 50%;
+  animation: pm-chomp 0.7s ease-in-out;
+}
+
+.pm--sneeze .pm__react {
+  animation: pm-sneeze 0.8s ease-out;
+}
+
+.pm--flinch .pm__react {
+  animation: pm-flinch 0.6s ease-out;
+}
+
+.pm--boo .pm__react {
+  transform-origin: 50% 50%;
+  animation: pm-boo 0.9s ease-in-out;
+}
+
+/* Cards in a grid hold their pose and only come alive under the pointer or keyboard focus, so a
+   zoo of twenty pets isn't twenty loops at once. */
+.pm-on-hover .pm * {
+  animation-play-state: paused !important;
+}
+
+:is(a, button):is(:hover, :focus-visible) .pm-on-hover .pm * {
+  animation-play-state: running !important;
+}
+
+/* Reduced motion: the pose and the effect stay, nothing loops or jumps. */
+@media (prefers-reduced-motion: reduce) {
+  .pm .pm__react,
+  .pm .pm__idle,
+  .pm .pm__eyes,
+  .pm .pm__mouth,
+  .pm .pm__fx {
+    animation: none !important;
+  }
+}

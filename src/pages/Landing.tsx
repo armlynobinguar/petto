@@ -126,7 +126,7 @@ export function Landing() {
             <div className="hero__shelf" aria-hidden="true">
               {SHELF.map((p) => (
                 <figure key={p.species} className={p.mood === 'thriving' ? 'hero__pet hero__pet--mid' : 'hero__pet'}>
-                  <PetSvg species={p.species} mood={p.mood} accessory={p.accessory} size={p.size} className={p.mood === 'thriving' ? 'anim-bob' : undefined} />
+                  <PetSvg species={p.species} mood={p.mood} accessory={p.accessory} size={p.size} animated />
                   <MoodBadge mood={p.mood} filled />
                 </figure>
               ))}

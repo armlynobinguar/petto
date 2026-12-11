@@ -1,0 +1,115 @@
+/* The mood preview on the pet page: a strip of six small pets, then what the picked one needs. */
+.mood-preview {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  border: var(--border-2);
+  border-radius: var(--r-2);
+  background: var(--paper);
+}
+
+.mood-preview__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+}
+
+.mood-preview__list {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.mood-preview__item {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: 8px 4px 6px;
+  border: var(--border-2);
+  border-radius: 12px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    transform 0.12s ease,
+    background 0.12s ease;
+}
+
+.mood-preview__item:hover {
+  transform: translateY(-2px);
+}
+
+.mood-preview__item[aria-checked='true'] {
+  background: var(--tone);
+  box-shadow: var(--shadow-1);
+}
+
+.mood-preview__item:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* The mood the pet is in today gets a dot, whatever is picked. */
+.mood-preview__item.is-now .mood-preview__name::after {
+  content: '';
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-left: 4px;
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+  background: var(--tone);
+  vertical-align: 1px;
+}
+
+.mood-preview__name {
+  font: 13px var(--font-display);
+}
+
+.mood-preview__far {
+  font-size: 11px;
+  line-height: 1.2;
+  text-align: center;
+  color: var(--ink-2);
+}
+
+.mood-preview__needs {
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.mood-preview__needs p,
+.mood-preview__needs ul {
+  margin: 0;
+}
+
+.mood-preview__needs ul {
+  padding-left: 18px;
+}
+
+.mood-preview__or {
+  color: var(--ink-2);
+}
+
+/* Phones: three to a row, so each pet stays big enough to tap. */
+@media (max-width: 640px) {
+  .mood-preview__list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mood-preview__item {
+    transition: none;
+  }
+
+  .mood-preview__item:hover {
+    transform: none;
+  }
+}

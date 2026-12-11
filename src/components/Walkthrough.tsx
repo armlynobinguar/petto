@@ -69,7 +69,7 @@ export function Walkthrough({ onClose }: { onClose: () => void }) {
       }}
     >
       <div className="walkthrough__stage" style={{ background: step.bg }}>
-        <PetSvg key={step.id} species={step.species} mood={step.mood} size={150} className="anim-bob" />
+        <PetSvg key={step.id} species={step.species} mood={step.mood} size={150} animated />
         <Button size="sm" className="walkthrough__close" onClick={finish} aria-label="Close the walkthrough">
           ✕
         </Button>
