@@ -6,7 +6,10 @@ import type { FanWall } from '../../actions/feed';
 import { fmtSol } from '../../actions/tips';
 import { fmtNum, fmtPct, fmtPrice, fmtUsd, shortAddr, type Pet, type PetStats, type Stage } from '../engine';
 import { dayLabel, type PetDay, type PetHistory } from '../history';
+import { moodPlan, type MoodOption } from '../preview';
 import { SPECIES } from '../species';
+import { MOOD_ORDER } from '../tone';
+import { moodIn } from './intents';
 import { daysLeft, seasonAt } from '../../season/calendar';
 import type { PetEntry } from '../../season/board';
 import { NO_FANS, scoreSeason } from '../../season/score';
@@ -139,6 +142,46 @@ export function cheer({ pet }: TalkContext): Answer {
   if (s.energy <= 55) toThrive.push(`more than 55% of trades to be buys (now ${Math.round(s.energy)}%)`);
   if (s.health <= 60) toThrive.push(`liquidity above ${fmtUsd(logTarget(60, 3, 6))} (now ${fmtUsd(t.liquidityUsd)})`);
   return say(`I'm happy already. To thrive I'd need ${toThrive.join(', and ')}.`, 'market', 'trades', 'rules');
+}
+
+const needsOf = (o: MoodOption) => o.needs.map((n) => n.text).join(', and ');
+const MOOD_SAY: Record<Pet['mood'], string> = {
+  thriving: 'thrive',
+  happy: 'be happy',
+  hungry: 'get hungry',
+  sick: 'get sick',
+  critical: 'go critical',
+  ghost: 'turn into a ghost',
+};
+
+/**
+ * What it would take to feel some other way, from the mood plan: the mood the question names, or
+ * the nearest mood either side of today's.
+ */
+export function moods({ pet }: TalkContext, question: string): Answer {
+  const plan = moodPlan(pet);
+  const want = moodIn(question);
+  const tail = ' Tap any mood under me on my page to see how I would look.';
+  const sources = (os: MoodOption[]): Source[] => [
+    'market',
+    ...(os.some((o) => o.needs.some((n) => n.field === 'buys')) ? (['trades'] as Source[]) : []),
+    'rules',
+  ];
+
+  if (want) {
+    const o = plan.find((x) => x.mood === want)!;
+    if (o.current) return say(`I'm ${want === 'ghost' ? 'a ghost' : want} right now!${tail}`, 'market', 'rules');
+    const or = o.orElse.length ? ` (or ${o.orElse.join(', or ')})` : '';
+    return say(`To ${MOOD_SAY[want]} I'd need ${needsOf(o)}${or}.${tail}`, ...sources([o]));
+  }
+
+  const i = MOOD_ORDER.indexOf(pet.mood);
+  const better = i > 0 ? plan[i - 1] : null;
+  const worse = i < plan.length - 1 ? plan[i + 1] : null;
+  let text = `I'm ${pet.mood === 'ghost' ? 'a ghost' : pet.mood} right now.`;
+  if (better) text += ` To ${MOOD_SAY[better.mood]} I'd need ${needsOf(better)}.`;
+  if (worse) text += ` I'd ${MOOD_SAY[worse.mood]} with ${needsOf(worse)}${worse.orElse.length ? `, or ${worse.orElse.join(', or ')}` : ''}.`;
+  return say(text + tail, ...sources([better, worse].filter((o): o is MoodOption => Boolean(o))));
 }
 
 const plural = (n: number, one: string, many = `${one}s`) => `${fmtNum(n)} ${n === 1 ? one : many}`;
