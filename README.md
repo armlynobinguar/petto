@@ -65,6 +65,7 @@ No charts to learn. Just check on your pet.
 | has more buyers than sellers | is full of energy               |
 | loses its liquidity          | gets sick, then becomes a ghost |
 
+Every mood has its own pose and its own way of moving: a thriving pet hops, a happy one sways, a hungry one slumps and drools, a sick one shivers and sweats, a critical one sinks and fades and a ghost floats. Tap a pet on its page and it reacts. Under each pet, **Every mood** shows all six poses and, for each one, exactly what this token's numbers would have to do to get there ("price up more than +13.3% on the day (now +5.0%)"), worked out from the same rules as the live pet. You can ask the pet too: "what would make you thrive?"
 
 ## What you can do
 
