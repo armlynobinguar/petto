@@ -210,6 +210,10 @@
     height: 260px;
     box-shadow: var(--shadow-2);
   }
+  /* Straight under the pet it previews. */
+  .pet-moods {
+    order: 1;
+  }
   .pet-vitals {
     order: 2;
   }
