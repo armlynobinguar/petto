@@ -156,7 +156,7 @@ export function Arena() {
             <PetBoard pets={(season.data?.pets ?? []).slice(0, 5)} compact highlight={a?.id} />
           )}
           <span className="muted" style={{ fontWeight: 700 }}>
-            {season.demo ? 'Sample season: add a CoinGecko key to rank live pets. ' : ''}Battles are for fun; season points come from a whole month of data.
+            {season.demo ? "Sample season: the live board couldn't load. " : ''}Battles are for fun; season points come from a whole month of data.
           </span>
           <LinkButton to="/season" size="sm">
             Full leaderboards

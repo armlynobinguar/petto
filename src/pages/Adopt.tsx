@@ -123,7 +123,7 @@ export function Adopt() {
           </Button>
         ))}
       </div>
-      {eggs.demo && <DemoBanner>Showing sample eggs. Add a CoinGecko key to see live pools.</DemoBanner>}
+      {eggs.demo && <DemoBanner>Live pools couldn't load right now, so these are sample eggs. Paste any mint above to hatch it live.</DemoBanner>}
       <div id="egg-panel" role="tabpanel" aria-labelledby={`tab-${list}`} className="stack" style={{ gap: 12 }}>
         {eggs.loading ? (
           <div className="stack" style={{ gap: 12 }} role="status">

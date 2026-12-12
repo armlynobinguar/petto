@@ -115,7 +115,7 @@ export function PetProfile() {
 
   return (
     <div className="container page pet-page">
-      {pet.demo && <DemoBanner>Showing a sample pet. Add a CoinGecko key to load this token live.</DemoBanner>}
+      {pet.demo && <DemoBanner>This is one of Petto's sample pets, with sample numbers. Paste a real token on the home page to meet its pet.</DemoBanner>}
 
       <header className="pet-head">
         <h1 className="t-h1">{p.name}</h1>

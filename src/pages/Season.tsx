@@ -29,7 +29,7 @@ export function Season() {
 
   return (
     <div className="container page">
-      {board.demo && <DemoBanner>Showing a sample season. Add a CoinGecko key to rank live pets.</DemoBanner>}
+      {board.demo && <DemoBanner>The live board couldn't load right now, so this is a sample season. Reload in a minute for the live one.</DemoBanner>}
       <div className="stack" style={{ gap: 10 }}>
         <div className="row" style={{ gap: 10 }}>
           <Sticker tilt={-2}>{b?.season.month ?? 'This month'}</Sticker>
