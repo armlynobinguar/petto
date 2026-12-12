@@ -201,7 +201,17 @@ All app requests go through `/api/cg/*` (Vite proxy locally, [`api/cg.ts`](../ap
 | `/onchain/networks/solana/pools/{pool}`                       | Extension, pair pages     | 1 day        |
 | `/onchain/networks/solana/trending_pools`                     | Extension, $TICKERs       | 10 min       |
 
-Live data refreshes every 60 seconds while the tab is visible. Responses are also kept in `sessionStorage`, and the edge proxy shares them for the same lifetimes.
+Live data refreshes every 60 seconds while the tab is visible. Responses are also kept in `sessionStorage`, and the edge proxy shares them for the same lifetimes. Adopt shows one egg per token: CoinGecko can list a token trending in two pools twice, so the first (higher-ranked) pool wins.
+
+### When data won't load
+
+Lists fall back to sample data rather than an empty page: the zoo with no wallet, the eggs, the season board. Each says so in a banner. A pet page never does: only the sample pets have a stand-in, so any other address that fails to load gets an error that says why ([`src/lib/petError.ts`](../src/lib/petError.ts)):
+
+| Cause                                              | What the page says         | Try again? |
+| -------------------------------------------------- | -------------------------- | ---------- |
+| Not 32–44 base58 characters                        | That isn't a token address | No         |
+| CoinGecko answers 404 (no Solana pool yet)         | We couldn't find this pet  | No         |
+| CoinGecko answers 429, or the network/server fails | This pet is napping        | Yes        |
 
 ### Wallet balances
 
