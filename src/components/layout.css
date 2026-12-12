@@ -113,7 +113,21 @@
   text-underline-offset: 3px;
 }
 
-.site-footer a:hover {
+/* "Take the tour" opens the walkthrough in place, so it's a button dressed as a footer link. */
+.site-footer__tour {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--paper);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.site-footer a:hover,
+.site-footer__tour:hover {
   color: var(--yellow);
 }
 
