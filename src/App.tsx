@@ -5,6 +5,7 @@ import { LinkButton } from './components/ui';
 import { PetSvg } from './components/PetSvg';
 import { Landing } from './pages/Landing';
 import { PettoWalletProvider } from './wallet/WalletProvider';
+import { usePageTitle } from './lib/title';
 
 // The landing page ships in the main bundle; every other page loads on demand.
 const named = <K extends string>(load: () => Promise<Record<K, React.ComponentType>>, name: K) => lazy(() => load().then((m) => ({ default: m[name] })));
@@ -27,6 +28,7 @@ function PageLoading() {
 }
 
 function NotFound() {
+  usePageTitle('Page not found');
   return (
     <div className="container page" style={{ alignItems: 'center', textAlign: 'center' }}>
       <PetSvg species="blobby" mood="hungry" size={140} />
