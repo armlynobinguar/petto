@@ -177,6 +177,13 @@ pnpm ext:build --origin http://localhost:5173   # or to your `pnpm dev`
 
 Then open `chrome://extensions` (or `edge://extensions`), turn on **Developer mode**, choose **Load unpacked** and pick `extension/dist`. Open a coin on pump.fun or a post with `$BONK` on X to meet its pet. The extension holds no keys: it only calls Petto's public `/api/pet/{mint}` and `/api/cg` endpoints. How it finds tokens and fetches pets is in [docs/DATA.md](docs/DATA.md#the-browser-extension).
 
+## Known limits
+
+- **Devnet for anything onchain.** Collecting, cheering and tipping use Solana devnet, so they cost nothing real while Petto is a hackathon project.
+- **The extension installs from a download.** It runs on Chrome, Edge, Brave, Opera and Arc today; store listings are pending, and Firefox needs its own signed build.
+- **The graveyard shows sample memorials.** Live deaths will come from pools whose liquidity drained to zero.
+- **Pets know what CoinGecko knows.** A token with no trading pool yet has no pet; the page says so instead of guessing.
+
 ## Credits
 
 Data by [CoinGecko API](https://www.coingecko.com/en/api) · Built on [Solana](https://solana.com)
