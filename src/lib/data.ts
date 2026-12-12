@@ -111,6 +111,15 @@ export function useZoo(mints: string[] | null) {
   );
 }
 
+/**
+ * The fallback for a pet page: only the sample pets have one. Any other address that fails to load
+ * shows an error, never a stand-in pet with made-up numbers under the wrong name.
+ */
+export function samplePet(address: string | undefined): (() => Pet) | undefined {
+  const t = [...MOCK_TOKENS, ...MOCK_HOT_EGGS].find((m) => m.address === address);
+  return t ? () => named(t) : undefined;
+}
+
 /** A single pet, with holder count when available. */
 export function usePet(address: string | undefined) {
   return useLive<Pet>(
@@ -119,10 +128,7 @@ export function usePet(address: string | undefined) {
       const [token, holders] = await Promise.all([getToken(address), getHolders(address)]);
       return makePet({ ...token, holders: holders.count ?? token.holders, top10HolderPct: holders.top10Pct }, adoptedName(address));
     },
-    () => {
-      const t = [...MOCK_TOKENS, ...MOCK_HOT_EGGS].find((m) => m.address === address) ?? MOCK_TOKENS[0];
-      return named(t);
-    },
+    samplePet(address),
     [address],
   );
 }
