@@ -6,6 +6,7 @@ import { SPECIES_LIST, type AccessoryId, type Mood, type SpeciesId } from '../pe
 import { InstallExtension } from '../components/InstallExtension';
 import { mintFromShare } from '../onboard/shared';
 import './landing.css';
+import { usePageTitle } from '../lib/title';
 
 /** Three pets in three moods on one shelf, so the idea reads in a glance. */
 const SHELF: { species: SpeciesId; mood: Mood; accessory?: AccessoryId; size: number }[] = [
@@ -100,6 +101,7 @@ const FEATURES = [
 ];
 
 export function Landing() {
+  usePageTitle(null);
   return (
     <div className="landing">
       <section className="hero-band">

@@ -11,6 +11,7 @@ import { daysLeft, endsLabel } from '../season/calendar';
 import { useSeason } from '../season/useSeason';
 import { useWalletMints } from '../wallet/useWalletMints';
 import './arena.css';
+import { usePageTitle } from '../lib/title';
 
 function Fighter({ pet, label }: { pet: Pet; label: string }) {
   return (
@@ -45,6 +46,7 @@ function MirrorRow({ row }: { row: MatchupRow }) {
 }
 
 export function Arena() {
+  usePageTitle('Pet battle');
   const wallet = useWalletMints();
   const zoo = useZoo(wallet.mints);
   const season = useSeason();

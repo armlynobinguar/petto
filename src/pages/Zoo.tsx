@@ -12,6 +12,7 @@ import { useSolChange, useZoo } from '../lib/data';
 import { fmtPct, petSays, weatherFor, type Pet } from '../pet/engine';
 import { MOOD_ORDER, moodCountLabel, moodCounts } from '../pet/tone';
 import { useWalletMints } from '../wallet/useWalletMints';
+import { usePageTitle } from '../lib/title';
 
 /** Show whoever needs attention first. */
 function featured(pets: Pet[]): Pet {
@@ -20,6 +21,7 @@ function featured(pets: Pet[]): Pet {
 }
 
 export function Zoo() {
+  usePageTitle('My zoo');
   const wallet = useWalletMints();
   const zoo = useZoo(wallet.mints);
   const sol = useSolChange();

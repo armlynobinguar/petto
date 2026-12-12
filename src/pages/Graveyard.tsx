@@ -4,11 +4,13 @@ import { Button } from '../components/ui';
 import { MOCK_GRAVES, type Grave } from '../data/mock';
 import { sentenceCase } from '../pet/tone';
 import './graveyard.css';
+import { usePageTitle } from '../lib/title';
 
 const CAUSES = ['ALL', 'RUGGED', 'SLOW BLEED', 'ABANDONED'] as const;
 const CAUSE_BG: Record<Grave['cause'], string> = { RUGGED: 'var(--alarm)', 'SLOW BLEED': 'var(--pink)', ABANDONED: 'var(--sky)' };
 
 export function Graveyard() {
+  usePageTitle('The graveyard');
   const [filter, setFilter] = useState<(typeof CAUSES)[number]>('ALL');
   const [respects, setRespects] = useState<Record<string, number>>({});
   const graves = MOCK_GRAVES.filter((g) => filter === 'ALL' || g.cause === filter);

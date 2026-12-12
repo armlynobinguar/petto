@@ -3,6 +3,7 @@ import { Navigate, useNavigate, useSearchParams } from 'react-router-dom';
 import { PetSvg } from '../components/PetSvg';
 import { Button, Card, LinkButton } from '../components/ui';
 import { mintFromShare } from '../onboard/shared';
+import { usePageTitle } from '../lib/title';
 
 /**
  * Where the phone's share sheet lands (manifest share_target): share a
@@ -10,6 +11,7 @@ import { mintFromShare } from '../onboard/shared';
  * and its pet opens. If nothing in the share looks like a token, ask for one.
  */
 export function Share() {
+  usePageTitle('Shared to Petto');
   const [params] = useSearchParams();
   const navigate = useNavigate();
   const shared = { title: params.get('title'), text: params.get('text'), url: params.get('url') };

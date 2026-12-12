@@ -3,6 +3,7 @@ import { useLocation } from 'react-router-dom';
 import { BrowserGrid, InstallExtension } from '../components/InstallExtension';
 import { PetSvg } from '../components/PetSvg';
 import { Card, Sticker } from '../components/ui';
+import { usePageTitle } from '../lib/title';
 
 const STEPS = [
   { n: 1, title: 'Pin Petto', body: 'Open the extensions menu (the puzzle piece in the toolbar) and pin Petto so your pets are one click away.' },
@@ -25,6 +26,7 @@ const UNPACKED = [
 ];
 
 export function Extension() {
+  usePageTitle('Petto in your browser');
   // In-app links land on /extension#install; the router doesn't scroll to hashes itself.
   const { hash } = useLocation();
   useEffect(() => {
