@@ -49,6 +49,9 @@ No charts to learn. Just check on your pet.
     <td colspan="2"><img src="docs/images/season.png" alt="The Season 1 leaderboards: trending Solana pets ranked by season points, with a top-3 podium, compact rows with each pet's points mix and how points work" /><p align="center"><b>Climb the season leaderboards</b></p></td>
   </tr>
   <tr>
+    <td colspan="2"><img src="docs/images/phone.png" alt="Petto on a phone: the home page with the mint field, Ember the BONK pet with its Every mood strip, and the Season 1 podium, each with the thumb-reach tab bar" /><p align="center"><b>Built for your phone</b></p></td>
+  </tr>
+  <tr>
     <td width="60%"><img src="docs/images/extension.png" alt="The Petto browser extension on an X timeline: a small pet badge after $BONK, the BONK mint, $JUP and $WIF, and Ember the BONK Puppo's card with its mood, today's numbers and five stats" /><p align="center"><b>Meet pets where you already scroll</b></p></td>
     <td width="40%"><img src="docs/images/extension-popup.png" alt="The extension's popup: a watched pet with its live mood, a box to watch a mint, and a switch for each site" /><p align="center"><b>Your pets in the toolbar</b></p></td>
   </tr>
