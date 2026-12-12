@@ -119,6 +119,29 @@ Every mood has its own pose and its own way of moving: a thriving pet hops, a ha
 - [x] Mobile polish and onboarding (a first-visit walkthrough, a thumb-reach tab bar and bottom sheets on phones, add to home screen, share any token link to Petto from other apps, and a one-time nudge to the extension on desktops)
 - [x] Animated mood poses and a mood preview (every mood moves its own way, pets react when tapped, and every pet page shows all six moods with what the token would have to do to reach each one)
 
+## How it's built
+
+```mermaid
+flowchart LR
+  CG[("CoinGecko onchain API")] -->|"key added server-side"| CGP["/api/cg proxy"]
+  CGP --> APP["Petto web app (React + Vite PWA)"]
+  CGP --> EXT["Browser extension (MV3)"]
+  APP -->|"engine: stats, mood, species"| PET(("Pet"))
+  CGP --> META["/api/pet: live NFT metadata and art"]
+  CGP --> SHARE["/s/mint: share page and card"]
+  CGP --> ACT["/api/actions: Blink"]
+  ACT -->|"cheer, tip, collect"| SOL[("Solana devnet")]
+  SOL --> FANS["/api/pet/mint/fans: fan wall"]
+  CGP --> SEASON["/api/season: monthly board"]
+  FANS --> SEASON
+```
+
+- **One engine, everywhere.** [`src/pet/engine.ts`](src/pet/engine.ts) turns a token's market data into stats, a mood, a species and a stage. The web app, the NFT metadata, the share cards, the Blinks, the season board and the extension all run the same code, so a pet looks and feels the same wherever you meet it. The rules are in [docs/DATA.md](docs/DATA.md).
+- **The key never ships.** Every CoinGecko call goes through `/api/cg`, a Vercel Edge Function that adds the key and only forwards an allow-list of read-only paths.
+- **No LLM in the chat.** The pet answers with rules over its own 30-day memory ([`src/pet/talk/`](src/pet/talk)), so it can only say what really happened, and it shows the data behind every answer.
+- **Onchain where it matters.** Collecting mints a Metaplex Core NFT whose metadata URI is `/api/pet/{mint}`, so the art and stats stay live without re-minting. Cheers and tips are real devnet transactions, checked on chain before they count on the fan wall or the season board.
+- **Stack.** React 19, Vite 8 and TypeScript, Vercel Edge Functions, `@solana/web3.js` and the wallet adapter, `@vercel/og` for share cards, Vitest for tests.
+
 ## For developers
 
 ```bash
