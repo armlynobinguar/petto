@@ -20,7 +20,7 @@ export const EXTENSION_ZIP = '/petto-extension.zip';
 
 const UNPACKED = [
   'Unzip petto-extension.zip. You get a folder called petto.',
-  'Open chrome://extensions (or edge://extensions, brave://extensions) and turn on Developer mode, top right.',
+  'Open chrome://extensions (or edge://, brave:// or opera://extensions) and turn on Developer mode.',
   'Choose Load unpacked and pick the petto folder (the one with manifest.json inside).',
   'Open a token on GeckoTerminal, pump.fun or Solscan, or a post with a $TICKER on X: its pet is there.',
 ];
@@ -56,7 +56,9 @@ export function Extension() {
 
       <h2 className="t-h2">Install it today</h2>
       <Card id="install" shadow className="stack" style={{ gap: 10 }}>
-        <p style={{ lineHeight: 1.5 }}>Until the store listings are live, Chrome, Edge, Brave and Arc can run Petto from a download in under a minute:</p>
+        <p style={{ lineHeight: 1.5 }}>
+          Until the store listings are live, Chrome, Edge, Brave, Opera and Arc can all run Petto from a download in under a minute:
+        </p>
         <div>
           <a className="btn btn--primary" href={EXTENSION_ZIP} download="petto-extension.zip">
             Download petto-extension.zip
