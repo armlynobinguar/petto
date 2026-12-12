@@ -123,6 +123,11 @@
     scroll-snap-align: start;
   }
 
+  /* Fade the right edge so a cut-off suggestion reads as "swipe for more", not as a layout bug. */
+  .chat-suggestions {
+    mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent);
+  }
+
   /* Shorter log, so the input stays on screen while the keyboard is open. */
   .chat-log {
     max-height: min(360px, 45dvh);
