@@ -3,8 +3,9 @@ import { PetSvg } from '../components/PetSvg';
 import { Button } from '../components/ui';
 import { MOCK_GRAVES, type Grave } from '../data/mock';
 import { sentenceCase } from '../pet/tone';
-import './graveyard.css';
 import { usePageTitle } from '../lib/title';
+import { loadRespects, payRespects } from '../pet/respects';
+import './graveyard.css';
 
 const CAUSES = ['ALL', 'RUGGED', 'SLOW BLEED', 'ABANDONED'] as const;
 const CAUSE_BG: Record<Grave['cause'], string> = { RUGGED: 'var(--alarm)', 'SLOW BLEED': 'var(--pink)', ABANDONED: 'var(--sky)' };
@@ -12,7 +13,8 @@ const CAUSE_BG: Record<Grave['cause'], string> = { RUGGED: 'var(--alarm)', 'SLOW
 export function Graveyard() {
   usePageTitle('The graveyard');
   const [filter, setFilter] = useState<(typeof CAUSES)[number]>('ALL');
-  const [respects, setRespects] = useState<Record<string, number>>({});
+  // Graves this device has paid respects at: one each, remembered between visits.
+  const [paid, setPaid] = useState<string[]>(loadRespects);
   const graves = MOCK_GRAVES.filter((g) => filter === 'ALL' || g.cause === filter);
 
   return (
@@ -33,7 +35,8 @@ export function Graveyard() {
         </div>
         <div className="grid-auto grid-auto--pair" style={{ ['--min' as string]: '300px' }}>
           {graves.map((g) => {
-            const n = g.respects + (respects[g.pet] ?? 0);
+            const done = paid.includes(g.pet);
+            const n = g.respects + (done ? 1 : 0);
             return (
               <article key={g.pet} className="grave">
                 <div className="grave__plot">
@@ -54,8 +57,8 @@ export function Graveyard() {
                     {sentenceCase(g.cause)}
                   </span>
                   <em style={{ fontSize: 13 }}>“{g.epitaph}”</em>
-                  <Button size="sm" onClick={() => setRespects((r) => ({ ...r, [g.pet]: (r[g.pet] ?? 0) + 1 }))} style={{ background: 'var(--yellow)' }}>
-                    Pay respects · {n}
+                  <Button size="sm" onClick={() => setPaid(payRespects(g.pet))} disabled={done} style={{ background: done ? 'var(--paper)' : 'var(--yellow)' }}>
+                    {done ? `Respects paid · ${n}` : `Pay respects · ${n}`}
                   </Button>
                 </div>
               </article>
