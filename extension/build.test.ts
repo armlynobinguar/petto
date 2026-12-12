@@ -18,10 +18,11 @@ describe('parseOrigin', () => {
 });
 
 describe('buildManifest', () => {
-  it('asks for the chosen site only', () => {
+  it('asks for the chosen site only, and links back to its extension page', () => {
     expect(buildManifest({ name: 'Petto', host_permissions: ['x'] }, '1.2.3', 'http://localhost:5173')).toEqual({
       name: 'Petto',
       version: '1.2.3',
+      homepage_url: 'http://localhost:5173/extension',
       host_permissions: ['http://localhost:5173/*'],
     });
   });
