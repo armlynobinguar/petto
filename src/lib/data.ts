@@ -133,8 +133,16 @@ export function usePet(address: string | undefined) {
   );
 }
 
-/** Trending + brand-new pools, deduped, as eggs ready to adopt. */
 export type EggList = 'trending' | 'new';
+
+/**
+ * One egg per token: a token trending in two pools (PUNCH/SOL and PUNCH/USDC) comes back twice from
+ * CoinGecko. Keeps the first, which is the higher-ranked pool.
+ */
+export function uniqueTokens(tokens: TokenMarket[]): TokenMarket[] {
+  const seen = new Set<string>();
+  return tokens.filter((t) => !seen.has(t.address) && Boolean(seen.add(t.address)));
+}
 
 /** Brand-new pools (under 12h old) in the sample data stand in for the live new-pools list. */
 const sampleEggs = (list: EggList) => MOCK_HOT_EGGS.filter((t) => poolAgeHours(t) < 12 === (list === 'new'));
@@ -142,7 +150,7 @@ const sampleEggs = (list: EggList) => MOCK_HOT_EGGS.filter((t) => poolAgeHours(t
 /** Eggs ready to adopt: trending pools or brand-new pools. */
 export function useHotEggs(list: EggList) {
   return useLive<TokenMarket[]>(
-    async () => (list === 'new' ? getNewPools() : getTrendingPools()).then((t) => t.slice(0, 12)),
+    async () => (list === 'new' ? getNewPools() : getTrendingPools()).then((t) => uniqueTokens(t).slice(0, 12)),
     () => sampleEggs(list),
     [list],
   );

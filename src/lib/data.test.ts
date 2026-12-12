@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { MOCK_HOT_EGGS, MOCK_TOKENS } from '../data/mock';
-import { samplePet } from './data';
+import { samplePet, uniqueTokens } from './data';
 
 describe('samplePet', () => {
   it('falls back to the sample pet for a sample address', () => {
@@ -16,5 +16,19 @@ describe('samplePet', () => {
     expect(samplePet('DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263')).toBeUndefined();
     expect(samplePet('NotARealMint111111111111111111111111111111')).toBeUndefined();
     expect(samplePet(undefined)).toBeUndefined();
+  });
+});
+
+describe('uniqueTokens', () => {
+  it('keeps one egg per token, the first (higher-ranked) pool', () => {
+    const [a, b] = MOCK_HOT_EGGS;
+    const second = { ...a, poolAddress: 'another-pool', volume24h: 1 };
+    const out = uniqueTokens([a, b, second]);
+    expect(out.map((t) => t.address)).toEqual([a.address, b.address]);
+    expect(out[0]).toBe(a);
+  });
+
+  it('leaves a list without repeats alone', () => {
+    expect(uniqueTokens(MOCK_HOT_EGGS)).toEqual(MOCK_HOT_EGGS);
   });
 });
