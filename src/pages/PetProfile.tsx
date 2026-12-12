@@ -29,7 +29,9 @@ import './profile.css';
 function PriceCard({ token, sample }: { token: TokenMarket; sample: boolean }) {
   const candles = useCandles(sample ? { ...token, poolAddress: undefined } : token);
   const closes = (candles.data ?? []).map((c) => c.close);
-  const change = closes.length > 1 ? ((closes[closes.length - 1] - closes[0]) / closes[0]) * 100 : token.change24h;
+  // The chip quotes CoinGecko's 24h change, the same number as the Mood tile; the line is only the shape.
+  // (First-to-last hourly close spans 23 hours and drifts from it.)
+  const change = token.change24h;
   return (
     <Card flat className="stack" style={{ gap: 8 }}>
       <div className="row" style={{ justifyContent: 'space-between' }}>
