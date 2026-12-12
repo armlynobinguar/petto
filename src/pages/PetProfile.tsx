@@ -10,7 +10,7 @@ import { PetSvg } from '../components/PetSvg';
 import { SeasonCard } from '../components/SeasonCard';
 import { ShareSheet } from '../components/ShareSheet';
 import { DemoBanner, ErrorBox } from '../components/States';
-import { Button, Card, Change, Chip, Meter, MoodBadge, Sticker } from '../components/ui';
+import { Button, Card, Change, Chip, LinkButton, Meter, MoodBadge, Sticker } from '../components/ui';
 import { useCandles, usePet, usePetHistory, useSolChange } from '../lib/data';
 import { Sparkline } from '../components/Sparkline';
 import { diaryEntries } from '../pet/diary';
@@ -23,6 +23,7 @@ import { findPet } from '../season/board';
 import { useSeason } from '../season/useSeason';
 import { usePetPoke } from '../components/usePetPoke';
 import { petTitle, usePageTitle } from '../lib/title';
+import { petErrorCopy } from '../lib/petError';
 import './profile.css';
 
 function PriceCard({ token, sample }: { token: TokenMarket; sample: boolean }) {
@@ -88,9 +89,13 @@ export function PetProfile() {
     );
   }
   if (!pet.data) {
+    const why = petErrorCopy(address, pet.error);
     return (
       <div className="container page">
-        <ErrorBox title="We couldn't find this pet" body="This token has no market data on CoinGecko yet, or the address is wrong." onRetry={pet.reload} />
+        <ErrorBox title={why.title} body={why.body} onRetry={why.retry ? pet.reload : undefined} />
+        <div className="row" style={{ justifyContent: 'center' }}>
+          <LinkButton to="/">Hatch another token</LinkButton>
+        </div>
       </div>
     );
   }
