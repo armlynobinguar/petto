@@ -24,6 +24,17 @@ Petto turns all of that into something you can read at a glance: a pet. A thrivi
 
 No charts to learn. Just check on your pet.
 
+## Try it in a minute
+
+1. **Meet a pet.** Open [BONK's pet](https://playpetto.xyz/pet/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263), or paste any Solana mint (or a pump.fun, Solscan or Birdeye link) on the [home page](https://playpetto.xyz).
+2. **Poke it.** Tap the pet to see it react, then tap a mood under **Every mood** to see what the token would have to do to get there.
+3. **Ask it something.** Try "why do you feel like this?", "how was your week?" or "what would make you thrive?". Every answer shows the data it came from.
+4. **See the season.** The [Season page](https://playpetto.xyz/season) ranks today's trending Solana pets on a month of real data.
+5. **Hatch an egg.** [Adopt](https://playpetto.xyz/adopt) lists trending and brand-new pools as eggs.
+6. **Take it with you.** Connect a wallet to turn your bag into a [zoo](https://playpetto.xyz/zoo), add Petto to your phone's home screen, or install the [browser extension](https://playpetto.xyz/extension).
+
+No wallet needed for any of it except your own zoo, cheers, tips and collecting.
+
 ## See it
 
 <table>
