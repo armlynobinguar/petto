@@ -42,9 +42,16 @@
 .podium__pet {
   display: grid;
   place-items: center;
+  max-width: 100%;
   border: var(--border-2);
   border-radius: 16px;
   padding: 2px 6px;
+}
+
+/* On a phone the three steps are under 100px wide: the art shrinks to fit instead of spilling into the next step. */
+.podium__pet svg {
+  max-width: 100%;
+  height: auto;
 }
 
 .podium__link b {
