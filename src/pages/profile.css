@@ -241,6 +241,14 @@
 }
 
 @media (max-width: 640px) {
+  /* The personality line wraps onto two lines instead of ending in an ellipsis. */
+  .pet-hero__move {
+    left: 14px;
+    border-radius: var(--r-2);
+    white-space: normal;
+    text-align: center;
+  }
+
   .pet-head__acts {
     margin-left: 0;
     width: 100%;

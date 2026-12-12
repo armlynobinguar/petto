@@ -3,6 +3,7 @@ import { useLocation } from 'react-router-dom';
 import { BrowserGrid, InstallExtension } from '../components/InstallExtension';
 import { PetSvg } from '../components/PetSvg';
 import { Card, Sticker } from '../components/ui';
+import { usePageTitle } from '../lib/title';
 
 const STEPS = [
   { n: 1, title: 'Pin Petto', body: 'Open the extensions menu (the puzzle piece in the toolbar) and pin Petto so your pets are one click away.' },
@@ -18,13 +19,14 @@ const STEPS = [
 export const EXTENSION_ZIP = '/petto-extension.zip';
 
 const UNPACKED = [
-  'Download petto-extension.zip below and unzip it. You get a folder called petto.',
-  'Open chrome://extensions (or edge://extensions, brave://extensions) and turn on Developer mode, top right.',
+  'Unzip petto-extension.zip. You get a folder called petto.',
+  'Open chrome://extensions (or edge://, brave:// or opera://extensions) and turn on Developer mode.',
   'Choose Load unpacked and pick the petto folder (the one with manifest.json inside).',
   'Open a token on GeckoTerminal, pump.fun or Solscan, or a post with a $TICKER on X: its pet is there.',
 ];
 
 export function Extension() {
+  usePageTitle('Petto in your browser');
   // In-app links land on /extension#install; the router doesn't scroll to hashes itself.
   const { hash } = useLocation();
   useEffect(() => {
@@ -52,12 +54,11 @@ export function Extension() {
         </div>
       </div>
 
-      <h2 className="t-h2">Every browser</h2>
-      <BrowserGrid />
-
-      <h2 className="t-h2">Load it unpacked today</h2>
+      <h2 className="t-h2">Install it today</h2>
       <Card id="install" shadow className="stack" style={{ gap: 10 }}>
-        <p style={{ lineHeight: 1.5 }}>Until the store listings are live, Chrome, Edge, Brave and Arc can run Petto from a download in under a minute:</p>
+        <p style={{ lineHeight: 1.5 }}>
+          Until the store listings are live, Chrome, Edge, Brave, Opera and Arc can all run Petto from a download in under a minute:
+        </p>
         <div>
           <a className="btn btn--primary" href={EXTENSION_ZIP} download="petto-extension.zip">
             Download petto-extension.zip
@@ -75,7 +76,7 @@ export function Extension() {
       </Card>
 
       <h2 className="t-h2">After you install</h2>
-      <div className="grid-auto" style={{ ['--min' as string]: '260px' }}>
+      <div className="grid-auto" style={{ ['--min' as string]: '300px' }}>
         {STEPS.map((s) => (
           <Card key={s.n} shadow className="stack" style={{ gap: 10 }}>
             <span className="chip" style={{ alignSelf: 'flex-start', background: 'var(--yellow)', font: '15px var(--font-display)' }}>
@@ -86,6 +87,9 @@ export function Extension() {
           </Card>
         ))}
       </div>
+      <h2 className="t-h2">Every browser</h2>
+      <BrowserGrid />
+
       <div className="demo-banner" style={{ background: 'transparent' }}>
         Privacy: Petto only runs on the sites above, and only sends the token mints it finds to playpetto.xyz. No browsing history is stored, and every site can
         be switched off from the popup. Market data from CoinGecko API.

@@ -30,7 +30,8 @@
   background: var(--paper);
 }
 
-.site-header__inner {
+/* Doubled class: page CSS loads before global.css, whose .container padding shorthand would wipe this. */
+.container.site-header__inner {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -83,7 +84,8 @@
   margin-top: 56px;
 }
 
-.site-footer__inner {
+/* Doubled class for the same reason as the header. */
+.container.site-footer__inner {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
@@ -113,7 +115,21 @@
   text-underline-offset: 3px;
 }
 
-.site-footer a:hover {
+/* "Take the tour" opens the walkthrough in place, so it's a button dressed as a footer link. */
+.site-footer__tour {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--paper);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.site-footer a:hover,
+.site-footer__tour:hover {
   color: var(--yellow);
 }
 
@@ -125,7 +141,7 @@
 }
 
 @media (max-width: 640px) {
-  .site-footer__inner {
+  .container.site-footer__inner {
     grid-template-columns: minmax(0, 1fr);
   }
 

@@ -10,7 +10,7 @@ import { PetSvg } from '../components/PetSvg';
 import { SeasonCard } from '../components/SeasonCard';
 import { ShareSheet } from '../components/ShareSheet';
 import { DemoBanner, ErrorBox } from '../components/States';
-import { Button, Card, Change, Chip, Meter, MoodBadge, Sticker } from '../components/ui';
+import { Button, Card, Change, Chip, LinkButton, Meter, MoodBadge, Sticker } from '../components/ui';
 import { useCandles, usePet, usePetHistory, useSolChange } from '../lib/data';
 import { Sparkline } from '../components/Sparkline';
 import { diaryEntries } from '../pet/diary';
@@ -22,12 +22,16 @@ import { vitals } from '../pet/vitals';
 import { findPet } from '../season/board';
 import { useSeason } from '../season/useSeason';
 import { usePetPoke } from '../components/usePetPoke';
+import { petTitle, usePageTitle } from '../lib/title';
+import { petErrorCopy } from '../lib/petError';
 import './profile.css';
 
 function PriceCard({ token, sample }: { token: TokenMarket; sample: boolean }) {
   const candles = useCandles(sample ? { ...token, poolAddress: undefined } : token);
   const closes = (candles.data ?? []).map((c) => c.close);
-  const change = closes.length > 1 ? ((closes[closes.length - 1] - closes[0]) / closes[0]) * 100 : token.change24h;
+  // The chip quotes CoinGecko's 24h change, the same number as the Mood tile; the line is only the shape.
+  // (First-to-last hourly close spans 23 hours and drifts from it.)
+  const change = token.change24h;
   return (
     <Card flat className="stack" style={{ gap: 8 }}>
       <div className="row" style={{ justifyContent: 'space-between' }}>
@@ -60,6 +64,7 @@ export function PetProfile() {
   const shown = previewing ?? pet.data?.mood ?? 'happy';
   const poke = usePetPoke(shown);
   const plan = useMemo(() => (pet.data ? moodPlan(pet.data) : []), [pet.data]);
+  usePageTitle(pet.data ? petTitle(pet.data.name, pet.data.token.symbol, pet.data.mood) : pet.loading ? null : 'Pet not found');
 
   useEffect(() => {
     // /pet/{mint}#chat and #fans (where a Blink's thank-you points) jump to that section.
@@ -86,9 +91,13 @@ export function PetProfile() {
     );
   }
   if (!pet.data) {
+    const why = petErrorCopy(address, pet.error);
     return (
       <div className="container page">
-        <ErrorBox title="We couldn't find this pet" body="This token has no market data on CoinGecko yet, or the address is wrong." onRetry={pet.reload} />
+        <ErrorBox title={why.title} body={why.body} onRetry={why.retry ? pet.reload : undefined} />
+        <div className="row" style={{ justifyContent: 'center' }}>
+          <LinkButton to="/">Hatch another token</LinkButton>
+        </div>
       </div>
     );
   }
@@ -108,7 +117,7 @@ export function PetProfile() {
 
   return (
     <div className="container page pet-page">
-      {pet.demo && <DemoBanner>Showing a sample pet. Add a CoinGecko key to load this token live.</DemoBanner>}
+      {pet.demo && <DemoBanner>This is one of Petto's sample pets, with sample numbers. Paste a real token on the home page to meet its pet.</DemoBanner>}
 
       <header className="pet-head">
         <h1 className="t-h1">{p.name}</h1>

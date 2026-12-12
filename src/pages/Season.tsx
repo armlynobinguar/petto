@@ -7,6 +7,7 @@ import { daysLeft, endsLabel } from '../season/calendar';
 import { useSeason } from '../season/useSeason';
 import { sentenceCase } from '../pet/tone';
 import { MIX_COLOR, MIX_ORDER } from '../season/mix';
+import { usePageTitle } from '../lib/title';
 
 const RULES: [string, string][] = [
   ['Good days', `Every day this month: thriving ${DAY_POINTS.thriving}, happy ${DAY_POINTS.happy}, hungry ${DAY_POINTS.hungry}, sick ${DAY_POINTS.sick}.`],
@@ -23,11 +24,12 @@ export function Season() {
   const { publicKey } = useWallet();
   const me = publicKey?.toBase58() ?? null;
   const b = board.data;
+  usePageTitle(`${b ? sentenceCase(b.season.label) : 'Season'} leaderboards`);
   const names = new Map((b?.pets ?? []).map((p) => [p.mint, `${p.name} ($${p.symbol})`]));
 
   return (
     <div className="container page">
-      {board.demo && <DemoBanner>Showing a sample season. Add a CoinGecko key to rank live pets.</DemoBanner>}
+      {board.demo && <DemoBanner>The live board couldn't load right now, so this is a sample season. Reload in a minute for the live one.</DemoBanner>}
       <div className="stack" style={{ gap: 10 }}>
         <div className="row" style={{ gap: 10 }}>
           <Sticker tilt={-2}>{b?.season.month ?? 'This month'}</Sticker>

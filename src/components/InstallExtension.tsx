@@ -80,18 +80,28 @@ export function InstallExtension({ compact, linksOnly }: { compact?: boolean; li
   );
 }
 
+/**
+ * One tile per browser. A browser with a store listing gets an "Add to" button; until then the tile only
+ * says it works with the download, rather than a big button that scrolls back up the same page.
+ */
 export function BrowserGrid() {
   return (
-    <div className="grid-auto" style={{ ['--min' as string]: '260px' }}>
+    <div className="grid-auto" style={{ ['--min' as string]: '220px' }}>
       {INSTALLABLE.map((b) => (
         <div key={b.id} id={b.id} className="card card--flat stack" style={{ gap: 12 }}>
-          <StoreLink b={b} className="btn btn--primary" style={{ justifyContent: 'flex-start', paddingLeft: 8 }}>
-            <Glyph b={b} size={36} />
-            Add to {b.name}
-          </StoreLink>
+          {b.url ? (
+            <StoreLink b={b} className="btn btn--primary" style={{ justifyContent: 'flex-start', paddingLeft: 8 }}>
+              <Glyph b={b} size={36} />
+              Add to {b.name}
+            </StoreLink>
+          ) : (
+            <span className="row" style={{ gap: 10, font: '17px var(--font-display)' }}>
+              <Glyph b={b} size={36} />
+              {b.name}
+            </span>
+          )}
           <span className="muted" style={{ fontWeight: 700 }}>
-            {b.store}
-            {!b.url && ' · listing coming soon'}
+            {b.url ? b.store : `Works with the download · ${b.store} listing coming soon`}
           </span>
         </div>
       ))}

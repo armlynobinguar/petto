@@ -57,6 +57,9 @@ export function Layout() {
             <Link to="/extension">Browser extension</Link>
             <Link to="/season">Season</Link>
             <Link to="/graveyard">Graveyard</Link>
+            <button type="button" className="site-footer__tour" onClick={tour.replay}>
+              Take the tour
+            </button>
           </nav>
           <p className="site-footer__fine">
             Data by{' '}

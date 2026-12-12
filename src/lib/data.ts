@@ -111,6 +111,15 @@ export function useZoo(mints: string[] | null) {
   );
 }
 
+/**
+ * The fallback for a pet page: only the sample pets have one. Any other address that fails to load
+ * shows an error, never a stand-in pet with made-up numbers under the wrong name.
+ */
+export function samplePet(address: string | undefined): (() => Pet) | undefined {
+  const t = [...MOCK_TOKENS, ...MOCK_HOT_EGGS].find((m) => m.address === address);
+  return t ? () => named(t) : undefined;
+}
+
 /** A single pet, with holder count when available. */
 export function usePet(address: string | undefined) {
   return useLive<Pet>(
@@ -119,16 +128,21 @@ export function usePet(address: string | undefined) {
       const [token, holders] = await Promise.all([getToken(address), getHolders(address)]);
       return makePet({ ...token, holders: holders.count ?? token.holders, top10HolderPct: holders.top10Pct }, adoptedName(address));
     },
-    () => {
-      const t = [...MOCK_TOKENS, ...MOCK_HOT_EGGS].find((m) => m.address === address) ?? MOCK_TOKENS[0];
-      return named(t);
-    },
+    samplePet(address),
     [address],
   );
 }
 
-/** Trending + brand-new pools, deduped, as eggs ready to adopt. */
 export type EggList = 'trending' | 'new';
+
+/**
+ * One egg per token: a token trending in two pools (PUNCH/SOL and PUNCH/USDC) comes back twice from
+ * CoinGecko. Keeps the first, which is the higher-ranked pool.
+ */
+export function uniqueTokens(tokens: TokenMarket[]): TokenMarket[] {
+  const seen = new Set<string>();
+  return tokens.filter((t) => !seen.has(t.address) && Boolean(seen.add(t.address)));
+}
 
 /** Brand-new pools (under 12h old) in the sample data stand in for the live new-pools list. */
 const sampleEggs = (list: EggList) => MOCK_HOT_EGGS.filter((t) => poolAgeHours(t) < 12 === (list === 'new'));
@@ -136,7 +150,7 @@ const sampleEggs = (list: EggList) => MOCK_HOT_EGGS.filter((t) => poolAgeHours(t
 /** Eggs ready to adopt: trending pools or brand-new pools. */
 export function useHotEggs(list: EggList) {
   return useLive<TokenMarket[]>(
-    async () => (list === 'new' ? getNewPools() : getTrendingPools()).then((t) => t.slice(0, 12)),
+    async () => (list === 'new' ? getNewPools() : getTrendingPools()).then((t) => uniqueTokens(t).slice(0, 12)),
     () => sampleEggs(list),
     [list],
   );

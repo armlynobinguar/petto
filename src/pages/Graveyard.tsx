@@ -2,15 +2,20 @@ import { useState } from 'react';
 import { PetSvg } from '../components/PetSvg';
 import { Button } from '../components/ui';
 import { MOCK_GRAVES, type Grave } from '../data/mock';
+import { fmtNum } from '../pet/engine';
 import { sentenceCase } from '../pet/tone';
+import { usePageTitle } from '../lib/title';
+import { loadRespects, payRespects } from '../pet/respects';
 import './graveyard.css';
 
 const CAUSES = ['ALL', 'RUGGED', 'SLOW BLEED', 'ABANDONED'] as const;
 const CAUSE_BG: Record<Grave['cause'], string> = { RUGGED: 'var(--alarm)', 'SLOW BLEED': 'var(--pink)', ABANDONED: 'var(--sky)' };
 
 export function Graveyard() {
+  usePageTitle('The graveyard');
   const [filter, setFilter] = useState<(typeof CAUSES)[number]>('ALL');
-  const [respects, setRespects] = useState<Record<string, number>>({});
+  // Graves this device has paid respects at: one each, remembered between visits.
+  const [paid, setPaid] = useState<string[]>(loadRespects);
   const graves = MOCK_GRAVES.filter((g) => filter === 'ALL' || g.cause === filter);
 
   return (
@@ -29,9 +34,10 @@ export function Graveyard() {
             </button>
           ))}
         </div>
-        <div className="grid-auto grid-auto--pair" style={{ ['--min' as string]: '220px' }}>
+        <div className="grid-auto grid-auto--pair" style={{ ['--min' as string]: '300px' }}>
           {graves.map((g) => {
-            const n = g.respects + (respects[g.pet] ?? 0);
+            const done = paid.includes(g.pet);
+            const n = g.respects + (done ? 1 : 0);
             return (
               <article key={g.pet} className="grave">
                 <div className="grave__plot">
@@ -43,7 +49,7 @@ export function Graveyard() {
                     <PetSvg species={g.species} mood="ghost" size={120} title={`${g.pet}'s ghost`} />
                   </div>
                 </div>
-                <div className="stack" style={{ padding: 12, gap: 6 }}>
+                <div className="stack grave__body" style={{ padding: 12, gap: 6 }}>
                   <h2 className="t-h3">{g.pet}</h2>
                   <span className="muted" style={{ fontWeight: 700, fontVariantNumeric: 'tabular-nums' }}>
                     {g.ticker} · lived {g.lived} · peak {g.peak}
@@ -52,8 +58,11 @@ export function Graveyard() {
                     {sentenceCase(g.cause)}
                   </span>
                   <em style={{ fontSize: 13 }}>“{g.epitaph}”</em>
-                  <Button size="sm" onClick={() => setRespects((r) => ({ ...r, [g.pet]: (r[g.pet] ?? 0) + 1 }))} style={{ background: 'var(--yellow)' }}>
-                    Pay respects · {n}
+                  <span className="muted grave__count" aria-live="polite">
+                    {fmtNum(n)} {n === 1 ? 'respect' : 'respects'}
+                  </span>
+                  <Button size="sm" onClick={() => setPaid(payRespects(g.pet))} disabled={done} style={{ background: done ? 'var(--paper)' : 'var(--yellow)' }}>
+                    {done ? 'Respects paid' : 'Pay respects'}
                   </Button>
                 </div>
               </article>

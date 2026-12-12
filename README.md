@@ -24,6 +24,17 @@ Petto turns all of that into something you can read at a glance: a pet. A thrivi
 
 No charts to learn. Just check on your pet.
 
+## Try it in a minute
+
+1. **Meet a pet.** Open [BONK's pet](https://playpetto.xyz/pet/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263), or paste any Solana mint (or a pump.fun, Solscan or Birdeye link) on the [home page](https://playpetto.xyz).
+2. **Poke it.** Tap the pet to see it react, then tap a mood under **Every mood** to see what the token would have to do to get there.
+3. **Ask it something.** Try "why do you feel like this?", "how was your week?" or "what would make you thrive?". Every answer shows the data it came from.
+4. **See the season.** The [Season page](https://playpetto.xyz/season) ranks today's trending Solana pets on a month of real data.
+5. **Hatch an egg.** [Adopt](https://playpetto.xyz/adopt) lists trending and brand-new pools as eggs.
+6. **Take it with you.** Connect a wallet to turn your bag into a [zoo](https://playpetto.xyz/zoo), add Petto to your phone's home screen, or install the [browser extension](https://playpetto.xyz/extension).
+
+No wallet needed for any of it except your own zoo, cheers, tips and collecting.
+
 ## See it
 
 <table>
@@ -47,6 +58,9 @@ No charts to learn. Just check on your pet.
   </tr>
   <tr>
     <td colspan="2"><img src="docs/images/season.png" alt="The Season 1 leaderboards: trending Solana pets ranked by season points, with a top-3 podium, compact rows with each pet's points mix and how points work" /><p align="center"><b>Climb the season leaderboards</b></p></td>
+  </tr>
+  <tr>
+    <td colspan="2"><img src="docs/images/phone.png" alt="Petto on a phone: the home page with the mint field, Ember the BONK pet with its Every mood strip, and the Season 1 podium, each with the thumb-reach tab bar" /><p align="center"><b>Built for your phone</b></p></td>
   </tr>
   <tr>
     <td width="60%"><img src="docs/images/extension.png" alt="The Petto browser extension on an X timeline: a small pet badge after $BONK, the BONK mint, $JUP and $WIF, and Ember the BONK Puppo's card with its mood, today's numbers and five stats" /><p align="center"><b>Meet pets where you already scroll</b></p></td>
@@ -105,6 +119,29 @@ Every mood has its own pose and its own way of moving: a thriving pet hops, a ha
 - [x] Mobile polish and onboarding (a first-visit walkthrough, a thumb-reach tab bar and bottom sheets on phones, add to home screen, share any token link to Petto from other apps, and a one-time nudge to the extension on desktops)
 - [x] Animated mood poses and a mood preview (every mood moves its own way, pets react when tapped, and every pet page shows all six moods with what the token would have to do to reach each one)
 
+## How it's built
+
+```mermaid
+flowchart LR
+  CG[("CoinGecko onchain API")] -->|"key added server-side"| CGP["/api/cg proxy"]
+  CGP --> APP["Petto web app (React + Vite PWA)"]
+  CGP --> EXT["Browser extension (MV3)"]
+  APP -->|"engine: stats, mood, species"| PET(("Pet"))
+  CGP --> META["/api/pet: live NFT metadata and art"]
+  CGP --> SHARE["/s/mint: share page and card"]
+  CGP --> ACT["/api/actions: Blink"]
+  ACT -->|"cheer, tip, collect"| SOL[("Solana devnet")]
+  SOL --> FANS["/api/pet/mint/fans: fan wall"]
+  CGP --> SEASON["/api/season: monthly board"]
+  FANS --> SEASON
+```
+
+- **One engine, everywhere.** [`src/pet/engine.ts`](src/pet/engine.ts) turns a token's market data into stats, a mood, a species and a stage. The web app, the NFT metadata, the share cards, the Blinks, the season board and the extension all run the same code, so a pet looks and feels the same wherever you meet it. The rules are in [docs/DATA.md](docs/DATA.md).
+- **The key never ships.** Every CoinGecko call goes through `/api/cg`, a Vercel Edge Function that adds the key and only forwards an allow-list of read-only paths.
+- **No LLM in the chat.** The pet answers with rules over its own 30-day memory ([`src/pet/talk/`](src/pet/talk)), so it can only say what really happened, and it shows the data behind every answer.
+- **Onchain where it matters.** Collecting mints a Metaplex Core NFT whose metadata URI is `/api/pet/{mint}`, so the art and stats stay live without re-minting. Cheers and tips are real devnet transactions, checked on chain before they count on the fan wall or the season board.
+- **Stack.** React 19, Vite 8 and TypeScript, Vercel Edge Functions, `@solana/web3.js` and the wallet adapter, `@vercel/og` for share cards, Vitest for tests.
+
 ## For developers
 
 ```bash
@@ -112,6 +149,18 @@ pnpm install
 cp .env.example .env   # add a CoinGecko API key
 pnpm dev
 ```
+
+Without a key, set `VITE_USE_MOCK=true` and Petto runs on its built-in sample pets. Every variable is explained in [`.env.example`](.env.example); the key is only ever read server-side.
+
+| Command                                    | What it does                                                           |
+| ------------------------------------------ | ---------------------------------------------------------------------- |
+| `pnpm dev`                                 | The app on http://localhost:5173, with `/api/*` served by Vite         |
+| `pnpm test`                                | Every unit test (Vitest): the engine, chat, seasons, Blinks, extension |
+| `pnpm typecheck` · `lint` · `format:check` | What CI runs before the build, with zero lint warnings allowed         |
+| `pnpm build`                               | Type-checks, builds the app and packs the extension zip into `dist/`   |
+| `pnpm ext:build`                           | Builds the extension alone into `extension/dist`                       |
+
+CI runs all of these on every pull request, and Vercel deploys a preview of each one.
 
 ### On phones
 
@@ -127,6 +176,13 @@ pnpm ext:build --origin http://localhost:5173   # or to your `pnpm dev`
 `pnpm build` also packs it as `dist/petto-extension.zip`, which the site serves at [/petto-extension.zip](https://playpetto.xyz/petto-extension.zip) so anyone can install it from [/extension](https://playpetto.xyz/extension) without the repo.
 
 Then open `chrome://extensions` (or `edge://extensions`), turn on **Developer mode**, choose **Load unpacked** and pick `extension/dist`. Open a coin on pump.fun or a post with `$BONK` on X to meet its pet. The extension holds no keys: it only calls Petto's public `/api/pet/{mint}` and `/api/cg` endpoints. How it finds tokens and fetches pets is in [docs/DATA.md](docs/DATA.md#the-browser-extension).
+
+## Known limits
+
+- **Devnet for anything onchain.** Collecting, cheering and tipping use Solana devnet, so they cost nothing real while Petto is a hackathon project.
+- **The extension installs from a download.** It runs on Chrome, Edge, Brave, Opera and Arc today; store listings are pending, and Firefox needs its own signed build.
+- **The graveyard shows sample memorials.** Live deaths will come from pools whose liquidity drained to zero.
+- **Pets know what CoinGecko knows.** A token with no trading pool yet has no pet; the page says so instead of guessing.
 
 ## Credits
 

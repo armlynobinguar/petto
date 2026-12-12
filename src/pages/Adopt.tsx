@@ -7,6 +7,7 @@ import './adopt.css';
 import { useHotEggs, useTokenLookup, type EggList } from '../lib/data';
 import { fmtUsd, poolAgeHours, speciesFor, type TokenMarket } from '../pet/engine';
 import { SPECIES } from '../pet/species';
+import { usePageTitle } from '../lib/title';
 
 const BASE58 = /^[1-9A-HJ-NP-Za-km-z]{32,44}$/;
 
@@ -52,6 +53,7 @@ const TABS: { id: EggList; label: string }[] = [
 ];
 
 export function Adopt() {
+  usePageTitle('Adopt an egg');
   const [list, setList] = useState<EggList>('trending');
   const eggs = useHotEggs(list);
   const [query, setQuery] = useState('');
@@ -121,7 +123,7 @@ export function Adopt() {
           </Button>
         ))}
       </div>
-      {eggs.demo && <DemoBanner>Showing sample eggs. Add a CoinGecko key to see live pools.</DemoBanner>}
+      {eggs.demo && <DemoBanner>Live pools couldn't load right now, so these are sample eggs. Paste any mint above to hatch it live.</DemoBanner>}
       <div id="egg-panel" role="tabpanel" aria-labelledby={`tab-${list}`} className="stack" style={{ gap: 12 }}>
         {eggs.loading ? (
           <div className="stack" style={{ gap: 12 }} role="status">

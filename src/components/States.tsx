@@ -5,7 +5,7 @@ import { Button, LinkButton } from './ui';
 export function DemoBanner({ children }: { children?: ReactNode }) {
   return (
     <div className="demo-banner" role="status">
-      {children ?? 'Showing sample pets. Connect a wallet (and add a CoinGecko key) to see your own tokens live.'}
+      {children ?? 'Showing sample pets. Connect a wallet to see your own tokens as pets, live.'}
     </div>
   );
 }

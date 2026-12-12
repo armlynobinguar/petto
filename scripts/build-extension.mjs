@@ -27,9 +27,12 @@ export function parseOrigin(argv, env) {
   return url.origin;
 }
 
-/** The manifest for a build: the app's version, and permission for the chosen site only. */
+/**
+ * The manifest for a build: the app's version, permission for the chosen site only, and that site as the
+ * homepage (the "Website" link on chrome://extensions and in the store).
+ */
 export function buildManifest(template, version, origin) {
-  return { ...template, version, host_permissions: [`${origin}/*`] };
+  return { ...template, version, homepage_url: `${origin}/extension`, host_permissions: [`${origin}/*`] };
 }
 
 export async function buildExtension({ origin, out = OUT, log = console.log } = {}) {
