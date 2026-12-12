@@ -31,7 +31,7 @@ export function Graveyard() {
             </button>
           ))}
         </div>
-        <div className="grid-auto grid-auto--pair" style={{ ['--min' as string]: '220px' }}>
+        <div className="grid-auto grid-auto--pair" style={{ ['--min' as string]: '300px' }}>
           {graves.map((g) => {
             const n = g.respects + (respects[g.pet] ?? 0);
             return (
@@ -45,7 +45,7 @@ export function Graveyard() {
                     <PetSvg species={g.species} mood="ghost" size={120} title={`${g.pet}'s ghost`} />
                   </div>
                 </div>
-                <div className="stack" style={{ padding: 12, gap: 6 }}>
+                <div className="stack grave__body" style={{ padding: 12, gap: 6 }}>
                   <h2 className="t-h3">{g.pet}</h2>
                   <span className="muted" style={{ fontWeight: 700, fontVariantNumeric: 'tabular-nums' }}>
                     {g.ticker} · lived {g.lived} · peak {g.peak}
