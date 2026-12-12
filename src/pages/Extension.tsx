@@ -19,7 +19,7 @@ const STEPS = [
 export const EXTENSION_ZIP = '/petto-extension.zip';
 
 const UNPACKED = [
-  'Download petto-extension.zip below and unzip it. You get a folder called petto.',
+  'Unzip petto-extension.zip. You get a folder called petto.',
   'Open chrome://extensions (or edge://extensions, brave://extensions) and turn on Developer mode, top right.',
   'Choose Load unpacked and pick the petto folder (the one with manifest.json inside).',
   'Open a token on GeckoTerminal, pump.fun or Solscan, or a post with a $TICKER on X: its pet is there.',
@@ -54,10 +54,7 @@ export function Extension() {
         </div>
       </div>
 
-      <h2 className="t-h2">Every browser</h2>
-      <BrowserGrid />
-
-      <h2 className="t-h2">Load it unpacked today</h2>
+      <h2 className="t-h2">Install it today</h2>
       <Card id="install" shadow className="stack" style={{ gap: 10 }}>
         <p style={{ lineHeight: 1.5 }}>Until the store listings are live, Chrome, Edge, Brave and Arc can run Petto from a download in under a minute:</p>
         <div>
@@ -88,6 +85,9 @@ export function Extension() {
           </Card>
         ))}
       </div>
+      <h2 className="t-h2">Every browser</h2>
+      <BrowserGrid />
+
       <div className="demo-banner" style={{ background: 'transparent' }}>
         Privacy: Petto only runs on the sites above, and only sends the token mints it finds to playpetto.xyz. No browsing history is stored, and every site can
         be switched off from the popup. Market data from CoinGecko API.
