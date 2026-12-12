@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { Button, LinkButton, MoodBadge, Sticker } from '../components/ui';
 import { PetSvg } from '../components/PetSvg';
 import { SPECIES_LIST, type AccessoryId, type Mood, type SpeciesId } from '../pet/species';
@@ -91,13 +91,28 @@ const STEPS = [
   },
 ];
 
-const FEATURES = [
-  { title: 'My bag zoo', body: 'Your whole wallet, hatched into a zoo you can check in seconds.', bg: 'var(--paper)' },
-  { title: 'Market weather', body: 'Sun, rain or storm in every habitat, based on the whole Solana market.', bg: 'var(--sky)' },
-  { title: 'Pet battles', body: 'Challenge friends. The token that did better in 24h wins.', bg: 'var(--paper)' },
-  { title: 'Talk to your pet', body: 'Ask why it is sad. It explains its token in plain words, and shows the data it used.', bg: 'var(--mint)' },
-  { title: 'The graveyard', body: 'Dead tokens become ghosts. Pay respects, learn the warning signs.', bg: 'var(--paper)' },
-  { title: 'Browser extension', body: 'Your pets in the toolbar, and a health check on every token page.', bg: 'var(--pink)' },
+// Eight cards: two even rows of four on desktops. Each opens the page where you can try it;
+// the chat and the Blink open on BONK's pet, a token that is always live.
+const BONK = 'DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263';
+const FEATURES: { title: string; body: string; bg: string; to: string }[] = [
+  { title: 'My bag zoo', body: 'Your whole wallet, hatched into a zoo you can check in seconds.', bg: 'var(--paper)', to: '/zoo' },
+  { title: 'Market weather', body: 'Sun, rain or storm in every habitat, based on the whole Solana market.', bg: 'var(--sky)', to: '/zoo' },
+  { title: 'Pet battles', body: 'Challenge friends. The token that did better in 24h wins.', bg: 'var(--paper)', to: '/arena' },
+  {
+    title: 'Talk to your pet',
+    body: 'Ask why it is sad. It explains its token in plain words, and shows the data it used.',
+    bg: 'var(--mint)',
+    to: `/pet/${BONK}#chat`,
+  },
+  { title: 'Season leaderboards', body: 'A new season every month. Good days, glow-ups and fans climb the board.', bg: 'var(--yellow)', to: '/season' },
+  {
+    title: 'Cheer it from X',
+    body: 'Every shared pet is a Blink: cheer it, tip it or collect it as a live NFT, right from the post.',
+    bg: 'var(--paper)',
+    to: `/pet/${BONK}#fans`,
+  },
+  { title: 'The graveyard', body: 'Dead tokens become ghosts. Pay respects, learn the warning signs.', bg: 'var(--paper)', to: '/graveyard' },
+  { title: 'Browser extension', body: 'Your pets in the toolbar, and a health check on every token page.', bg: 'var(--pink)', to: '/extension' },
 ];
 
 export function Landing() {
@@ -193,12 +208,12 @@ export function Landing() {
         <h2 className="band__title">More than a pet</h2>
         <div className="grid-auto" style={{ ['--min' as string]: '260px', ['--gap' as string]: '14px' }}>
           {FEATURES.map((f) => (
-            <div key={f.title} className="card card--shadow" style={{ background: f.bg }}>
+            <Link key={f.title} to={f.to} className="card card--shadow feature" style={{ background: f.bg }}>
               <h3 className="t-h3" style={{ marginBottom: 6 }}>
-                {f.title}
+                {f.title} <span aria-hidden="true">→</span>
               </h3>
               <p>{f.body}</p>
-            </div>
+            </Link>
           ))}
         </div>
       </section>
