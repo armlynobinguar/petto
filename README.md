@@ -150,6 +150,18 @@ cp .env.example .env   # add a CoinGecko API key
 pnpm dev
 ```
 
+Without a key, set `VITE_USE_MOCK=true` and Petto runs on its built-in sample pets. Every variable is explained in [`.env.example`](.env.example); the key is only ever read server-side.
+
+| Command                                    | What it does                                                           |
+| ------------------------------------------ | ---------------------------------------------------------------------- |
+| `pnpm dev`                                 | The app on http://localhost:5173, with `/api/*` served by Vite         |
+| `pnpm test`                                | Every unit test (Vitest): the engine, chat, seasons, Blinks, extension |
+| `pnpm typecheck` · `lint` · `format:check` | What CI runs before the build, with zero lint warnings allowed         |
+| `pnpm build`                               | Type-checks, builds the app and packs the extension zip into `dist/`   |
+| `pnpm ext:build`                           | Builds the extension alone into `extension/dist`                       |
+
+CI runs all of these on every pull request, and Vercel deploys a preview of each one.
+
 ### On phones
 
 Petto is a progressive web app: `public/manifest.webmanifest` makes it installable, and `public/sw.js` keeps the app shell (never market data) for instant launches and an offline screen. The service worker only registers in production builds, so `pnpm dev` is unaffected. Its share target sends shared links to `/share`, which finds the token in them and opens its pet. Regenerate the home-screen icons from `public/favicon.svg` with `node scripts/pwa-icons.mjs` (needs Chrome). The walkthrough and nudges remember what you've seen under the `petto.onboard:` keys in localStorage; clear them to see them again, or use **Take the tour** in the footer.
