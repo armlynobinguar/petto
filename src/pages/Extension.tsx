@@ -74,7 +74,7 @@ export function Extension() {
       </Card>
 
       <h2 className="t-h2">After you install</h2>
-      <div className="grid-auto" style={{ ['--min' as string]: '260px' }}>
+      <div className="grid-auto" style={{ ['--min' as string]: '300px' }}>
         {STEPS.map((s) => (
           <Card key={s.n} shadow className="stack" style={{ gap: 10 }}>
             <span className="chip" style={{ alignSelf: 'flex-start', background: 'var(--yellow)', font: '15px var(--font-display)' }}>
