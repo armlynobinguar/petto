@@ -30,7 +30,8 @@
   background: var(--paper);
 }
 
-.site-header__inner {
+/* Doubled class: page CSS loads before global.css, whose .container padding shorthand would wipe this. */
+.container.site-header__inner {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
