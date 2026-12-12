@@ -19,14 +19,25 @@ export const BROWSERS: Record<BrowserId, BrowserInfo> = {
   chrome: { id: 'chrome', name: 'Chrome', letter: 'C', store: 'Chrome Web Store', url: CHROME_STORE, supported: true },
   brave: { id: 'brave', name: 'Brave', letter: 'B', store: 'Chrome Web Store', url: CHROME_STORE, supported: true },
   edge: { id: 'edge', name: 'Edge', letter: 'E', store: 'Edge Add-ons', url: EDGE_STORE, supported: true },
-  firefox: { id: 'firefox', name: 'Firefox', letter: 'F', store: 'Firefox Add-ons', url: FIREFOX_STORE, supported: true },
+  // The download is a Chrome build: Firefox needs its own signed build, so it waits for a store listing.
+  firefox: {
+    id: 'firefox',
+    name: 'Firefox',
+    letter: 'F',
+    store: FIREFOX_STORE ? 'Firefox Add-ons' : 'Coming soon',
+    url: FIREFOX_STORE,
+    supported: Boolean(FIREFOX_STORE),
+  },
   opera: { id: 'opera', name: 'Opera', letter: 'O', store: 'Chrome Web Store', url: CHROME_STORE, supported: true },
   arc: { id: 'arc', name: 'Arc', letter: 'A', store: 'Chrome Web Store', url: CHROME_STORE, supported: true },
   safari: { id: 'safari', name: 'Safari', letter: 'S', store: 'Coming soon', url: null, supported: false },
   other: { id: 'other', name: 'your browser', letter: '?', store: 'Chrome Web Store', url: CHROME_STORE, supported: true },
 };
 
-export const INSTALLABLE: BrowserInfo[] = ['chrome', 'brave', 'edge', 'firefox', 'opera', 'arc'].map((id) => BROWSERS[id as BrowserId]);
+/** Browsers the extension installs on today, in the order the site lists them. */
+export const INSTALLABLE: BrowserInfo[] = (['chrome', 'brave', 'edge', 'firefox', 'opera', 'arc'] as BrowserId[])
+  .map((id) => BROWSERS[id])
+  .filter((b) => b.supported);
 
 /** Best-effort browser detection. Brave hides its UA, so check its API first. */
 export async function detectBrowser(): Promise<BrowserId> {
