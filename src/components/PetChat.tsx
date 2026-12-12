@@ -2,7 +2,7 @@ import type { FanWall } from '../actions/feed';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { chat, EMPTY_MEMORY, SUGGESTIONS, type Memory, type Source } from '../pet/chat';
 import type { Pet } from '../pet/engine';
-import type { PetHistory } from '../pet/history';
+import { dayLabel, type PetHistory } from '../pet/history';
 import type { PetEntry } from '../season/board';
 import { receipts } from '../pet/vitals';
 import { MOOD_TONE } from '../pet/tone';
@@ -96,6 +96,9 @@ export function PetChat({
   };
 
   const remembers = history && history.days.length > 0 && !history.sample;
+  // The example asks about a real day in the pet's memory (a week back), so it always has an answer.
+  const exampleDay = history?.days.length ? history.days[Math.max(0, history.days.length - 8)] : null;
+  const placeholder = exampleDay ? `Ask ${pet.name}, e.g. "how was ${dayLabel(exampleDay.t)}?"` : `Ask ${pet.name} how it's feeling`;
 
   return (
     <section id="chat" className="card card--flat stack chat" style={{ gap: 12 }} aria-label={`Talk to ${pet.name}`}>
@@ -148,14 +151,7 @@ export function PetChat({
         <label htmlFor="chat-input" className="sr-only">
           Message {pet.name}
         </label>
-        <input
-          id="chat-input"
-          placeholder={`Ask ${pet.name} anything, e.g. "how was Dec 3?"`}
-          value={draft}
-          onChange={(e) => setDraft(e.target.value)}
-          autoComplete="off"
-          enterKeyHint="send"
-        />
+        <input id="chat-input" placeholder={placeholder} value={draft} onChange={(e) => setDraft(e.target.value)} autoComplete="off" enterKeyHint="send" />
         <Button type="submit" variant="primary" size="sm" disabled={thinking}>
           Send
         </Button>
