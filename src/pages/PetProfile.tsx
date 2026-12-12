@@ -22,6 +22,7 @@ import { vitals } from '../pet/vitals';
 import { findPet } from '../season/board';
 import { useSeason } from '../season/useSeason';
 import { usePetPoke } from '../components/usePetPoke';
+import { petTitle, usePageTitle } from '../lib/title';
 import './profile.css';
 
 function PriceCard({ token, sample }: { token: TokenMarket; sample: boolean }) {
@@ -60,6 +61,7 @@ export function PetProfile() {
   const shown = previewing ?? pet.data?.mood ?? 'happy';
   const poke = usePetPoke(shown);
   const plan = useMemo(() => (pet.data ? moodPlan(pet.data) : []), [pet.data]);
+  usePageTitle(pet.data ? petTitle(pet.data.name, pet.data.token.symbol, pet.data.mood) : pet.loading ? null : 'Pet not found');
 
   useEffect(() => {
     // /pet/{mint}#chat and #fans (where a Blink's thank-you points) jump to that section.

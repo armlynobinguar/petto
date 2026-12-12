@@ -9,6 +9,11 @@ export function pageTitle(part?: string | null): string {
   return p ? `${p} · Petto` : SITE_TITLE;
 }
 
+/** A pet page's tab: "Ember ($BONK) is happy", so the tab itself says how the token is doing. */
+export function petTitle(name: string, symbol: string, mood: string): string {
+  return `${name} ($${symbol}) is ${mood === 'ghost' ? 'a ghost' : mood}`;
+}
+
 /** Name the browser tab after the page, so a row of Petto tabs can be told apart. */
 export function usePageTitle(part?: string | null): void {
   const title = pageTitle(part);

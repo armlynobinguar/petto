@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { pageTitle, SITE_TITLE } from './title';
+import { pageTitle, petTitle, SITE_TITLE } from './title';
 
 describe('pageTitle', () => {
   it('puts the page first and Petto last', () => {
@@ -19,5 +19,15 @@ describe('pageTitle', () => {
   it('matches the title in index.html, so the first paint and the app agree', async () => {
     const { readFileSync } = await import('node:fs');
     expect(readFileSync('index.html', 'utf8')).toContain(`<title>${SITE_TITLE}</title>`);
+  });
+});
+
+describe('petTitle', () => {
+  it('says how the pet is doing', () => {
+    expect(petTitle('Ember', 'BONK', 'happy')).toBe('Ember ($BONK) is happy');
+  });
+
+  it('reads naturally for ghosts', () => {
+    expect(petTitle('Pixel', 'BLIP', 'ghost')).toBe('Pixel ($BLIP) is a ghost');
   });
 });
