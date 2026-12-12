@@ -61,8 +61,11 @@
   flex: 1;
 }
 
-.grave__body > .btn {
+.grave__count {
   margin-top: auto;
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
 }
 
 .grave .btn {

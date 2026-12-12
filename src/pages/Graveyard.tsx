@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { PetSvg } from '../components/PetSvg';
 import { Button } from '../components/ui';
 import { MOCK_GRAVES, type Grave } from '../data/mock';
+import { fmtNum } from '../pet/engine';
 import { sentenceCase } from '../pet/tone';
 import { usePageTitle } from '../lib/title';
 import { loadRespects, payRespects } from '../pet/respects';
@@ -57,8 +58,11 @@ export function Graveyard() {
                     {sentenceCase(g.cause)}
                   </span>
                   <em style={{ fontSize: 13 }}>“{g.epitaph}”</em>
+                  <span className="muted grave__count" aria-live="polite">
+                    {fmtNum(n)} {n === 1 ? 'respect' : 'respects'}
+                  </span>
                   <Button size="sm" onClick={() => setPaid(payRespects(g.pet))} disabled={done} style={{ background: done ? 'var(--paper)' : 'var(--yellow)' }}>
-                    {done ? `Respects paid · ${n}` : `Pay respects · ${n}`}
+                    {done ? 'Respects paid' : 'Pay respects'}
                   </Button>
                 </div>
               </article>
