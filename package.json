@@ -1,7 +1,7 @@
 {
   "name": "petto",
   "private": true,
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Petto — your token, alive. Solana tokens become pets driven by live CoinGecko market data.",
   "type": "module",
   "scripts": {
