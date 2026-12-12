@@ -84,7 +84,8 @@
   margin-top: 56px;
 }
 
-.site-footer__inner {
+/* Doubled class for the same reason as the header. */
+.container.site-footer__inner {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
@@ -140,7 +141,7 @@
 }
 
 @media (max-width: 640px) {
-  .site-footer__inner {
+  .container.site-footer__inner {
     grid-template-columns: minmax(0, 1fr);
   }
 
