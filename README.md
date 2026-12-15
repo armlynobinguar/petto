@@ -37,36 +37,20 @@ No wallet needed for any of it except your own zoo, cheers, tips and collecting.
 
 ## See it
 
+**Demo video (2:35):** [watch on X](https://x.com/aeriumcius/status/2132673680685818037)
+
 <table>
   <tr>
-    <td width="50%"><img src="docs/images/landing.png" alt="Petto's home page: a field to paste any token mint, and a shelf of three pets in three moods" /><p align="center"><b>Meet your pet</b></p></td>
-    <td width="50%"><img src="docs/images/pet.png" alt="A pet's page: its habitat in its mood colour, vital tiles with real numbers, the last 24 hours and its month" /><p align="center"><b>Check on it</b></p></td>
+    <td width="50%"><img src="docs/images/landing.png" alt="Petto's home page: a field to paste any token mint, and a shelf of three pets in three moods" /><p align="center"><b>Paste any token, meet its pet</b></p></td>
+    <td width="50%"><img src="docs/images/pet.png" alt="A pet's page: its habitat in its mood colour, vital tiles with real numbers, the last 24 hours and its month" /><p align="center"><b>Live vitals from CoinGecko data</b></p></td>
   </tr>
   <tr>
-    <td width="50%"><img src="docs/images/zoo.png" alt="A wallet's tokens shown as a zoo of pets" /><p align="center"><b>Your whole bag as a zoo</b></p></td>
-    <td width="50%"><img src="docs/images/adopt.png" alt="Trending tokens shown as eggs ready to hatch" /><p align="center"><b>Adopt a trending token</b></p></td>
-  </tr>
-  <tr>
-    <td colspan="2"><img src="docs/images/chat.png" alt="A pet's diary of its real month, a 30-day mood strip and a chat answering about yesterday, each reply with dashed receipts of the data it used" /><p align="center"><b>It remembers its month, and talks about it</b></p></td>
-  </tr>
-  <tr>
-    <td colspan="2"><img src="docs/images/share-card.png" alt="A Petto share card: Ember the BONK Puppo, happy, with its five vital stats" /><p align="center"><b>Share it on X</b></p></td>
-  </tr>
-  <tr>
-    <td width="50%"><img src="docs/images/share-blink.png" alt="The share sheet: the live card, the post, and a note that the link is a Blink with cheer, tip and collect buttons" /><p align="center"><b>Every post is a Blink</b></p></td>
-    <td width="50%"><img src="docs/images/fan-wall.png" alt="A pet's fan wall with cheers, SOL tipped and fans, and a button to cheer or tip" /><p align="center"><b>Cheer it, tip it, meet its fans</b></p></td>
-  </tr>
-  <tr>
-    <td colspan="2"><img src="docs/images/season.png" alt="The Season 1 leaderboards: trending Solana pets ranked by season points, with a top-3 podium, compact rows with each pet's points mix and how points work" /><p align="center"><b>Climb the season leaderboards</b></p></td>
-  </tr>
-  <tr>
-    <td colspan="2"><img src="docs/images/phone.png" alt="Petto on a phone: the home page with the mint field, Ember the BONK pet with its Every mood strip, and the Season 1 podium, each with the thumb-reach tab bar" /><p align="center"><b>Built for your phone</b></p></td>
-  </tr>
-  <tr>
-    <td width="60%"><img src="docs/images/extension.png" alt="The Petto browser extension on an X timeline: a small pet badge after $BONK, the BONK mint, $JUP and $WIF, and Ember the BONK Puppo's card with its mood, today's numbers and five stats" /><p align="center"><b>Meet pets where you already scroll</b></p></td>
-    <td width="40%"><img src="docs/images/extension-popup.png" alt="The extension's popup: a watched pet with its live mood, a box to watch a mint, and a switch for each site" /><p align="center"><b>Your pets in the toolbar</b></p></td>
+    <td width="50%"><img src="docs/images/chat.png" alt="A pet's diary of its real month, a 30-day mood strip and a chat answering about yesterday, each reply with dashed receipts of the data it used" /><p align="center"><b>It remembers its month, and shows its receipts</b></p></td>
+    <td width="50%"><img src="docs/images/share-blink.png" alt="The share sheet: the live card, the post, and a note that the link is a Blink with cheer, tip and collect buttons" /><p align="center"><b>Every post is a Solana Blink</b></p></td>
   </tr>
 </table>
+
+More screens (zoo, adopt, season, fan wall, phone, extension) are in [docs/gallery.md](docs/gallery.md).
 
 ## How your pet feels
 
@@ -119,6 +103,35 @@ Every mood has its own pose and its own way of moving: a thriving pet hops, a ha
 - [x] Mobile polish and onboarding (a first-visit walkthrough, a thumb-reach tab bar and bottom sheets on phones, add to home screen, share any token link to Petto from other apps, and a one-time nudge to the extension on desktops)
 - [x] Animated mood poses and a mood preview (every mood moves its own way, pets react when tapped, and every pet page shows all six moods with what the token would have to do to reach each one)
 
+## How CoinGecko API is used
+
+CoinGecko's onchain (GeckoTerminal) API for Solana is Petto's only market data source: every pet's stats, mood, species, growth, memory and chat answers come from it. Calls go through `/api/cg`, a Vercel Edge Function that adds the key server-side and forwards only an allow-list of read-only paths.
+
+| Endpoint                                                    | What it powers                                                                                                         |
+| ----------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `/onchain/networks/solana/tokens/{mint}` (with `top_pools`) | The five vitals: liquidity is health, 24h volume is hunger, the day's price change is mood, buys vs sells is energy    |
+| `/tokens/multi/{mints}`                                     | A whole wallet's zoo in a few calls                                                                                    |
+| `/tokens/{mint}/info`                                       | Holder count: the pet's family, its growth stage and traits                                                            |
+| `/tokens/{mint}/holders_chart`                              | Holder milestones in the diary, and season points                                                                      |
+| `/pools/{pool}/ohlcv/day`                                   | 30 days of memory: best and worst days, feasts, quiet days, the mood strip, chat answers about any day, season scoring |
+| `/pools/{pool}/ohlcv/hour`                                  | The "Last 24 hours" chart                                                                                              |
+| `/onchain/networks/solana/trending_pools` and `new_pools`   | Eggs to adopt, the season leaderboard and Arena opponents                                                              |
+| `/simple/price` (SOL, 24h change)                           | The weather in your zoo's sky                                                                                          |
+
+The same data drives the share cards, the live NFT metadata, the Blinks and the browser extension. Wherever it is shown, the app credits **Data by [CoinGecko API](https://www.coingecko.com/en/api)** with a link, as the attribution guide asks. The full rules are in [docs/DATA.md](docs/DATA.md).
+
+## How Solana is used
+
+- **Any SPL token becomes a pet.** Paste a mint, or a pump.fun, Solscan or Birdeye link.
+- **Wallet zoo.** The Solana Wallet Adapter connects Phantom, Solflare and other wallets, and an edge RPC proxy (`/api/rpc`, `getTokenAccountsByOwner` only) reads your token accounts so every token you hold hatches.
+- **Solana Actions and Blinks (devnet).** Every shared pet is a Blink: cheer it, tip it SOL or collect it straight from an X post. Each action is a real devnet transaction, and the fan wall only counts actions it finds on chain.
+- **Live NFTs (devnet).** Collecting mints a Metaplex Core NFT whose metadata URI is `/api/pet/{mint}`, so its art and stats keep following the token with no re-minting.
+- **Season leaderboards.** Trainers score for the on-chain cheers, tips and collects they give.
+
+## Built during the hackathon
+
+Petto was built from scratch for the Long Tail hackathon: the first commit is on **2 Dec 2026**, and everything in this repo was built from then on. In order: live pets for any token, devnet NFT pets, share cards for X, a chat with a 30-day memory, Blinks with a fan wall, monthly season leaderboards, the browser extension, phone onboarding and a PWA, animated mood poses with a mood preview, and a final polish pass. Each step is ticked in the [roadmap](#roadmap).
+
 ## How it's built
 
 ```mermaid
@@ -142,7 +155,15 @@ flowchart LR
 - **Onchain where it matters.** Collecting mints a Metaplex Core NFT whose metadata URI is `/api/pet/{mint}`, so the art and stats stay live without re-minting. Cheers and tips are real devnet transactions, checked on chain before they count on the fan wall or the season board.
 - **Stack.** React 19, Vite 8 and TypeScript, Vercel Edge Functions, `@solana/web3.js` and the wallet adapter, `@vercel/og` for share cards, Vitest for tests.
 
-## For developers
+## Setup
+
+Requires Node 24 (what CI uses) and pnpm 12 (`corepack enable` installs the pinned version).
+
+1. Clone the repo and install: `pnpm install`
+2. Copy the example environment: `cp .env.example .env`
+3. Add your CoinGecko API key as `COINGECKO_API_KEY`, and set `COINGECKO_PLAN` to `pro` for a paid key or `demo` for a free Demo key. The key is only read server-side.
+4. Optionally set `SOLANA_RPC` to a private mainnet RPC (Helius, QuickNode, Triton) for reading wallets. The devnet RPCs for NFTs and Blinks already have defaults.
+5. Run `pnpm dev` and open http://localhost:5173.
 
 ```bash
 pnpm install
