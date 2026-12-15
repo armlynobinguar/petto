@@ -5,6 +5,7 @@ import type { Mood } from '../pet/species';
 import { MOOD_NAME, MOOD_TONE } from '../pet/tone';
 import { PetSvg } from './PetSvg';
 import './mood-preview.css';
+import { CoinGeckoCredit } from './CoinGeckoCredit';
 
 interface Props {
   pet: Pet;
@@ -83,7 +84,9 @@ export function MoodPreview({ pet, plan, selected, onSelect }: Props) {
             </ul>
           </>
         )}
-        <span className="muted">From the same rules as the live pet · Data by CoinGecko API</span>
+        <span className="muted">
+          From the same rules as the live pet · <CoinGeckoCredit />
+        </span>
       </div>
     </section>
   );

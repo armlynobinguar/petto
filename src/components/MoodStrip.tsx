@@ -2,6 +2,7 @@ import { fmtPct, fmtUsd } from '../pet/engine';
 import { dayLabel, type PetHistory } from '../pet/history';
 import { MOOD_LABEL } from '../pet/species';
 import { MOOD_TONE } from '../pet/tone';
+import { CoinGeckoCredit } from './CoinGeckoCredit';
 
 /**
  * The pet's month at a glance: one square per day, coloured by that day's mood, with the day's
@@ -34,7 +35,14 @@ export function MoodStrip({ history }: { history: PetHistory }) {
       </ol>
       <figcaption className="muted" style={{ fontSize: 12 }}>
         {dayLabel(history.days[0].t)} → today · {summary}
-        {history.sample ? ' · sample month' : ' · from daily candles · Data by CoinGecko API'}
+        {history.sample ? (
+          ' · sample month'
+        ) : (
+          <>
+            {' '}
+            · from daily candles · <CoinGeckoCredit />
+          </>
+        )}
       </figcaption>
     </figure>
   );

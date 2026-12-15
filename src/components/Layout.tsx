@@ -7,6 +7,7 @@ import { TabBar } from './TabBar';
 import { Nudge } from './Nudge';
 import { OfflineBar } from './OfflineBar';
 import './layout.css';
+import { COINGECKO_URL } from '../lib/coingeckoCredit';
 
 const NAV = [
   { to: '/zoo', label: 'My zoo' },
@@ -63,7 +64,7 @@ export function Layout() {
           </nav>
           <p className="site-footer__fine">
             Data by{' '}
-            <a href="https://www.coingecko.com/en/api" target="_blank" rel="noreferrer">
+            <a href={COINGECKO_URL} target="_blank" rel="noreferrer">
               CoinGecko API
             </a>{' '}
             · Built on Solana · Not financial advice. Pets are for fun.

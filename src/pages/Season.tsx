@@ -8,6 +8,7 @@ import { useSeason } from '../season/useSeason';
 import { sentenceCase } from '../pet/tone';
 import { MIX_COLOR, MIX_ORDER } from '../season/mix';
 import { usePageTitle } from '../lib/title';
+import { CoinGeckoCredit } from '../components/CoinGeckoCredit';
 
 const RULES: [string, string][] = [
   ['Good days', `Every day this month: thriving ${DAY_POINTS.thriving}, happy ${DAY_POINTS.happy}, hungry ${DAY_POINTS.hungry}, sick ${DAY_POINTS.sick}.`],
@@ -61,7 +62,7 @@ export function Season() {
               <MixLegend />
             </Card>
             <span className="muted">
-              Today's trending Solana pets plus every pet a fan cheered this season · Data by CoinGecko API
+              Today's trending Solana pets plus every pet a fan cheered this season · <CoinGeckoCredit />
               {board.updatedAt ? ` · updated ${new Date(board.updatedAt).toLocaleTimeString()}` : ''}
             </span>
           </section>

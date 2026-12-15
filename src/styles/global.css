@@ -85,6 +85,13 @@ a:hover {
   color: var(--ink-2);
 }
 
+/* CoinGecko credits sit in muted captions: keep their colour, mark them as links. */
+a.cg-credit {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 h1,
 h2,
 h3,
