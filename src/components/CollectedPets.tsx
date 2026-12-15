@@ -4,6 +4,7 @@ import { explorerAddress } from '../nft/devnet';
 import { useCollectedPets } from '../nft/useCollected';
 import { PetCard } from './PetCard';
 import { Button, Card, Sticker, SectionTitle } from './ui';
+import { CoinGeckoCredit } from './CoinGeckoCredit';
 
 /**
  * The connected wallet's Petto NFTs on devnet, each shown with its pet's
@@ -22,7 +23,14 @@ export function CollectedPets() {
     <section className="stack" style={{ gap: 12 }} aria-label="Collected pet NFTs on Solana devnet">
       <div className="row" style={{ gap: 10, alignItems: 'center' }}>
         <div style={{ flex: 1 }}>
-          <SectionTitle title={`Collected · ${count} NFT${count === 1 ? '' : 's'}`} aside="Live state · Data by CoinGecko API" />
+          <SectionTitle
+            title={`Collected · ${count} NFT${count === 1 ? '' : 's'}`}
+            aside={
+              <>
+                Live state · <CoinGeckoCredit />
+              </>
+            }
+          />
         </div>
         <Sticker tilt={2} bg="var(--lilac)" color="var(--ink)">
           Devnet

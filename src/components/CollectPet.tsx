@@ -8,6 +8,7 @@ import { mintPet, type MintResult } from '../nft/mint';
 import { announceCollected, useCollectedPets } from '../nft/useCollected';
 import type { Pet } from '../pet/engine';
 import { Button, Card, Chip, LinkButton, Sticker } from './ui';
+import { CoinGeckoCredit } from './CoinGeckoCredit';
 
 type Status = { step: 'idle' } | { step: 'minting' } | { step: 'done'; result: MintResult } | { step: 'failed'; kind: MintErrorKind; need?: number };
 
@@ -107,7 +108,9 @@ export function CollectPet({ pet, sample }: { pet: Pet; sample: boolean }) {
           </Button>
         </>
       )}
-      <span className="muted">Metaplex Core NFT · costs ~0.0023 devnet SOL in rent · Data by CoinGecko API</span>
+      <span className="muted">
+        Metaplex Core NFT · costs ~0.0023 devnet SOL in rent · <CoinGeckoCredit />
+      </span>
     </Card>
   );
 }

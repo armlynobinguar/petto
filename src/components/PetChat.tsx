@@ -9,6 +9,7 @@ import { MOOD_TONE } from '../pet/tone';
 import { PetSvg } from './PetSvg';
 import { Button } from './ui';
 import './chat.css';
+import { CoinGeckoCredit } from './CoinGeckoCredit';
 
 interface Msg {
   from: 'you' | 'pet';
@@ -156,7 +157,9 @@ export function PetChat({
           Send
         </Button>
       </form>
-      <span className="muted">Not financial advice. Data by CoinGecko API.</span>
+      <span className="muted">
+        Not financial advice. <CoinGeckoCredit />.
+      </span>
     </section>
   );
 }
