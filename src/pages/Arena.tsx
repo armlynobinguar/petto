@@ -12,6 +12,7 @@ import { useSeason } from '../season/useSeason';
 import { useWalletMints } from '../wallet/useWalletMints';
 import './arena.css';
 import { usePageTitle } from '../lib/title';
+import { CoinGeckoCredit } from '../components/CoinGeckoCredit';
 
 function Fighter({ pet, label }: { pet: Pet; label: string }) {
   return (
@@ -136,7 +137,9 @@ export function Arena() {
                   </span>
                 )}
               </div>
-              <span className="muted">Better last 24h wins, best of three · Data by CoinGecko API</span>
+              <span className="muted">
+                Better last 24h wins, best of three · <CoinGeckoCredit />
+              </span>
             </Card>
           )}
         </section>

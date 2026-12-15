@@ -25,6 +25,7 @@ import { usePetPoke } from '../components/usePetPoke';
 import { petTitle, usePageTitle } from '../lib/title';
 import { petErrorCopy } from '../lib/petError';
 import './profile.css';
+import { CoinGeckoCredit } from '../components/CoinGeckoCredit';
 
 function PriceCard({ token, sample }: { token: TokenMarket; sample: boolean }) {
   const candles = useCandles(sample ? { ...token, poolAddress: undefined } : token);
@@ -43,7 +44,9 @@ function PriceCard({ token, sample }: { token: TokenMarket; sample: boolean }) {
       ) : (
         <Sparkline values={closes} label={`Price over the last 24 hours, ${fmtPct(change)}`} />
       )}
-      <span className="muted">Hourly closes{candles.demo ? ' (sample)' : ''} · Data by CoinGecko API</span>
+      <span className="muted">
+        Hourly closes{candles.demo ? ' (sample)' : ''} · <CoinGeckoCredit />
+      </span>
     </Card>
   );
 }
@@ -192,7 +195,9 @@ export function PetProfile() {
                 <Meter label={`${v.label}: ${v.value}`} pct={v.pct} color={v.color} />
               </div>
             ))}
-            <span className="muted vital--wide">Data by CoinGecko API</span>
+            <span className="muted vital--wide">
+              <CoinGeckoCredit />
+            </span>
           </section>
 
           <div className="pet-price">

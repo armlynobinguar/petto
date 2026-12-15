@@ -8,6 +8,7 @@ import { useHotEggs, useTokenLookup, type EggList } from '../lib/data';
 import { fmtUsd, poolAgeHours, speciesFor, type TokenMarket } from '../pet/engine';
 import { SPECIES } from '../pet/species';
 import { usePageTitle } from '../lib/title';
+import { CoinGeckoCredit } from '../components/CoinGeckoCredit';
 
 const BASE58 = /^[1-9A-HJ-NP-Za-km-z]{32,44}$/;
 
@@ -144,7 +145,7 @@ export function Adopt() {
         )}
       </div>
       <span className="muted" style={{ fontWeight: 700 }}>
-        Adopt within a pool's first hour for a 1% shot at a legendary Draggo. Data by CoinGecko API.
+        Adopt within a pool's first hour for a 1% shot at a legendary Draggo. <CoinGeckoCredit />.
       </span>
 
       {hatching && <HatchModal token={hatching} onClose={() => setHatching(null)} />}

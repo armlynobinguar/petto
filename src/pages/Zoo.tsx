@@ -13,6 +13,7 @@ import { fmtPct, petSays, weatherFor, type Pet } from '../pet/engine';
 import { MOOD_ORDER, moodCountLabel, moodCounts } from '../pet/tone';
 import { useWalletMints } from '../wallet/useWalletMints';
 import { usePageTitle } from '../lib/title';
+import { CoinGeckoCredit } from '../components/CoinGeckoCredit';
 
 /** Show whoever needs attention first. */
 function featured(pets: Pet[]): Pet {
@@ -129,7 +130,7 @@ export function Zoo() {
             </Card>
           )}
           <span className="muted" style={{ fontWeight: 700 }}>
-            Data by CoinGecko API
+            <CoinGeckoCredit />
           </span>
         </aside>
       </div>
